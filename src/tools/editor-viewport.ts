@@ -4,10 +4,11 @@ import { TransformControls } from 'three/addons/controls/TransformControls.js';
 import { ModelParts } from '../model-parts.ts';
 import type { EditableRecipe } from '../models/format.ts';
 
-export type Angle='perspective'|'side'|'front'|'top';
+export type Angle='perspective'|'rear-perspective'|'side'|'front'|'top';
 export type Tool='translate'|'rotate'|'select';
 const directions:Record<Angle,T.Vector3>={
-  perspective:new T.Vector3(.9,.5,-.42).normalize(), side:new T.Vector3(1,0,0),
+  perspective:new T.Vector3(.9,.5,-.42).normalize(),
+  'rear-perspective':new T.Vector3(0,.94,.66).normalize(), side:new T.Vector3(1,0,0),
   front:new T.Vector3(0,0,-1), top:new T.Vector3(0,1,0),
 };
 
@@ -96,7 +97,7 @@ export class EditorViewport {
 
   hasPart(name:string) { return this.model?.nodes.has(name) ?? false; }
 
-  setModel(recipe:EditableRecipe,showHands:boolean) {
+  setModel(recipe:EditableRecipe,showHands:boolean,pose:number) {
     this.gizmo.detach();
     this.selected=undefined;
     this.model?.root.removeFromParent();
@@ -110,7 +111,7 @@ export class EditorViewport {
     this.motion=node && travel ? {node,base:node.position.clone(),distance:new T.Vector3(...travel)} : undefined;
     this.bounds.setFromObject(this.model.root);
     this.grid.position.y=(this.bounds.isEmpty() ? 0 : this.bounds.min.y)-.085;
-    this.setPose(this.pose);
+    this.setPose(pose);
   }
 
   select(name:string|undefined) {
@@ -147,7 +148,7 @@ export class EditorViewport {
     if (this.model) this.bounds.setFromObject(this.model.root);
     const sphere=this.bounds.getBoundingSphere(new T.Sphere());
     const radius=Math.max(.12,sphere.radius);
-    this.camera=this.mode==='perspective' ? this.perspective : this.orthographic;
+    this.camera=this.mode==='perspective' || this.mode==='rear-perspective' ? this.perspective : this.orthographic;
     this.camera.up.set(0,this.mode==='top'?0:1,this.mode==='top'?-1:0);
     this.camera.zoom=1;
     this.orbit.object=this.camera;

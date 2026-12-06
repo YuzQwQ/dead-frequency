@@ -1,8 +1,10 @@
 type KeyboardLock = {lock(codes:string[]):Promise<void>;unlock():void};
+export type MouseButtonChange = {button:0|2; down:boolean};
 
 export class Input {
   readonly down = new Set<string>();
   private pressed = new Set<string>();
+  private mouseButtons:MouseButtonChange[]=[];
   private controller=new AbortController();
   dx=0;
   dy=0;
@@ -57,10 +59,12 @@ export class Input {
     },{signal});
     document.addEventListener('mousedown',event => {
       if (!this.locked) return;
+      if (event.button===0 || event.button===2) this.mouseButtons.push({button:event.button,down:true});
       if (event.button===0) { this.fire=true;this.shot=true; }
       if (event.button===2) { this.aim=true; this.altShot=true; }
     },{signal});
     document.addEventListener('mouseup',event => {
+      if (this.locked && (event.button===0 || event.button===2)) this.mouseButtons.push({button:event.button,down:false});
       if (event.button===0) this.fire=false;
       if (event.button===2) this.aim=false;
     },{signal});
@@ -130,16 +134,25 @@ export class Input {
 
   pop(code:string) { return this.pressed.delete(code); }
 
+  takeMouseButtons():readonly MouseButtonChange[] {
+    const buttons=this.mouseButtons;
+    if (buttons.length) this.mouseButtons=[];
+    return buttons;
+  }
+
   /* 滚轮方向：-1 上 / +1 下，不够一格就继续攒着 */
   popWheel() {
     if (Math.abs(this.wheel)<40) return 0;
     const dir=this.wheel>0 ? 1 : -1;
-    this.wheel=0;
+    this.clearWheel();
     return dir;
   }
 
+  clearWheel() { this.wheel=0; }
+
   clear() {
     this.down.clear(); this.pressed.clear();
+    this.mouseButtons.length=0;
     this.dx=this.dy=0; this.aim=this.fire=this.shot=this.altShot=false; this.wheel=0;
   }
 

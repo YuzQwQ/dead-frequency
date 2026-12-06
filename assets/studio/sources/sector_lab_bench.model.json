@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "id": "sector_lab_bench",
+  "name": "信号研究中心实验工作台",
+  "category": "furniture",
+  "materials": {
+    "bench_top": {
+      "color": "#b6b4a4"
+    }
+  },
+  "parts": [
+    {
+      "id": "top",
+      "type": "box",
+      "size": [
+        1.55,
+        0.05,
+        0.7
+      ],
+      "position": [
+        0,
+        0.84,
+        0
+      ],
+      "material": "bench_top"
+    },
+    {
+      "id": "back_guard",
+      "type": "box",
+      "size": [
+        1.51,
+        0.07,
+        0.025
+      ],
+      "position": [
+        0,
+        0.885,
+        -0.33
+      ],
+      "material": "aluminum"
+    },
+    {
+      "id": "drawer_cabinet",
+      "type": "box",
+      "size": [
+        0.52,
+        0.78,
+        0.62
+      ],
+      "position": [
+        -0.49,
+        0.43,
+        0
+      ],
+      "material": "plastic_light"
+    },
+    {
+      "id": "drawer_front",
+      "type": "box",
+      "size": [
+        0.46,
+        0.18,
+        0.02
+      ],
+      "position": [
+        -0.49,
+        0.25,
+        0.315
+      ],
+      "material": "steel",
+      "repeat": {
+        "axis": "y",
+        "count": 3,
+        "spacing": 0.25
+      }
+    },
+    {
+      "id": "drawer_handle",
+      "type": "box",
+      "size": [
+        0.18,
+        0.015,
+        0.012
+      ],
+      "position": [
+        -0.49,
+        0.25,
+        0.328
+      ],
+      "material": "aluminum",
+      "repeat": {
+        "axis": "y",
+        "count": 3,
+        "spacing": 0.25
+      }
+    },
+    {
+      "id": "leg",
+      "type": "box",
+      "size": [
+        0.05,
+        0.84,
+        0.05
+      ],
+      "position": [
+        0.28,
+        0.42,
+        -0.29
+      ],
+      "material": "steel",
+      "repeat": {
+        "axis": "x",
+        "count": 2,
+        "spacing": 0.42
+      },
+      "mirror": {
+        "axis": "z"
+      }
+    }
+  ]
+}

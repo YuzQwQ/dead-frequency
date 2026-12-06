@@ -1,0 +1,15 @@
+{
+  "_comment": "AKM 原厂配色，取自参考插画并按预览光照反向校准。木护木区间与参考图核对过：z -0.21..-0.05 为木，再往前是深色枪管组件。",
+  "stock": "#b7703f",
+  "grip": "#b7703f",
+  "handguard": "#b7703f",
+  "magazine": "#702f39",
+  "receiver": "#616163",
+  "dust-cover": "#616163",
+  "muzzle": "#3a3d40",
+  "barrel-front": "#3a3d40",
+  "barrel-mid": "#3a3d40",
+  "trigger": "#3a3d40",
+  "rear-sight-base": "#3a3d40",
+  "rear-sight-leaf": "#3a3d40"
+}

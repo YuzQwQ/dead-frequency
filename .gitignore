@@ -3,6 +3,15 @@ dist/
 .pnpm-store/
 .browser/
 test-output/
+/.tmp/
+/tmp/
+/temp-resource/
 /死寂频段.html
 /建模编辑器.html
+/地图编辑器.html
+/人物装备预览.html
+/GLB切分器.html
+/wiki/data.json
+/wiki/index.html
 art/previews/_sheet.html
+/tools/model-studio/workspace/

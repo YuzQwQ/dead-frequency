@@ -1,0 +1,246 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { mkdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { createServer } from 'vite';
+
+if (existsSync('.browser')) process.env.PLAYWRIGHT_BROWSERS_PATH??=resolve('.browser');
+const {chromium}=await import('playwright');
+const server=await createServer({server:{host:'127.0.0.1',port:0,watch:null,hmr:false},plugins:[{
+  name:'quest-test-raid',enforce:'pre',
+  transform(source,id) {
+    if (id.replaceAll('\\','/').endsWith('/src/raid.ts'))
+      return source.replace('    this.render();','    Object.assign(window,{questTestRaid:this});\n    this.render();');
+  },
+}]});
+await server.listen();
+const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+try {
+  const page=await browser.newPage({viewport:{width:1060,height:820}});
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  const button=name=>page.getByRole('button',{name,exact:true});
+  const save=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dead-frequency.profile')));
+  const complete=button('完成任务');
+  const taskLinks=page.locator('.quest-page [data-action="tab"], .quest-page [data-action="raid-map"], .quest-page [data-action="mail-open"], .quest-page [data-action="quest-mara"]');
+  const hasReward=async id=>(await save()).mailbox.some(message=>message.id===id);
+  await page.goto('http://127.0.0.1:'+server.httpServer.address().port);
+  const tabs=page.getByRole('navigation',{name:'藏身处导航'});
+  await tabs.getByRole('button',{name:'任务',exact:true}).click();
+  for (const width of [1360,1281,1060,375]) {
+    await page.setViewportSize({width,height:820});
+    const bound=await page.locator('.station-header').boundingBox();
+    const quest=await button('任务').boundingBox();
+    const mail=await button('邮件').boundingBox();
+    const balance=await page.locator('.station-tools .balance').boundingBox();
+    assert.ok(quest.x>=bound.x && quest.x+quest.width<=bound.x+bound.width);
+    assert.ok(mail.x>=bound.x && mail.x+mail.width<=bound.x+bound.width);
+    assert.ok(balance.x+balance.width<=width);
+    assert.ok(await tabs.locator('.station-key').evaluateAll(keys=>keys.every(key=>key.scrollWidth<=key.clientWidth+1)));
+    assert.equal(await button('任务').getAttribute('aria-current'),'page');
+  }
+  await page.setViewportSize({width:1360,height:880});
+  await button('商人任务').click();
+  await page.getByText('暂无商人任务',{exact:true}).waitFor();
+  await button('商人任务').click();
+  assert.equal(await button('商人任务').getAttribute('aria-expanded'),'false');
+  await button('支线任务').click();
+  await page.getByText('暂无支线任务',{exact:true}).waitFor();
+  const quest=id=>page.locator(`[data-action="quest-select"][data-id="${id}"]`);
+  await button('主线任务').click();
+  assert.equal(await quest('tutorial').isVisible(),false);
+  await button('主线任务').click();
+  await quest('records').click();
+  await page.getByRole('heading',{name:'失联记录',exact:true}).waitFor();
+  assert.equal(await taskLinks.count(),0);
+  assert.equal(await complete.count(),0);
+  await button('商人').click();
+  await page.locator('[data-action="merchant-open"][data-id="mara"]').click();
+  const brick=page.locator('[data-grid="merchant-stock"] [data-id="secureBrick"]');
+  await brick.click();
+  await button('任务未完成').waitFor();
+  await button('任务').click();
+  await quest('tutorial').click();
+  await button('接取任务').click();
+  assert.equal(await taskLinks.count(),0);
+  await button('确认整备').click();
+  assert.equal((await save()).quests.tutorial,'search');
+  assert.equal(await taskLinks.count(),0);
+  await button('行动简报').click();
+  await button('开始出击').click();
+  await page.waitForFunction(()=>window.questTestRaid?.running);
+  const [grid,key]=await page.evaluate(async()=>{
+    const {insert,stack,packItem}=await import('/src/inventory.ts');
+    const {gridOf}=await import('/src/grid-inventory.ts');
+    const raid=window.questTestRaid;
+    const cache=raid.caches.find(cache=>!cache.searched&&!cache.character);
+    raid.open(cache);
+    const loot=stack('tape',1,true),kit=raid.player.kit;
+    const grid=packItem(kit,loot).find(entries=>insert(entries,loot)===1);
+    raid.finish('escaped');
+    return [gridOf(grid).inventoryId,loot.key];
+  });
+  await button('返回藏身处').waitFor();
+  assert.equal(await button('查看任务进度').count(),0);
+  await button('返回藏身处').click();
+  assert.equal((await save()).quests.tutorial,'sell');
+  await button('仓库与整备').click();
+  const carried=page.locator(`[data-grid="${grid}"] .cell[data-key="${key}"]`);
+  await carried.click({button:'right'});
+  await page.locator('.ctx-row').filter({hasText:/^存回仓库$/}).click();
+  await button('商人').click();
+  await page.locator('[data-action="merchant-open"][data-id="viktor"]').click();
+  await button('商品出售').click();
+  await page.locator(`[data-merchant-sale] .cell[data-key="${key}"]`).click();
+  await page.locator('.merchant-details [data-action="sell"]').click();
+  assert.equal((await save()).quests.ready,'tutorial');
+  assert.equal(await hasReward('tutorial-first-recovery'),false);
+  await page.reload();
+  await button('任务').click();
+  await complete.click();
+  const mailed=await save();
+  assert.equal(mailed.quests.tutorial,'complete');
+  assert.equal(mailed.mailbox.length,1);
+  assert.equal(mailed.mailbox[0].claimed,false);
+  assert.equal(await button('邮件').getAttribute('data-pending-mail'),'1');
+  assert.equal(await taskLinks.count(),0);
+  assert.equal(await complete.count(),0);
+
+  await page.evaluate(async()=>{
+    const {decode,SAVE_KEY}=await import('/src/save.ts');
+    const {insert,stack}=await import('/src/inventory.ts');
+    const profile=decode(JSON.parse(localStorage.getItem(SAVE_KEY)));
+    while (insert(profile.stash,stack('relay'))) {}
+    localStorage.setItem(SAVE_KEY,JSON.stringify(profile));
+  });
+  await page.reload();
+  await button('邮件').click();
+  assert.ok(await button('领取附件').isDisabled());
+  await page.locator('#mail-full').waitFor();
+  assert.equal((await save()).credits,mailed.credits);
+  await button('前往仓库').click();
+  await page.evaluate(()=>{
+    const key='dead-frequency.profile',profile=JSON.parse(localStorage.getItem(key));
+    profile.stash=profile.stash.filter(entry=>entry.id!=='relay');
+    localStorage.setItem(key,JSON.stringify(profile));
+  });
+
+  await page.reload();
+  await button('邮件').click();
+  const before=await save();
+  await mkdir('.tmp/mail-preview',{recursive:true});
+  await page.screenshot({path:'.tmp/mail-preview/inbox.png'});
+  await button('领取附件').click();
+  const after=await save();
+  assert.equal(after.credits,before.credits+8000);
+  assert.equal(after.mailbox[0].claimed,true);
+  assert.deepEqual(after.mailbox[0].attachments,[]);
+  assert.equal(await button('邮件').getAttribute('data-pending-mail'),'0');
+  assert.equal(await button('领取附件').count(),0);
+
+  const finishRaid=async(outcome,training=false)=>{
+    const start=training?button('进入靶场'):page.locator('[data-action="deploy"]');
+    await start.click();
+    await page.waitForFunction(()=>window.questTestRaid?.running);
+    await page.evaluate(outcome=>window.questTestRaid.finish(outcome),outcome);
+  };
+  await button('行动简报').click();
+  await finishRaid('dead');
+  assert.equal((await save()).mailbox.length,1);
+  await button('返回藏身处').click();
+  await button('行动简报').click();
+  await finishRaid('dead',true);
+  await button('进入靶场').waitFor();
+  assert.equal((await save()).raidCompensation.consecutiveDeaths,1);
+  assert.equal((await save()).mailbox.length,1);
+  await finishRaid('dead');
+  await page.getByText('回收调度寄来一封补偿邮件',{exact:true}).waitFor();
+  const compensated=await save();
+  assert.equal(compensated.mailbox.length,2);
+  assert.equal(compensated.mailbox[0].title,'行动补偿 · 基础整备');
+  assert.equal(compensated.mailbox[0].attachments.length,8);
+  await button('返回藏身处').click();
+  assert.equal(await button('邮件').getAttribute('data-pending-mail'),'1');
+  await button('邮件').click();
+  await page.getByRole('heading',{name:'行动补偿 · 基础整备'}).waitFor();
+  await page.screenshot({path:'.tmp/mail-preview/raid-compensation.png'});
+
+  await button('任务').click();
+  await quest('survey').click();
+  assert.equal(await taskLinks.count(),0);
+  await button('行动简报').click();
+  await button('07 号转播站').click();
+  await page.locator('[data-action="deploy"]').click();
+  await page.waitForFunction(()=>window.questTestRaid?.running);
+  await page.evaluate(()=>{
+    const raid=window.questTestRaid;
+    raid.open(raid.caches.find(cache=>cache.stationBuilding==='warehouse'));
+    raid.finish('escaped');
+  });
+  await button('返回藏身处').click();
+  assert.equal((await save()).quests.ready,'survey');
+  assert.equal(await hasReward('recovery-survey'),false);
+  await button('任务').click();
+  await complete.click();
+  assert.equal((await save()).quests.recovery,'relays');
+  await quest('relays').click();
+  assert.equal(await complete.count(),0);
+  await page.evaluate(async()=>{
+    const {decode,SAVE_KEY}=await import('/src/save.ts');
+    const {insert,stack}=await import('/src/inventory.ts');
+    const profile=decode(JSON.parse(localStorage.getItem(SAVE_KEY)));
+    for (let i=0;i<2;i++) insert(profile.stash,{...stack('relay'),extracted:true});
+    profile.credits=150000;
+    localStorage.setItem(SAVE_KEY,JSON.stringify(profile));
+  });
+  await page.reload();
+  await button('任务').click();
+  assert.equal(await hasReward('recovery-relays'),false);
+  await complete.click();
+  assert.equal((await save()).quests.recovery,'records');
+  await quest('records').click();
+  await mkdir('.tmp/quest-journal',{recursive:true});
+  await page.screenshot({path:'.tmp/quest-journal/journal.png'});
+  await button('行动简报').click();
+  await button('07 号转播站').click();
+  await page.locator('[data-action="deploy"]').click();
+  await page.waitForFunction(()=>window.questTestRaid?.running);
+  const collected=await page.evaluate(()=>{
+    const raid=window.questTestRaid;
+    const cabinet=raid.caches.find(cache=>cache.name==='值班档案柜');
+    const record=cabinet?.entries.find(entry=>entry.id==='station_duty_record');
+    if (!record) return false;
+    const taken=raid.collect(cabinet,record);
+    raid.finish('escaped');
+    return cabinet.stationBuilding==='security'&&taken===1;
+  });
+  assert.equal(collected,true);
+  await button('返回藏身处').click();
+  assert.equal((await save()).quests.ready,'records');
+  assert.equal(await hasReward('recovery-records'),false);
+  await button('任务').click();
+  await complete.click();
+  assert.equal((await save()).quests.recovery,'complete');
+  await button('商人').click();
+  await page.locator('[data-action="merchant-open"][data-id="mara"]').click();
+  await brick.click();
+  await button('买入 · 120,000 CR').click();
+  assert.equal((await save()).credits,30000);
+  assert.equal((await save()).kit.gear.secure.id,'secureAtom');
+  assert.ok((await save()).stash.some(item=>item.id==='secureBrick'));
+  await button('已拥有').waitFor();
+  await page.screenshot({path:'.tmp/quest-journal/mara.png'});
+  await button('仓库与整备').click();
+  await page.locator('[data-grid="stash"] .cell[title="Brick 安全箱"]').click({button:'right'});
+  await page.locator('.ctx').getByText('装备安全箱',{exact:true}).click();
+  assert.equal((await save()).kit.gear.secure.id,'secureBrick');
+  assert.ok((await save()).stash.some(item=>item.id==='secureAtom'));
+  await page.reload();
+  await button('仓库与整备').click();
+  await page.locator('[data-slot="secure"] .cell[title="Brick 安全箱"]').waitFor();
+  assert.match(await page.locator('[data-carried="secure"]').innerText(),/\/ 4 格/);
+  assert.deepEqual(errors,[]);
+  console.log('Tutorial, mail, categorized journal, recovery quests, and Brick purchase and equip passed.');
+} finally {
+  await browser.close();await server.close();
+}

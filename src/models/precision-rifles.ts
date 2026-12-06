@@ -1,0 +1,254 @@
+import type { ModelPart, XY, XYZ } from '../model-parts.ts';
+import type { WeaponRecipe } from './weapons.ts';
+
+const box=(name:string,material:string,at:XYZ,size:XYZ):ModelPart=>({kind:'box',name,material,at,size});
+const group=(name:string,parts:readonly ModelPart[]):ModelPart=>({kind:'group',name,parts});
+const profile=(name:string,material:string,depth:number,outline:readonly XY[],holes?:readonly (readonly XY[])[]):Extract<ModelPart,{kind:'profile'}>=>({
+  kind:'profile',name,material,depth,bevel:.003,outline:outline.map(([z,y])=>[-z,y]),
+  holes:holes?.map(loop=>loop.map(([z,y])=>[-z,y])),
+});
+const tube=(name:string,material:string,z:number,length:number,width:number,y=.041):ModelPart=>({
+  kind:'barrel',name,material,at:[0,y,z],size:[width,length,width],rotation:[Math.PI/2,0,0],
+});
+
+const metals={precisionSteel:0x333a3c,precisionDark:0x242b2e,precisionEdge:0x515d60,precisionPolymer:0x373d3e};
+const opticSeat=(z:number,y:number):ModelPart=>group('rail-assembly',
+  [box('rail-base','precisionDark',[0,y-.016,z],[.070,.022,.295]),
+    ...Array.from({length:11},(_,i)=>box('rail-tooth-'+i,'precisionEdge',[0,y-.005,z-.120+i*.024],[.078,.010,.013]))]);
+const guard=(z:number):ModelPart=>profile('trigger-guard','precisionDark',.031,
+  [[z-.097,-.037],[z+.080,-.037],[z+.085,-.098],[z+.060,-.141],[z-.065,-.142],[z-.099,-.111]],
+  [[[z-.080,-.054],[z+.065,-.054],[z+.066,-.094],[z+.049,-.122],[z-.057,-.123],[z-.082,-.102]]]);
+const hands=(source:WeaponRecipe,right:XYZ,left:XYZ)=>source.parts.filter(part=>part.hand)
+  .map(part=>({...part,at:part.name==='firing-hand'?right:left}));
+
+const sideDetail=(name:string,material:string,offset:number,outline:readonly XY[]):ModelPart=>({
+  kind:'profile',name,material,depth:.004,sideOffset:offset,outline:outline.map(([z,y])=>[-z,y]),
+});
+
+export function mosinRecipe(source:WeaponRecipe):WeaponRecipe {
+  return {concept:'莫辛 · 琥珀色长木托、双包箍与低矮机瞄',muzzle:[0,.041,-2.044],sightHeight:.120,viewDepth:.09,
+    motion:{part:'bolt-action',travel:[0,.021,.103]},
+    materials:{...source.materials,...metals,walnut:0x9b6540,walnutTop:0xa5744e,walnutEdge:0x815332,
+      walnutGrain:0x905b39,walnutLight:0xae7850,slotRim:0x8b7552,slotShade:0x29251f,
+      bluedSteel:0x3d4548,steelHighlight:0x63696a},
+    parts:[
+      group('stock-assembly',[
+        {...profile('stock-body','walnut',.134,[[-1.027,.031],[-.985,.064],[-.308,.067],[-.257,.057],
+          [-.152,.007],[-.074,-.020],[-.018,-.015],[.055,.006],[.137,.010],[.365,-.004],[.423,-.013],
+          [.432,-.026],[.403,-.219],[.388,-.232],[.353,-.230],[.175,-.172],[-.041,-.101],[-.166,-.080],
+          [-.288,-.074],[-.643,-.052],[-.829,-.044],[-.985,-.027],[-1.025,-.012]]),
+          bevel:.016,edgeDepth:.100,rimMaterial:'walnutEdge'},
+        {...profile('fore-end','walnut',.111,[[-1.842,-.014],[-1.855,.008],[-1.840,.035],[-1.816,.039],
+          [-1.027,.041],[-.994,.029],[-.994,-.020],[-1.030,-.026],[-1.802,-.024]]),
+          bevel:.010,edgeDepth:.084,rimMaterial:'walnutEdge'},
+        {...profile('buttplate','bluedSteel',.132,[[.416,-.014],[.431,-.012],[.440,-.026],[.410,-.218],
+          [.397,-.233],[.385,-.233],[.400,-.207],[.426,-.030]]),bevel:.004,edgeDepth:.108},
+        sideDetail('wrist-groove-rim','walnutLight',.067,[[-.867,.011],[-.849,.025],[-.660,.026],[-.633,.019],
+          [-.625,.008],[-.642,.002],[-.847,.001]]),
+        sideDetail('wrist-groove-shadow','walnutEdge',.069,[[-.851,.012],[-.836,.021],[-.660,.022],[-.639,.014],[-.660,.009],[-.835,.007]]),
+        sideDetail('stock-grain','walnutGrain',.067,[[.058,-.039],[.367,-.050],[.414,-.042],
+          [.375,-.056],[.204,-.060],[.064,-.045],[-.016,-.045]]),
+        sideDetail('stock-grain-lower','walnutLight',.067,[[.083,-.113],[.253,-.166],[.352,-.187],[.385,-.186],
+          [.351,-.180],[.256,-.162],[.147,-.124]]),
+        sideDetail('fore-end-grain','walnutGrain',.0555,[[-1.800,-.004],[-1.624,-.003],[-1.301,-.009],
+          [-1.057,-.006],[-1.291,-.013],[-1.598,-.009]]),
+        sideDetail('front-sling-slot-rim','slotRim',.0555,[[-1.658,.009],[-1.646,.017],[-1.608,.017],
+          [-1.596,.009],[-1.608,.000],[-1.646,.000]]),
+        sideDetail('front-sling-slot','slotShade',.0575,[[-1.646,.008],[-1.639,.012],[-1.614,.012],
+          [-1.607,.008],[-1.614,.004],[-1.640,.004]]),
+        sideDetail('rear-sling-slot-rim','slotRim',.067,[[.036,-.088],[.047,-.082],[.094,-.095],
+          [.102,-.105],[.089,-.110],[.043,-.098]]),
+        sideDetail('rear-sling-slot','slotShade',.069,[[.047,-.090],[.053,-.087],[.087,-.097],
+          [.092,-.103],[.085,-.104],[.051,-.095]]),
+      ]),
+      group('front-assembly',[
+        tube('barrel','bluedSteel',-1.477,1.108,.043),tube('barrel-crown','bluedSteel',-2.019,.050,.047),
+        {...profile('handguard','walnutTop',.092,[[-1.837,.023],[-1.821,.057],[-1.805,.064],
+          [-1.014,.067],[-1.002,.057],[-1.008,.026]]),bevel:.009,edgeDepth:.067,rimMaterial:'walnutEdge'},
+        ...[-1.685,-1.017].map((z,i)=>({kind:'loft',name:`stock-band-${i+1}`,material:'bluedSteel',
+          sections:[[0,.019,z-.013,.113,.096],[0,.019,z-.008,.124,.105],
+            [0,.019,z+.008,.124,.105],[0,.019,z+.013,.113,.096]]} as const)),
+        tube('fore-end-cap','precisionDark',-1.864,.036,.054,.037),
+        group('front-sight-assembly',[
+          tube('front-sight-seat','precisionDark',-1.961,.033,.058),
+          profile('front-sight-post','bluedSteel',.019,[[-1.983,.058],[-1.977,.105],[-1.969,.120],
+            [-1.950,.120],[-1.943,.102],[-1.939,.059]]),
+        ]),
+      ]),
+      group('receiver-assembly',[
+        tube('receiver','bluedSteel',-.591,.686,.087,.061),
+        tube('receiver-bridge','steelHighlight',-.753,.111,.093,.063),
+        tube('receiver-rear-ring','precisionSteel',-.306,.052,.088,.062),
+        profile('rear-sight-base','precisionDark',.062,[[-.986,.064],[-.971,.074],[-.916,.081],
+          [-.878,.102],[-.774,.104],[-.752,.109],[-.730,.106],[-.725,.094],[-.740,.075],[-.960,.063]]),
+        profile('rear-sight-leaf','bluedSteel',.061,[[-.937,.079],[-.898,.101],[-.758,.108],[-.757,.097],[-.907,.090]]),
+        ...[-1,1].map(side=>box(`rear-sight-ear-${side}`,'steelHighlight',[side*.027,.111,-.741],[.018,.022,.037])),
+        profile('fixed-magazine-plate','bluedSteel',.098,[[-.634,-.039],[-.418,-.056],[-.402,-.111],
+          [-.453,-.130],[-.533,-.113],[-.585,-.089]]),
+        profile('trigger-guard','precisionDark',.041,[[-.464,-.056],[-.257,-.065],[-.227,-.081],
+          [-.226,-.112],[-.247,-.146],[-.286,-.151],[-.385,-.135],[-.454,-.115]],
+          [[[-.419,-.069],[-.268,-.077],[-.245,-.090],[-.244,-.110],[-.261,-.132],[-.289,-.136],
+            [-.376,-.122],[-.414,-.104]]]),
+        profile('trigger','bluedSteel',.019,[[-.381,-.069],[-.351,-.068],[-.344,-.102],
+          [-.327,-.119],[-.337,-.126],[-.362,-.109]]),
+      ]),
+      group('bolt-action',[
+        tube('bolt-inset','steelHighlight',-.475,.221,.048,.071),
+        tube('bolt-end','bluedSteel',-.352,.047,.064,.072),
+        {kind:'loft',name:'bolt-handle',material:'bluedSteel',sections:[
+          [.022,.076,-.406,.040,.034],[.072,.066,-.395,.035,.030],[.103,.040,-.390,.027,.025]]},
+        {kind:'loft',name:'bolt-knob',material:'steelHighlight',sections:[
+          [.096,.042,-.390,.029,.031],[.106,.033,-.390,.046,.047],[.122,.025,-.390,.043,.044],
+          [.129,.020,-.390,.022,.024]]},
+      ]),
+      ...hands(source,[0,.037,-.048],[0,.079,-.404]),
+    ],
+  };
+}
+
+export function sv98Recipe(source:WeaponRecipe):WeaponRecipe {
+  return {concept:'SV-98 · 橄榄绿层压木、长前托与镂空枪托',muzzle:[0,.062,-2.134],sightHeight:.151,viewDepth:.10,
+    motion:{part:'bolt-action',travel:[0,.018,.091]},
+    materials:{...source.materials,...metals,svLaminatedWood:0x546948,svWoodEdge:0x3d5138,
+      svGrain:0x637651,svGrainLight:0x788763,svGroove:0x425640,svButtPad:0x273031},
+    parts:[
+      group('stock-assembly',[
+        {...profile('stock-body','svLaminatedWood',.136,[[-1.309,.041],[-1.285,.065],[-.784,.071],[-.417,.068],
+          [-.364,.055],[-.258,.024],[-.198,.002],[-.131,-.003],[-.049,.011],[.192,-.006],[.328,-.026],
+          [.376,-.039],[.389,-.055],[.382,-.264],[.359,-.277],[.290,-.276],[.188,-.248],
+          [.094,-.223],[-.018,-.218],[-.153,-.217],[-.246,-.217],[-.266,-.197],[-.260,-.135],
+          [-.291,-.112],[-.370,-.107],[-.503,-.086],[-.713,-.063],[-1.268,-.053],[-1.298,-.037]],
+          [
+            [[-.482,-.020],[-.464,.010],[-.422,.019],[-.386,.007],[-.368,-.017],[-.373,-.064],
+              [-.397,-.086],[-.438,-.082],[-.467,-.066],[-.481,-.042]],
+            [[-.326,-.006],[-.282,.001],[-.234,-.009],[-.169,-.029],[-.141,-.050],[-.142,-.105],
+              [-.164,-.130],[-.201,-.120],[-.243,-.086],[-.303,-.069],[-.327,-.049]],
+            [[-.089,-.157],[-.071,-.109],[-.025,-.068],[.087,-.053],[.227,-.062],[.282,-.083],
+              [.305,-.135],[.304,-.190],[.285,-.220],[.244,-.227],[.137,-.207],[.029,-.183],[-.047,-.181]],
+          ]),bevel:.012,edgeDepth:.103,rimMaterial:'svWoodEdge'},
+        ...[.068,.244].map((z,i)=>box(`cheek-rest-post-${i+1}`,'precisionDark',[0,.008,z],[.043,.079,.028])),
+        {...profile('cheek-rest','svLaminatedWood',.125,[[.002,.038],[.029,.065],[.282,.069],[.310,.057],
+          [.287,.024],[.021,.023]]),bevel:.008,edgeDepth:.094,rimMaterial:'svWoodEdge'},
+        sideDetail('cheek-rest-grain','svGrainLight',.0625,[[.046,.047],[.117,.055],[.276,.053],
+          [.251,.046],[.127,.049],[.054,.042]]),
+        profile('buttplate-spacer','precisionEdge',.130,[[.357,-.041],[.380,-.037],[.391,-.052],
+          [.386,-.261],[.369,-.276],[.355,-.274]]),
+        {...profile('stock-buttpad','svButtPad',.133,[[.380,-.039],[.416,-.031],[.432,-.040],
+          [.432,-.256],[.417,-.274],[.370,-.276],[.385,-.250]]),bevel:.005,edgeDepth:.107},
+        sideDetail('buttpad-inset','precisionSteel',.0665,[[.398,-.057],[.412,-.047],[.417,-.062],
+          [.414,-.246],[.404,-.259],[.389,-.254],[.396,-.193]]),
+        sideDetail('fore-end-groove-forward-rim','svGrainLight',.068,[[-1.272,.035],[-1.237,.047],[-.796,.050],
+          [-.747,.038],[-.750,.024],[-.774,.017],[-1.225,.015],[-1.257,.021]]),
+        sideDetail('fore-end-groove-forward','svGroove',.070,[[-1.250,.033],[-1.221,.041],[-.798,.043],
+          [-.770,.036],[-.779,.028],[-1.223,.024]]),
+        sideDetail('fore-end-groove-rear','svGroove',.068,[[-.728,.032],[-.705,.041],[-.445,.045],[-.415,.035],
+          [-.424,.025],[-.689,.024],[-.719,.020]]),
+        sideDetail('fore-end-grain','svGrain',.068,[[-1.255,-.018],[-1.108,-.012],[-.864,-.020],[-.574,-.039],
+          [-.766,-.038],[-1.028,-.021],[-1.248,-.024]]),
+        sideDetail('stock-grain-top','svGrainLight',.068,[[.011,-.029],[.083,-.022],[.211,-.030],[.340,-.050],
+          [.326,-.055],[.197,-.039],[.070,-.030],[.011,-.036]]),
+        sideDetail('stock-grain-heel','svGrainLight',.068,[[.173,-.237],[.265,-.251],[.327,-.253],[.351,-.246],
+          [.330,-.260],[.292,-.265],[.219,-.254]]),
+      ]),
+      group('front-assembly',[
+        tube('barrel','precisionSteel',-1.436,1.328,.045,.062),
+        tube('barrel-shoulder','precisionDark',-.943,.319,.056,.062),
+        tube('muzzle-rim','precisionDark',-2.103,.062,.051,.062),
+        tube('front-sight-seat','precisionDark',-1.977,.037,.068,.062),
+        profile('front-sight-post','precisionEdge',.018,[[-1.996,.082],[-1.991,.134],[-1.982,.151],
+          [-1.970,.151],[-1.961,.134],[-1.958,.085]]),
+      ]),
+      group('receiver-assembly',[
+        profile('receiver','precisionSteel',.116,[[-.822,.048],[-.790,.096],[-.749,.116],[-.342,.116],
+          [-.307,.092],[-.303,.041],[-.352,-.009],[-.744,.005]]),
+        sideDetail('receiver-seam','precisionDark',.058,[[-.764,.080],[-.729,.091],[-.350,.091],[-.332,.078],[-.737,.077]]),
+        opticSeat(-.558,.136),
+        profile('trigger','precisionDark',.022,[[-.424,.014],[-.402,.014],[-.406,-.029],[-.391,-.051],
+          [-.399,-.065],[-.420,-.047],[-.431,-.013]]),
+      ]),
+      group('magazine-assembly',[
+        profile('magazine','precisionPolymer',.085,[[-.693,-.053],[-.505,-.074],[-.503,-.114],[-.519,-.153],[-.689,-.122]]),
+        profile('magazine-floor','precisionDark',.095,[[-.694,-.113],[-.518,-.146],[-.515,-.161],[-.694,-.128]]),
+        sideDetail('magazine-stamped-rib','precisionEdge',.0425,[[-.674,-.091],[-.532,-.115],[-.533,-.123],[-.675,-.100]]),
+      ]),
+      group('bolt-action',[
+        tube('bolt-inset','precisionEdge',-.405,.162,.048,.073),
+        {kind:'loft',name:'bolt-handle',material:'precisionSteel',sections:[
+          [.023,.077,-.381,.038,.030],[.070,.057,-.373,.029,.021],[.092,.020,-.363,.025,.023]]},
+        {kind:'loft',name:'bolt-knob',material:'precisionDark',sections:[
+          [.088,.028,-.363,.026,.033],[.096,.017,-.363,.052,.045],[.111,.000,-.361,.049,.040],
+          [.117,-.011,-.359,.034,.029]]},
+      ]),
+      ...hands(source,[0,.049,-.040],[0,.069,-.432]),
+    ],
+  };
+}
+
+export function svdRecipe(source:WeaponRecipe):WeaponRecipe {
+  return {concept:'SVD · 深灰通风前托、管状骨架枪托与冲压弹匣',muzzle:[0,.041,-2.045],sightHeight:.156,viewDepth:.11,
+    materials:{...source.materials,...metals,svdPolymer:0x363d3d,svdPolymerEdge:0x292f30,svdRecess:0x1f2527},
+    parts:[
+      group('stock-assembly',[
+        tube('stock-hinge','precisionEdge',-.259,.076,.087,-.004),
+        tube('stock-top-tube','precisionSteel',.054,.611,.054,-.004),
+        {kind:'loft',name:'stock-lower-brace',material:'precisionSteel',sections:[
+          [0,-.018,-.254,.050,.046],[0,-.062,-.154,.048,.042],[0,-.168,.150,.047,.039],
+          [0,-.196,.266,.049,.043],[0,-.197,.367,.052,.046]]},
+        {...profile('cheek-rest','svdPolymer',.102,[[-.174,.002],[-.153,.043],[.126,.045],[.160,.036],
+          [.157,.000],[.131,-.018],[-.142,-.020]]),bevel:.009,edgeDepth:.077,rimMaterial:'svdPolymerEdge'},
+        {...profile('stock-heel','svdPolymer',.113,[[.229,-.019],[.312,-.016],[.372,.009],[.411,.004],
+          [.415,-.221],[.399,-.239],[.327,-.226],[.323,-.190],[.356,-.176],[.356,-.083],[.239,-.074]]),
+          bevel:.009,edgeDepth:.087,rimMaterial:'svdPolymerEdge'},
+        {...profile('buttpad','precisionDark',.119,[[.401,.001],[.428,.006],[.440,-.005],[.437,-.231],
+          [.427,-.245],[.401,-.238]]),bevel:.004,edgeDepth:.098},
+      ]),
+      group('grip-assembly',[
+        {...profile('rear-grip','svdPolymer',.083,[[-.437,-.052],[-.331,-.046],[-.317,-.085],[-.329,-.111],
+          [-.282,-.233],[-.297,-.258],[-.388,-.255],[-.403,-.237],[-.449,-.103]]),
+          bevel:.010,edgeDepth:.063,rimMaterial:'svdPolymerEdge'},
+        guard(-.518),
+        profile('trigger','precisionDark',.017,[[-.508,-.042],[-.489,-.043],[-.493,-.075],[-.514,-.104],
+          [-.528,-.110],[-.510,-.077]]),
+      ]),
+      group('fore-end-assembly',[
+        {...profile('handguard','svdPolymer',.128,[[-1.514,-.017],[-1.519,.064],[-1.484,.084],[-.952,.083],
+          [-.877,.073],[-.857,.051],[-.867,-.044],[-.894,-.058],[-1.000,-.048],[-1.468,-.041]]),
+          bevel:.009,edgeDepth:.096,rimMaterial:'svdPolymerEdge'},
+        ...[[-1.407,.036],[-1.291,.036],[-1.175,.036],[-1.349,.002],[-1.233,.002],[-1.117,.002]].map(([z,y],i)=>
+          sideDetail(`side-vent-${i+1}`,'svdRecess',.064,[[z-.035,y],[z-.028,y+.008],[z+.028,y+.008],
+            [z+.036,y],[z+.028,y-.008],[z-.027,y-.008]])),
+        ...[.056,.023,-.020].map((y,i)=>sideDetail(`handguard-rib-${i+1}`,'precisionSteel',.064,
+          [[-1.488,y],[-1.391,y],[-1.386,y+.004],[-1.484,y+.005]])),
+        tube('nose-collar','precisionDark',-1.501,.027,.092,.038),
+        tube('barrel','precisionSteel',-1.452,1.119,.039),
+        tube('muzzle','precisionDark',-2.003,.084,.053),
+        tube('upper-barrel-detail','precisionEdge',-1.580,.191,.031,.078),
+        group('front-sight-assembly',[
+          tube('front-sight-seat','precisionDark',-1.958,.042,.063),
+          profile('front-sight-post','precisionEdge',.019,[[-1.977,.062],[-1.975,.130],[-1.969,.156],
+            [-1.953,.156],[-1.948,.134],[-1.940,.063]]),
+        ]),
+      ]),
+      group('receiver-assembly',[
+        profile('receiver','precisionSteel',.120,[[-.923,.049],[-.890,.093],[-.836,.116],[-.361,.117],
+          [-.315,.087],[-.295,.053],[-.296,-.025],[-.330,-.060],[-.799,-.060],[-.903,-.024]]),
+        sideDetail('receiver-seam','precisionDark',.060,[[-.875,.012],[-.829,.027],[-.330,.025],
+          [-.317,.013],[-.339,.003],[-.829,.001]]),
+        sideDetail('receiver-relief','svdRecess',.061,[[-.853,-.028],[-.817,-.016],[-.676,-.016],
+          [-.666,-.027],[-.694,-.036],[-.816,-.037]]),
+        opticSeat(-.589,.144),
+      ]),
+      group('magazine-assembly',[
+        {...profile('magazine','precisionPolymer',.092,[[-.802,-.052],[-.608,-.051],[-.613,-.139],
+          [-.621,-.222],[-.632,-.253],[-.824,-.222],[-.809,-.155]]),bevel:.006,edgeDepth:.073},
+        profile('magazine-floor','precisionDark',.103,[[-.826,-.213],[-.631,-.242],[-.630,-.260],[-.826,-.232]]),
+        ...[-.772,-.722,-.672].map((z,i)=>sideDetail(`magazine-rib-${i+1}`,'precisionEdge',.046,
+          [[z-.008,-.081],[z+.005,-.085],[z+.001,-.143],[z-.013,-.143],[z-.013,-.197],
+            [z-.022,-.199],[z-.022,-.149],[z-.015,-.136]])),
+        sideDetail('magazine-cross-rib','precisionEdge',.048,[[-.800,-.139],[-.635,-.157],
+          [-.636,-.165],[-.800,-.148]]),
+      ]),
+      ...hands(source,[0,.042,-.028],[0,.062,-.377]),
+    ],
+  };
+}

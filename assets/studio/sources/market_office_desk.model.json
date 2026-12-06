@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "market_office_desk",
+  "name": "通用办公桌",
+  "category": "furniture",
+  "materials": {
+    "woodgrain": {
+      "color": "#85745c"
+    },
+    "laminate": {
+      "color": "#999483"
+    }
+  },
+  "parts": [
+    {
+      "id": "top",
+      "type": "box",
+      "size": [
+        1.44,
+        0.052,
+        0.72
+      ],
+      "position": [
+        0,
+        0.738,
+        0
+      ],
+      "material": "woodgrain"
+    },
+    {
+      "id": "side_panel",
+      "type": "box",
+      "size": [
+        0.07,
+        0.71,
+        0.62
+      ],
+      "position": [
+        -0.63,
+        0.355,
+        0
+      ],
+      "material": "laminate"
+    },
+    {
+      "id": "pedestal",
+      "type": "box",
+      "size": [
+        0.38,
+        0.705,
+        0.59
+      ],
+      "position": [
+        0.47,
+        0.3525,
+        0
+      ],
+      "material": "laminate"
+    },
+    {
+      "id": "modesty_panel",
+      "type": "box",
+      "size": [
+        0.89,
+        0.39,
+        0.035
+      ],
+      "position": [
+        -0.18,
+        0.46,
+        -0.28
+      ],
+      "material": "laminate"
+    },
+    {
+      "id": "drawer",
+      "type": "box",
+      "size": [
+        0.335,
+        0.166,
+        0.026
+      ],
+      "position": [
+        0.47,
+        0.21,
+        0.299
+      ],
+      "material": "woodgrain",
+      "repeat": {
+        "axis": "y",
+        "count": 3,
+        "spacing": 0.175
+      }
+    },
+    {
+      "id": "pull",
+      "type": "box",
+      "size": [
+        0.115,
+        0.022,
+        0.023
+      ],
+      "position": [
+        0.47,
+        0.22,
+        0.324
+      ],
+      "material": "aluminum",
+      "repeat": {
+        "axis": "y",
+        "count": 3,
+        "spacing": 0.175
+      }
+    }
+  ]
+}

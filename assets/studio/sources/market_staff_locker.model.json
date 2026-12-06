@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "id": "market_staff_locker",
+  "name": "双门更衣柜",
+  "category": "furniture",
+  "materials": {
+    "vent_dark": {
+      "color": "#303634"
+    }
+  },
+  "parts": [
+    {
+      "id": "feet",
+      "type": "box",
+      "size": [
+        0.06,
+        0.03,
+        0.06
+      ],
+      "position": [
+        0.34,
+        0.015,
+        -0.19
+      ],
+      "material": "rubber",
+      "mirror": {
+        "axis": "x"
+      },
+      "repeat": {
+        "axis": "z",
+        "count": 2,
+        "spacing": 0.38
+      }
+    },
+    {
+      "id": "side_panel",
+      "type": "box",
+      "size": [
+        0.03,
+        1.77,
+        0.48
+      ],
+      "position": [
+        0.385,
+        0.915,
+        0
+      ],
+      "material": "painted_metal",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "top_panel",
+      "type": "box",
+      "size": [
+        0.74,
+        0.03,
+        0.48
+      ],
+      "position": [
+        0,
+        1.785,
+        0
+      ],
+      "material": "painted_metal"
+    },
+    {
+      "id": "bottom_panel",
+      "type": "box",
+      "size": [
+        0.74,
+        0.03,
+        0.48
+      ],
+      "position": [
+        0,
+        0.045,
+        0
+      ],
+      "material": "painted_metal"
+    },
+    {
+      "id": "back_panel",
+      "type": "box",
+      "size": [
+        0.74,
+        1.71,
+        0.02
+      ],
+      "position": [
+        0,
+        0.915,
+        -0.229
+      ],
+      "material": "painted_metal"
+    },
+    {
+      "id": "door",
+      "type": "box",
+      "size": [
+        0.35,
+        1.66,
+        0.016
+      ],
+      "position": [
+        0.185,
+        0.915,
+        0.222
+      ],
+      "material": "steel",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "handle",
+      "type": "box",
+      "size": [
+        0.02,
+        0.1,
+        0.012
+      ],
+      "position": [
+        0.03,
+        0.96,
+        0.233
+      ],
+      "material": "aluminum",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "vent",
+      "type": "box",
+      "size": [
+        0.24,
+        0.008,
+        0.006
+      ],
+      "position": [
+        0.185,
+        1.4,
+        0.235
+      ],
+      "material": "vent_dark",
+      "mirror": {
+        "axis": "x"
+      },
+      "repeat": {
+        "axis": "y",
+        "count": 3,
+        "spacing": 0.03
+      }
+    }
+  ]
+}

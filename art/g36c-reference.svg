@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 348" role="img" aria-labelledby="title">
+  <title id="title">Dead Frequency · G36C 侧视概念稿</title>
+  <rect width="760" height="348" fill="#d8ddd7"/>
+  <g stroke-linejoin="round">
+    <path fill="#282f32" d="M62 109h31v25H62l-8-5v-15z"/>
+    <path fill="#596165" d="M59 116h29v4H59z"/>
+    <path fill="#333a3e" d="M92 105l12-13 106-4 33 17-18 65-121 4-12-15z"/>
+    <path fill="#4b5458" d="M104 92l108-4 27 14-123 7-17 14z"/>
+    <path fill="#252d31" d="M112 168h13v24h-9l-5-7z"/>
+    <path fill="#1a2225" d="M122 116h24l5 4-5 5h-24l-4-5zm36-1h26l4 5-4 5h-26l-4-5z"/>
+    <path fill="#20272a" d="M126 141h83l8 5-6 12h-83l-6-6z"/>
+    <path fill="none" stroke="#596268" stroke-width="5" d="M134 144v13m12-13v13m12-13v13m12-13v13m12-13v13m12-13v13"/>
+    <path fill="#3a4248" d="M207 92l263-6 52 8 15 22-6 52-30 16-220-3-39-18-28-31z"/>
+    <path fill="#50595e" d="M217 93l258-7 47 9 6 9-62-6-249 8z"/>
+    <path fill="#22292d" d="M310 119l70-4 9 10-12 13-65 2z"/>
+    <path fill="#657075" d="M324 122l47-2 7 5-6 4-47 1z"/>
+    <path fill="#343d41" d="M294 159l93-6 32 12-16 24-101 2-10-10z"/>
+    <path fill="#333a3e" d="M296 183l75 8-10 44-16 44-21 44-69-23 21-53 12-46z"/>
+    <path fill="#657067" d="M306 195l52 6-10 43-15 40-16 31-48-16 17-48 12-45z"/>
+    <path fill="#768176" d="M348 202l7 1-11 43-22 57-7-2 23-57z"/>
+    <path fill="#333b3e" d="M257 294l72 23-5 14-72-24z"/>
+    <path fill="#30373b" d="M454 172l64-1-2 39 28 57-48 26-36-64-18-21z"/>
+    <path fill="#454d50" d="M469 184l34-4 3 30 24 52-30 16-30-59z"/>
+    <path fill="none" stroke="#232a2d" stroke-width="8" d="M407 178l2 24 14 13h22l16-17"/>
+    <path fill="none" stroke="#242c30" stroke-width="5" d="M428 175q-3 17 8 24"/>
+    <circle cx="480" cy="154" r="9" fill="#242c30"/>
+    <path fill="#667176" d="M474 151h16v4h-16z"/>
+    <circle cx="466" cy="158" r="2.4" fill="#8a4d44"/>
+    <path fill="#30373b" fill-rule="evenodd" d="M523 94q29 9 55 17h121l14-4 6 7v136l-10 8-18-6-10-41q-19-35-54-37l-102 1z M546 123v33h33l10-33z M600 121l-12 36 50 1q33 6 56 32v-69z"/>
+    <path fill="#515a5e" d="M527 95q31 8 53 16h119v8H575l-48-13z"/>
+    <path fill="#232a2d" d="M705 109h13l2 10v130l-10 9-13-6 5-140z"/>
+    <path fill="#333c40" d="M200 91l25-40 37-8 16 13-31 17-11 25z M464 89l4-23 25-22 30 13 7 33z"/>
+    <path fill="#2b3236" d="M242 49h278v15H242z"/>
+    <path fill="none" stroke="#626c71" stroke-width="4" d="M257 49h246" stroke-dasharray="7 5"/>
+    <path fill="#30383b" d="M243 33h19v13h-19zm258 0h17v14h-17z"/>
+  </g>
+</svg>

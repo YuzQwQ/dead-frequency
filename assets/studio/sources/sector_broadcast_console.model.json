@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "sector_broadcast_console",
+  "name": "07 转播大楼调度操作台",
+  "category": "industrial",
+  "materials": {
+    "console_screen": {
+      "color": "#26393a"
+    },
+    "console_surface": {
+      "color": "#737d75"
+    },
+    "slider": {
+      "color": "#b0a684"
+    }
+  },
+  "parts": [
+    {
+      "id": "side_panel",
+      "type": "box",
+      "size": [
+        0.08,
+        0.75,
+        0.78
+      ],
+      "position": [
+        0.76,
+        0.375,
+        0
+      ],
+      "material": "steel",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "back_panel",
+      "type": "box",
+      "size": [
+        1.44,
+        0.6,
+        0.05
+      ],
+      "position": [
+        0,
+        0.4,
+        -0.365
+      ],
+      "material": "painted_metal"
+    },
+    {
+      "id": "control_surface",
+      "type": "box",
+      "size": [
+        1.5,
+        0.05,
+        0.62
+      ],
+      "position": [
+        0,
+        0.8,
+        0.05
+      ],
+      "rotation": [
+        16,
+        0,
+        0
+      ],
+      "material": "console_surface"
+    },
+    {
+      "id": "screen",
+      "type": "box",
+      "size": [
+        0.42,
+        0.26,
+        0.025
+      ],
+      "position": [
+        0.4,
+        1.07,
+        -0.18
+      ],
+      "rotation": [
+        -10,
+        0,
+        0
+      ],
+      "material": "console_screen",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "screen_support",
+      "type": "box",
+      "size": [
+        0.05,
+        0.18,
+        0.05
+      ],
+      "position": [
+        0.4,
+        0.96,
+        -0.18
+      ],
+      "material": "plastic_dark",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "slider",
+      "type": "box",
+      "size": [
+        0.02,
+        0.012,
+        0.08
+      ],
+      "position": [
+        -0.24,
+        0.788,
+        0.2
+      ],
+      "material": "slider",
+      "repeat": {
+        "axis": "x",
+        "count": 5,
+        "spacing": 0.12
+      },
+      "rotation": [
+        16,
+        0,
+        0
+      ]
+    }
+  ]
+}

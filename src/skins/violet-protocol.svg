@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="512" viewBox="0 0 2048 512">
+  <!-- Side-view paint panels, drawn muzzle-left. Each panel is sampled independently. -->
+  <defs><g id="upper-coat">
+    <path fill="#29282d" d="M0 0h1016v152H0z"/>
+    <path fill="#b8b3ab" d="M0 0h236l-52 48h-47L74 106H0zm581 0h301l-53 48h-73l-115 104H415z"/>
+    <path fill="#52535a" d="M0 106h74l-50 46H0zm777-58h52l-43 39h-52z"/>
+    <path fill="#7041ad" d="M108 152 275 0h54L162 152zm431 0L706 0h75L614 152z"/>
+    <path fill="#52535a" d="M345 19h98l-15 14h-98zm593 102h52l-13 12h-52z"/>
+  </g></defs>
+  <svg x="4" y="4" width="1016" height="152" viewBox="0 0 1016 152" overflow="hidden">
+    <use href="#upper-coat"/>
+    <text x="365" y="91" fill="#969296" font-family="monospace" font-weight="700" font-size="22" letter-spacing="1">SCAR-L</text>
+    <path fill="none" stroke="#969296" stroke-width="3" d="m817 105 13-22 13 22zm8-4 5-9 5 9"/>
+  </svg>
+  <svg x="1028" y="168" width="1016" height="152" viewBox="0 0 1016 152" overflow="hidden">
+    <use href="#upper-coat"/>
+    <!-- The ejection port covers the lettering position used on the left side. -->
+    <text x="252" y="123" fill="#969296" font-family="monospace" font-weight="700" font-size="22" letter-spacing="1">SCAR-L</text>
+    <path fill="none" stroke="#969296" stroke-width="3" d="m198 118 13-22 13 22zm8-4 5-9 5 9"/>
+  </svg>
+  <svg x="1028" y="4" width="568" height="106" viewBox="0 0 568 106" overflow="hidden">
+    <path fill="#29282d" d="M0 0h568v106H0z"/>
+    <path fill="#7041ad" d="M283 0h45l-79 74h-45z"/>
+    <path fill="#52535a" d="M191 74h45l-12 11h-45z"/>
+  </svg>
+  <svg x="8" y="168" width="408" height="330" viewBox="0 0 408 330" overflow="hidden">
+    <path fill="#b8b3ab" d="M0 0h408v330H0z"/>
+    <path fill="#29282d" d="M0 0h88L0 79zm408 102v228H160z"/>
+    <path fill="#52535a" d="m0 79 28-28h38L0 113zM302 313l106-98v30l-92 85h-33z"/>
+    <path fill="#7041ad" d="M68 181 264 0h52L120 181z"/>
+    <path fill="#6d6b71" transform="translate(37 0)" d="M169 105h3v15h-3zm6 0h2v15h-2zm5 0h4v15h-4zm7 0h2v15h-2zm4 0h1v15h-1zm4 0h5v15h-5zm8 0h2v15h-2zm4 0h3v15h-3zm6 0h1v15h-1zm4 0h4v15h-4zm7 0h2v15h-2z"/>
+    <text x="202" y="139" fill="#6d6b71" font-family="monospace" font-weight="700" font-size="18" letter-spacing="1">VP-07</text>
+  </svg>
+  <svg x="428" y="168" width="258" height="326" viewBox="0 0 258 326" overflow="hidden">
+    <path fill="#302f35" d="M0 0h258v326H0z"/>
+    <path fill="#7041ad" d="M0 300 238 72h40L12 326H0z"/>
+    <path fill="#52535a" d="M0 22h258v9H0z"/>
+  </svg>
+  <svg x="698" y="168" width="254" height="328" viewBox="0 0 254 328" overflow="hidden">
+    <path fill="#29282d" d="M0 0h254v328H0z"/>
+    <path fill="#7041ad" d="M0 270h254v58H0z"/>
+  </svg>
+</svg>

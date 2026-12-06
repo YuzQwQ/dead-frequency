@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "id": "market_kitchen_prep_sink",
+  "name": "丰裕超市不锈钢水槽工作台",
+  "category": "furniture",
+  "parts": [
+    {
+      "id": "side_top",
+      "type": "box",
+      "size": [
+        0.12,
+        0.05,
+        0.68
+      ],
+      "position": [
+        0.715,
+        0.98,
+        0
+      ],
+      "material": "steel",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "front_top",
+      "type": "box",
+      "size": [
+        1.31,
+        0.05,
+        0.1
+      ],
+      "position": [
+        0,
+        0.98,
+        0.29
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "back_top",
+      "type": "box",
+      "size": [
+        1.31,
+        0.05,
+        0.1
+      ],
+      "position": [
+        0,
+        0.98,
+        -0.29
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "basin_bottom",
+      "type": "box",
+      "size": [
+        0.9,
+        0.02,
+        0.48
+      ],
+      "position": [
+        0,
+        0.82,
+        0
+      ],
+      "material": "aluminum"
+    },
+    {
+      "id": "basin_wall",
+      "type": "box",
+      "size": [
+        0.9,
+        0.14,
+        0.03
+      ],
+      "position": [
+        0,
+        0.89,
+        -0.225
+      ],
+      "material": "plastic_dark",
+      "repeat": {
+        "axis": "z",
+        "count": 2,
+        "spacing": 0.45
+      }
+    },
+    {
+      "id": "basin_side",
+      "type": "box",
+      "size": [
+        0.03,
+        0.14,
+        0.42
+      ],
+      "position": [
+        0.435,
+        0.89,
+        0
+      ],
+      "material": "plastic_dark",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "faucet_base",
+      "type": "box",
+      "size": [
+        0.07,
+        0.03,
+        0.07
+      ],
+      "position": [
+        -0.45,
+        1.005,
+        -0.25
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "faucet_neck",
+      "type": "box",
+      "size": [
+        0.05,
+        0.11,
+        0.05
+      ],
+      "position": [
+        -0.45,
+        1.065,
+        -0.25
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "faucet_spout",
+      "type": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.22
+      ],
+      "position": [
+        -0.45,
+        1.11,
+        -0.155
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "lower_shelf",
+      "type": "box",
+      "size": [
+        1.4,
+        0.04,
+        0.55
+      ],
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "leg",
+      "type": "box",
+      "size": [
+        0.06,
+        0.94,
+        0.06
+      ],
+      "position": [
+        0.72,
+        0.47,
+        -0.28
+      ],
+      "material": "steel",
+      "mirror": {
+        "axis": "x"
+      },
+      "repeat": {
+        "axis": "z",
+        "count": 2,
+        "spacing": 0.56
+      }
+    }
+  ]
+}

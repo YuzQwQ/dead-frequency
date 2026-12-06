@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>容器预览 / Dead Frequency</title>
+<style>
+  :root { color-scheme: dark; font: 16px "Segoe UI", "Microsoft YaHei", sans-serif; color: #e9e8db; background: #19201d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; overflow: hidden; }
+  #stage { position: absolute; inset: 0; }
+  #stage canvas { display: block; }
+  #labels { position: absolute; left: 0; right: 0; bottom: 22px; display: flex; pointer-events: none; }
+  #labels span { flex: 1; text-align: center; font: 600 .82rem "Segoe UI", "Microsoft YaHei", sans-serif;
+    color: #cbd6cb; letter-spacing: .06em; }
+  #labels span b { display: block; font: 400 .72rem Consolas, monospace; color: #8d9c90; margin-top: 4px; }
+</style>
+<body>
+<main id="stage"></main>
+<div id="labels"></div>
+<script type="module" src="/src/tools/container-preview.ts"></script>

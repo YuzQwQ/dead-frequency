@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, realpath, rm } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
@@ -10,6 +10,7 @@ if (existsSync('.browser') && !process.env.PLAYWRIGHT_BROWSERS_PATH) {
   process.env.PLAYWRIGHT_BROWSERS_PATH=resolve('.browser');
 }
 const {chromium}=await import('playwright');
+const audioCount=(await readdir(new URL('../src/audio/',import.meta.url))).filter(name=>name.endsWith('.wav')).length;
 let url=process.env.DF_TEST_URL;
 let vite;
 const sleep=ms=>new Promise(done=>setTimeout(done,ms));
@@ -54,7 +55,10 @@ try {
     Math.random=() => ((seed=(seed*1664525+1013904223)>>>0)/4294967296);
   });
 
-  const state=()=>page.evaluate(()=>window.deadFrequencyState());
+  const state=async()=>{
+    await page.waitForFunction(()=>typeof window.deadFrequencyState==='function');
+    return page.evaluate(()=>window.deadFrequencyState());
+  };
   const stored=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('dead-frequency.profile')));
   const until=async (check,label,timeout) => {
     try { return await waitUntil(async()=>check(await state()),label,timeout); }
@@ -124,37 +128,83 @@ try {
     await until(s=>s.locked && s.panel===null,'pointer lock resumes');
   }
   async function deploy() {
+    await page.evaluate(async()=>{
+      if (window.sectorRegressionReady) return;
+      const {starts}=await import('/src/sector.ts');
+      const {Raid}=await import('/src/raid.ts');
+      starts.splice(0,starts.length,starts.find(start=>start.id==='S01'));
+      const update=Raid.prototype.update;
+      Raid.prototype.update=function(dt) {window.sectorRegressionRaid=this;return update.call(this,dt);};
+      window.sectorRegressionReady=true;
+    });
     await click('开始出击');
     await until(s=>s.locked && s.panel===null,'pointer lock starts');
+  }
+  async function standAt(x,z,yaw=0) {
+    await page.evaluate(({x,z,yaw})=>{
+      const raid=window.sectorRegressionRaid;
+      Object.assign(raid.player,{x,z,yaw,pitch:0,feet:0});
+    },{x,z,yaw});
   }
 
   await page.goto(url+'/?qa');
   await waitUntil(()=>page.evaluate(()=>window.deadFrequencyState?.().rendering?.geometries>0),'WebGL scene');
   await screenshot('hideout');
   await click('仓库与整备');
-  /* 仓库：容量读数、分类计数、筛选 / 搜索 / 清除筛选，全部只重绘网格 */
-  assert.match(await page.locator('.stash-count').first().textContent(),/^9 \/ 200 格/);
-  assert.equal(await page.locator('.stash-filter .pill').count(),9);
-  assert.equal(await page.locator('.stash-grid .cell').count(),4);
-  const cells=()=>page.evaluate(()=>document.querySelectorAll('.stash-grid .cell').length);
+  /* 仓库筛选只改变原位高亮，保留格子和容量 */
+  assert.match(await page.locator('.stash-count').first().textContent(),/^10 \/ 200 格/);
+  assert.equal(await page.locator('.stash-filter .pill').count(),11);
+  assert.equal(await page.locator('.stash-grid .cell').count(),5);
+  const matched=()=>page.locator('.stash-grid .stash-matched').count();
   await page.locator('.stash-filter .pill').filter({hasText:'装备'}).click();
-  await waitUntil(async()=>await cells()===3,'stash filter gear');
+  await waitUntil(async()=>await matched()===3,'stash filter gear');
   await page.locator('.stash-filter .pill').filter({hasText:'医疗'}).click();
-  await waitUntil(async()=>await cells()===1,'stash filter medical');
+  await waitUntil(async()=>await matched()===2,'stash filter medical');
   await page.locator('[data-stash-search]').fill('弹');
-  await waitUntil(async()=>await cells()===0,'stash search narrows to empty');
+  await waitUntil(async()=>await matched()===0,'stash search has no match');
+  assert.equal(await page.locator('.stash-grid .cell').count(),5);
+  assert.equal(await page.locator('.stash-grid .stash-dimmed').count(),5);
   await page.locator('[data-stash-reset]').click();
-  await waitUntil(async()=>await cells()===4,'stash reset clears filter');
-  await page.locator('[data-stash-sort]').selectOption('name');
-  await waitUntil(async()=>await cells()===4,'stash sort keeps every entry');
+  assert.equal(await page.locator('.stash-grid .stash-dimmed').count(),0);
   await screenshot('stash');
   await kitItem('Remington 870','主武器');
-  await kitItem('12 号鹿弹','放入背包');
+  await kitItem('12×70mm 00 Buckshot','放入背包');
   await click('行动简报');
   await deploy();
-  await until(s=>s.sounds===12,'12 audio samples decoded');
-  assert.equal(assets.size,12);
+  await until(s=>s.sounds===audioCount,`${audioCount} audio samples decoded`);
+  assert.equal(assets.size,audioCount);
   await until(s=>s.combat==='p12','equipped Remington 870');
+  /* 剩余三个入口各出一支队，队内共用一个预留出口。 */
+  const rivals=(await state()).enemies.filter(unit=>unit.kind==='salvager');
+  assert.ok(rivals.length>=3&&rivals.length<=9);
+  assert.deepEqual([...new Set(rivals.map(unit=>unit.squadId))].sort(),['S02','S03','S04']);
+  assert.deepEqual([...new Set(rivals.map(unit=>unit.exit))].sort(),['C','D']);
+  /* 回收员穿的是通用人形贴图：外套/袖/裤/靴/手套五件都该有贴图，纯色回落说明没生效 */
+  const uniform=await page.evaluate(()=>{
+    const unit=window.sectorRegressionRaid.enemies.units.find(entry=>entry.kind==='salvager');
+    const mapped=[];
+    unit.model.root.traverse(node=>{
+      if (node.isMesh && node.material?.map) mapped.push(node.name);
+    });
+    return mapped;
+  });
+  for (const part of ['jacket','sleeve','trouser seat','glove']) {
+    assert.ok(uniform.some(name=>name.includes(part)),`回收员的${part}缺少制服贴图，实际 ${uniform.join(' / ')}`);
+  }
+  /* 头骨用简化面部贴图，不再由立体方块拼豆豆眼 */
+  const faced=await page.evaluate(()=>{
+    const unit=window.sectorRegressionRaid.enemies.units.find(entry=>entry.kind==='salvager');
+    let skull=false,nose=false,beanEyes=false;
+    unit.model.root.traverse(node=>{
+      if (node.name==='faceted skull' && node.material?.map) skull=true;
+      if (node.name==='nose bridge') nose=true;
+      if (node.name==='eye') beanEyes=true;
+    });
+    return {skull,nose,beanEyes};
+  });
+  assert.equal(faced.skull,true,'回收员头部缺少面部贴图');
+  assert.equal(faced.beanEyes,false,'五官已改贴图，不该再有立体豆豆眼');
+  assert.equal(faced.nose,false,'卡通五官应由贴图表现');
   await screenshot('raid');
 
   /* ESC 按层级关闭：背包 / 地图里按 ESC 回现场，不弹暂停页 */
@@ -163,6 +213,7 @@ try {
   const playerEquipment=page.getByRole('region',{name:'回收员',exact:true});
   const equipmentLayout=()=>playerEquipment.evaluate(panel=>({
     compact:panel.classList.contains('compact-character'),
+    bounds:(()=>{ const {x,y,width,height}=panel.getBoundingClientRect();return {x,y,width,height}; })(),
     slots:[...panel.querySelectorAll('[data-slot]')].map(slot=>slot.dataset.slot),
     storage:[...panel.querySelectorAll('[data-carried]')].map(section=>section.dataset.carried),
   }));
@@ -210,7 +261,7 @@ try {
   console.log('Raid: ESC layering and wheel weapon switch verified.');
 
   await press('f');
-  await until(s=>s.hud.flash,'flashlight on');
+  assert.equal(Object.hasOwn((await state()).hud,'flash'),false);
   await press('c');
   await page.keyboard.down('c');
   await until(s=>s.player.crouched,'crouching');
@@ -223,27 +274,27 @@ try {
   await until(s=>s.panel==='map' && !s.locked,'raid map releases pointer lock');
   await screenshot('map');
   await resume();
-  console.log('First raid: moving, crouching, jumping, flashlight and map verified.');
+  console.log('First raid: moving, crouching, jumping, removed flashlight and map verified.');
 
-  await walk(-4,32.25);
-  await lookAt(-4,30.5,.54);
-  await until(s=>s.hud.prompt.includes('路边工具箱'),'toolbox prompts');
+  await walk(-178,173.8);
+  await lookAt(-178,172,.54);
+  await until(s=>s.hud.prompt.includes('工具箱'),'toolbox prompts');
   /* 靠近才亮描边：身边的工具箱有，北侧的密封柜没有 */
   const lit=await state();
-  assert.equal(lit.caches.length,21);
+  assert.equal(lit.caches.length,await page.evaluate(async()=>(await import('/src/raid-maps.ts')).raidMaps.sector07.containers.length));
   assert.ok(lit.hud.prompt.includes('工具'),'prompt shows the container tier');
-  assert.equal(lit.caches.find(cache=>cache.name==='路边工具箱').highlight,true);
-  assert.equal(lit.caches.find(cache=>cache.name==='密封档案柜').highlight,false);
+  assert.equal(lit.caches.find(cache=>cache.x===-178 && cache.z===172).highlight,true);
+  assert.equal(lit.caches.find(cache=>cache.kind==='sealed').highlight,false);
   await press('e');
   await until(s=>s.panel==='inventory' && !s.locked,'search completes');
-  const cacheGrid=page.locator('.inventory-dialog [data-grid^="c"]');
+  /* 容器栅格的 data-grid 是运行时 id（uuid 可能以 c 开头），改用面板结构定位 */
+  const cacheGrid=page.locator('.inventory-dialog [data-inventory-scroll="loot"] .inventory-grid').first();
   const bagGrid=page.locator('.inventory-dialog [data-carried="backpack"] .inventory-grid');
   /* 开箱先扫描：格子盖着面纱，扫完才亮出物品 */
   const veils=cacheGrid.locator('.scan-veil');
   await veils.first().waitFor({state:'visible'});
   assert.ok(await veils.count()>=1,'fresh containers start scanning');
-  await page.waitForFunction(()=>[...document.querySelectorAll('.scan-veil')]
-    .every(veil=>getComputedStyle(veil).visibility==='hidden'),null,{timeout:6000});
+  await veils.first().waitFor({state:'detached',timeout:12000});
   await playerEquipment.locator('[data-character-preview] canvas').waitFor();
   assert.deepEqual(await equipmentLayout(),standaloneLayout);
   const firstLoot=cacheGrid.locator('.inventory-item').first();
@@ -255,10 +306,13 @@ try {
     await page.mouse.down();
     const point=await grid.evaluate((node,{x,y})=>{
       const modal=node.closest('[data-inventory-scroll]');
+      const unit=parseFloat(getComputedStyle(node).getPropertyValue('--inventory-cell'));
       const rect=node.getBoundingClientRect();
-      modal.scrollTop+=Math.max(0,rect.top+(y+1)*42-modal.getBoundingClientRect().bottom+12);
+      const clip=modal.getBoundingClientRect();
+      modal.scrollTop+=Math.max(0,rect.top+(y+1)*unit-clip.bottom+12);
+      modal.scrollLeft+=Math.max(0,rect.left+(x+1)*unit-clip.right+12);
       const after=node.getBoundingClientRect();
-      return {x:after.left+x*42+22,y:after.top+y*42+22};
+      return {x:after.left+x*unit+22,y:after.top+y*unit+22};
     },{x,y});
     await page.mouse.move(point.x,point.y,{steps:4});
     await page.locator('.inventory-highlight.valid').waitFor();
@@ -269,13 +323,13 @@ try {
   await itemByKey(bagGrid).waitFor();
   await dragTo(itemByKey(bagGrid),cacheGrid,0,0);
   await itemByKey(cacheGrid).waitFor();
-  await click('全部拾取');
+  await click('拾取已识别');
   await until(s=>s.bag.some(item=>item.found),'loot entered pack');
   const collected=(await state()).bag.find(item=>item.found).id;
   await screenshot('loot');
   await cellMenu('.inventory-dialog','压缩敷料','放入容器');
-  await until(s=>s.caches.find(c=>c.name==='路边工具箱').entries.some(item=>item.id==='bandage'),'item moved back');
-  await click('全部拾取');
+  await until(s=>s.caches.find(c=>c.x===-178 && c.z===172).entries.some(item=>item.id==='bandage'),'item moved back');
+  await click('拾取已识别');
   await cellMenu('.inventory-dialog','压缩敷料','丢弃');
   await until(s=>s.caches.some(c=>c.name==='遗落物资' && c.entries.some(item=>item.id==='bandage')),'physical drop');
   await playerEquipment.locator('.cell').first().hover();
@@ -283,12 +337,16 @@ try {
   await until(s=>s.panel===null && s.locked,'escape closes the container and restores pointer lock');
   console.log('First raid: search, pickup, transfer and physical drop verified.');
 
-  await walk(35.9,33.0,true,.64);
+  await walk(-178,178.1,true,.64);
+  const reticle=page.locator('[data-hud="cross"] b');
+  await reticle.waitFor({state:'visible'});
   await page.mouse.down({button:'right'});
   await until(s=>s.hud.ads>.75,'aim down sights');
+  assert.equal(await reticle.isVisible(),false);
   await shot();
   await until(s=>s.hud.rounds===4,'shotgun fires');
   await page.mouse.up({button:'right'});
+  await reticle.waitFor({state:'visible'});
   await until(s=>s.hud.ammo!=='泵动中','pump cycle ends');
   await press('r');
   await until(s=>s.hud.rounds===5 && s.hud.reserve===9,'shotgun loads one shell');
@@ -301,9 +359,10 @@ try {
   await press('r');
   await until(s=>s.hud.rounds===12 && s.hud.reserve===pistolReserve-1,'pistol reload');
   console.log('First raid: Remington 870 and Glock 17 firing, reload and aiming verified.');
-  await walk(35.9,2.35,true,.60);
-  await walk(35,-1.7,false,.40);
-  await until(s=>s.hud.prompt.includes('撤离'),'east extraction available');
+  await standAt(184,108,-Math.PI/2);
+  await page.keyboard.down('w');
+  try { await until(s=>s.hud.prompt.includes('撤离'),'east extraction available'); }
+  finally { await page.keyboard.up('w'); }
   await press('e');
   await until(s=>s.hud?.extraction>0,'extraction countdown');
   await until(s=>s.state==='result','extraction settlement');
@@ -324,33 +383,92 @@ try {
   /* 常驻卸下按钮已移除，改走装备槽右键菜单 */
   await page.locator('.gear-slot').filter({hasText:'Remington 870'}).locator('.cell').click({button:'right'});
   await page.locator('.ctx-row').filter({hasText:'卸下'}).first().click();
-  await click('交易');
-  await cellMenu('.screen-grid > .box','Remington 870','出售');
-  await page.getByRole('button',{name:'买入 · 1,150 CR',exact:true}).click();
-  await page.getByRole('button',{name:'买入 · 75 CR',exact:true}).click();
+  await click('商人');
+  assert.equal(await page.locator('.merchant-card').count(),5);
+  await screenshot('merchant-overview');
+  await page.locator('[data-action="merchant-open"][data-id="elena"]').click();
+  /* 伊莲娜的涂装货单按枪型出售，默认选中 AKM 城市数码。 */
+  assert.equal(await page.getByRole('button',{name:'商品购买',exact:true}).count(),1);
+  assert.match(await page.locator('.merchant-details h2').innerText(),/城市数码涂装/);
+  assert.match(await page.locator('.merchant-total').innerText(),/40,000/);
+  await click('‹ 商人总览');
+  await page.locator('[data-action="merchant-open"][data-id="edgar"]').click();
+  await click('商品出售');
+  await cellMenu('.merchant-shelves','Remington 870','出售');
+  await click('商品购买');
+  const rifleOffer=page.locator('[data-grid="merchant-stock"] [data-id="ar56"]');
+  assert.match(await rifleOffer.locator('..').getAttribute('style'),/span 5/);
+  await rifleOffer.click();
+  await screenshot('merchant-shop');
+  await page.getByRole('button',{name:'买入 · 57,500 CR',exact:true}).click();
+  await page.locator('[data-grid="merchant-stock"] [data-id="ammo_556_m193"]').click();
+  await page.getByRole('button',{name:'买入 · 1,500 CR',exact:true}).click();
   assert.ok((await stored()).stash.some(entry=>entry.id==='ar56'));
   await click('仓库与整备');
   await kitItem('M4A1','主武器');
-  await kitItem('5.56×45mm 弹','放入背包');
+  await kitItem('5.56×45mm M193','放入背包');
+  await click('设置');
+  const aimMode=page.getByLabel('右键瞄准');
+  assert.equal(await aimMode.inputValue(),'hold');
+  await aimMode.selectOption('toggle');
+  await waitUntil(async()=>(await stored())?.settings.aimMode==='toggle','aim mode persists');
+  await page.reload();
+  await click('设置');
+  assert.equal(await aimMode.inputValue(),'toggle');
   await click('行动简报');
   await deploy();
   await until(s=>s.combat==='ar56','rifle loadout');
+  const rightClick=()=>page.mouse.click(650,370,{button:'right'});
+  await rightClick();
+  await until(s=>s.hud.ads>.85,'toggle stays aimed after right mouse release');
+  assert.equal(await reticle.isVisible(),false);
+  await rightClick();
+  await reticle.waitFor({state:'visible'});
+  await rightClick();
+  await until(s=>s.hud.ads>.85,'toggle aims before opening inventory');
+  await press('Tab');
+  await until(s=>s.panel==='inventory' && s.hud.ads===0,'inventory clears toggled aim');
+  await resume();
+  await reticle.waitFor({state:'visible'});
+  await rightClick();
+  await until(s=>s.hud.ads>.85,'toggle aims before switching to knife');
+  await press('3');
+  await until(s=>s.combat==='knife' && !s.hud.aiming,'knife clears toggled aim');
+  await press('1');
+  await until(s=>s.combat==='ar56' && !s.hud.aiming,'return to rifle without toggled aim');
+  await reticle.waitFor({state:'visible'});
+  /* 无头浏览器的帧率随场景变化，按真实时间等 680ms 可能只打出两发；
+     改成按住不放，等弹匣真的掉到 6 发以下再松手。 */
   await page.mouse.down();
-  await sleep(680);
-  await page.mouse.up();
-  await until(s=>s.hud.rounds<=21,'automatic fire');
+  try {
+    await until(s=>s.hud.rounds<=18,'automatic fire',12000);
+  } finally {
+    await page.mouse.up();
+  }
   await press('r');
   await until(s=>s.hud.rounds===24 && s.hud.reserve<15,'rifle reload');
+  await press('Tab');
+  await until(s=>s.panel==='inventory','secure inventory opens');
+  const secureGrid=page.locator('[data-carried="secure"] .inventory-grid');
+  const spareAmmo=page.locator('.carried-column .inventory-item').filter({has:page.locator('.cell[title="5.56×45mm M193"]')});
+  await dragTo(spareAmmo,secureGrid,0,0);
+  await secureGrid.locator('.cell[title="5.56×45mm M193"]').waitFor();
+  assert.ok((await stored()).kit.gear.secure.contents[0].some(entry=>entry.id==='ammo_556_m193'));
+  await resume();
   console.log('Second raid: store purchase, M4A1 automatic fire and reload verified.');
   let current=await state();
   assert.ok(current.enemies.some(unit=>unit.kind==='scav'));
   assert.ok(current.enemies.some(unit=>unit.kind==='echo'));
 
-  // Approach the central echo, test the knife against a live target, then let the dispatch guard engage.
-  await walk(7,29.2);
-  await walk(6.4,23.4);
-  await walk(7.2,17.8);
+  // Set up a live encounter on a clear service lane, using the live enemy state machine.
+  await standAt(20,80);
+  await page.evaluate(()=>{
+    const raid=window.sectorRegressionRaid,echo=raid.enemies.units.find(unit=>unit.kind==='echo');
+    Object.assign(echo,{x:20,z:77,yaw:Math.PI,alert:5});
+  });
   await until(s=>s.enemies.some(unit=>unit.kind==='echo' && unit.state==='attack'),'echo reaches melee range');
+  // Step inside the knife's reach; the Echo can begin its swing just outside it.
+  await standAt(20,79.65);
   await press('3');
   await until(s=>s.combat==='knife','knife is equipped');
   const engaging=(await state()).enemies.find(unit=>unit.kind==='echo' && unit.state==='attack');
@@ -367,14 +485,12 @@ try {
   await press('1');
   await until(s=>s.combat==='ar56','guns switch back after melee');
   console.log('Second raid: knife light strike, heavy thrust, echo death and switching back to the rifle verified.');
-  await walk(7.4,22.5);
-  await walk(11.4,23.9);
-  await walk(10.1,10.0,true,.60);
-  await walk(15.6,5.5);
-  await walk(19.25,1.2);
-  await walk(20,-2.45);
-  await walk(20,-5.15);
-  await lookAt(18,-11,1.4);
+  await standAt(154,59);
+  await page.evaluate(()=>{
+    const raid=window.sectorRegressionRaid,guard=raid.enemies.units.find(unit=>unit.kind==='scav');
+    Object.assign(guard,{x:154,z:49,yaw:Math.PI,alert:5});
+  });
+  await lookAt(154,49,1.4);
   await until(s=>s.hud?.hp<100 || s.state==='result','human enemy deals damage',25000);
   await until(s=>s.state==='result','raid death',45000);
   assert.equal(await page.locator('.result-dialog h1').textContent(),'阵亡');
@@ -384,16 +500,17 @@ try {
   assert.ok(second.stats.kills>=1);
   assert.deepEqual(second.kit.gear,{});
   assert.deepEqual(second.kit.pockets,[[],[],[],[]]);
+  assert.ok(second.kit.gear.secure.contents[0].some(entry=>entry.id==='ammo_556_m193'));
   assert.ok(!second.stash.some(entry=>entry.id==='ar56'));
   await screenshot('death');
   assert.deepEqual(errors,[]);
   await page.close();
-  console.log('Browser: Pointer Lock, movement, aiming, all three weapons, two enemy types, loot, trade, extraction, death and persisted saves passed.');
+  console.log('Browser: Pointer Lock, movement, aiming, all three weapons, three enemy types, loot, trade, extraction, death and persisted saves passed.');
 
   // Serve a dedicated build so another local build can't replace assets during the test.
   productionOutput=await mkdtemp(join(temporaryRoot,'dead-frequency-test-'));
   await build({build:{outDir:productionOutput,emptyOutDir:false},logLevel:'error'});
-  const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.wav':'audio/wav','.svg':'image/svg+xml'};
+  const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.wav':'audio/wav','.mp3':'audio/mpeg','.webp':'image/webp','.svg':'image/svg+xml'};
   staticServer=createServer(async (request,response) => {
     const pathname=new URL(request.url,'http://127.0.0.1').pathname;
     if (!/^\/dead-frequency\/(assets\/[a-z0-9_.-]+|art\/editor\.html)?$/i.test(pathname)) {
@@ -415,12 +532,15 @@ try {
     if (r.status()>=400 && !r.url().endsWith('/favicon.ico')) errors.push(r.status()+' '+r.url());
   });
   await production.goto('http://127.0.0.1:'+staticServer.address().port+'/dead-frequency/');
+  assert.ok(await production.locator('.hideout-room-art').evaluate(image=>image.decode().then(()=>image.naturalWidth>1000)));
+  await production.getByRole('button',{name:/通信终端/}).click();
+  const [minutes,seconds]=(await production.locator('.station-footer strong').first().textContent()).split(':').map(Number);
   await production.getByRole('button',{name:'开始出击',exact:true}).click();
   await production.waitForFunction(()=>Boolean(document.pointerLockElement));
-  await waitUntil(()=>samples.size===12,'production audio at subpath');
+  await waitUntil(()=>samples.size===audioCount,'production audio at subpath');
   assert.equal(await production.evaluate(()=>typeof window.deadFrequencyState),'undefined');
   await production.clock.fastForward(1500);
-  await production.clock.fastForward(15*60*1000);
+  await production.clock.fastForward((minutes*60+seconds)*1000);
   await production.getByRole('heading',{name:'信号窗口关闭',exact:true}).waitFor({timeout:7000});
   const expired=await production.evaluate(()=>JSON.parse(localStorage.getItem('dead-frequency.profile')));
   assert.equal(expired.active,false);

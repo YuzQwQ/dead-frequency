@@ -1,8 +1,9 @@
 import type { Collision } from './collision.ts';
+import type { HitRegion } from './ballistics-data.ts';
 
 export const knifeName='简易小刀';
 export const meleeAttacks={
-  light:{damage:20,windup:.10,recovery:.20,reach:1.45,
+  light:{damage:20,windup:.19,recovery:.36,reach:1.45,
     yaw:[0,-.16,.16,-.32,.32,-.48,.48],pitch:[0,-.21,.13]},
   heavy:{damage:46,windup:.42,recovery:.50,reach:1.80,
     yaw:[0,-.105,.105],pitch:[0,-.13,.08]},
@@ -19,17 +20,17 @@ export class Melee {
 
   get label() {
     const attack=this.motion;
-    if (!attack) return '左键轻击 / 右键重击';
+    if (!attack) return '左键轻击（可长按） / 右键重击';
     if (attack.kind==='light') return attack.side===-1 ? '左侧轻击' : '右侧轻击';
     return attack.elapsed<meleeAttacks.heavy.windup ? '重击蓄势' : '重刺收势';
   }
 
   clearQueue() { this.queuedLight=false; }
 
-  step(dt:number,light:boolean,heavy:boolean,impact:(kind:MeleeKind)=>void) {
+  step(dt:number,light:boolean,heavy:boolean,impact:(kind:MeleeKind)=>void,holdingLight=false) {
     const attack=this.motion;
     if (!attack) {
-      if (heavy || light) this.start(heavy ? 'heavy' : 'light');
+      if (heavy || light || holdingLight) this.start(heavy ? 'heavy' : 'light');
       return;
     }
     const {windup,recovery}=meleeAttacks[attack.kind];
@@ -43,7 +44,7 @@ export class Melee {
     }
     if (attack.elapsed>=end-1e-9) {
       this.motion=null;
-      if (this.queuedLight) this.start('light');
+      if (this.queuedLight || holdingLight) this.start('light');
       this.clearQueue();
     }
   }
@@ -56,12 +57,12 @@ export class Melee {
 
 export type MeleeOrigin={x:number; y:number; z:number; yaw:number; pitch:number};
 type Trace<T>=(x:number,y:number,z:number,dx:number,dy:number,dz:number,reach:number)=>
-  {victim:T;length:number}|null;
+  {victim:T;length:number;weakpoint?:boolean;region?:HitRegion}|null;
 
 export function sweepMelee<T>(kind:MeleeKind,origin:MeleeOrigin,collision:Collision,trace:Trace<T>) {
   const {x,y,z,yaw,pitch}=origin;
   const {reach,yaw:arcs,pitch:tilts}=meleeAttacks[kind];
-  let best:{victim:T;x:number;y:number;z:number;length:number}|null=null;
+  let best:{victim:T;x:number;y:number;z:number;length:number;weakpoint?:boolean;region?:HitRegion}|null=null;
   for (const arc of arcs) {
     for (const tilt of tilts) {
       const elevation=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+tilt));
@@ -72,7 +73,7 @@ export function sweepMelee<T>(kind:MeleeKind,origin:MeleeOrigin,collision:Collis
       const target=trace(x,y,z,dx,dy,dz,wall.distance);
       if (!target) continue;
       const length=target.length;
-      best={victim:target.victim,x:x+dx*length,y:y+dy*length,z:z+dz*length,length};
+      best={victim:target.victim,x:x+dx*length,y:y+dy*length,z:z+dz*length,length,weakpoint:target.weakpoint,region:target.region};
     }
   }
   return best;

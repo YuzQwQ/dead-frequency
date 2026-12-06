@@ -1,0 +1,18 @@
+{
+  "schemaVersion":1,
+  "id":"medical_case",
+  "name":"便携急救箱",
+  "category":"collectible",
+  "materials":{"medical_red":{"color":"#914b42"},"plastic_light":{"color":"#aaa996"}},
+  "icon":{"resolution":512,"yaw":33,"pitch":19,"padding":0.11},
+  "parts":[
+    {"id":"body","type":"rounded_box","size":[0.36,0.25,0.14],"radius":0.019,"material":"plastic_light"},
+    {"id":"edge_strip","type":"box","size":[0.332,0.019,0.012],"material":"plastic_dark","attach":{"target":"body","face":"front","placement":"bottom_center","inset":0.020,"gap":-0.006}},
+    {"id":"cross_x","type":"box","size":[0.094,0.024,0.003],"material":"medical_red","attach":{"target":"body","face":"front","offset":[0,0.005,-0.001]}},
+    {"id":"cross_y","type":"box","size":[0.024,0.092,0.003],"material":"medical_red","attach":{"target":"body","face":"front","offset":[0,0.005,-0.0008]}},
+    {"id":"hinges","type":"box","size":[0.025,0.041,0.014],"material":"steel","attach":{"target":"body","face":"back","placement":"two_edges","axis":"u","inset":0.04,"gap":-0.006}},
+    {"id":"handle","type":"group","attach":{"target":"body","face":"top","gap":-0.003}},
+    {"id":"grip","type":"rounded_box","parent":"handle","size":[0.12,0.019,0.021],"radius":0.004,"position":[0,0.025,0],"material":"plastic_dark"},
+    {"id":"handle_posts","type":"box","parent":"handle","size":[0.017,0.025,0.02],"position":[0.048,0.0125,0],"mirror":{"axis":"x"},"material":"plastic_dark"}
+  ]
+}

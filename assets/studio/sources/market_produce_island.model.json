@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "market_produce_island",
+  "name": "丰裕超市果蔬岛台",
+  "category": "furniture",
+  "materials": {
+    "tray_surface": {
+      "color": "#7f826f"
+    },
+    "divider": {
+      "color": "#b0aa91"
+    }
+  },
+  "parts": [
+    {
+      "id": "side_guard",
+      "type": "box",
+      "size": [
+        0.1,
+        0.85,
+        1.4
+      ],
+      "position": [
+        1.45,
+        0.425,
+        0
+      ],
+      "material": "aluminum",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "base",
+      "type": "box",
+      "size": [
+        2.8,
+        0.16,
+        1.3
+      ],
+      "position": [
+        0,
+        0.08,
+        0
+      ],
+      "material": "plastic_dark"
+    },
+    {
+      "id": "tray_support",
+      "type": "box",
+      "size": [
+        2.8,
+        0.1,
+        1.2
+      ],
+      "position": [
+        0,
+        0.34,
+        0
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "tray",
+      "type": "box",
+      "size": [
+        2.7,
+        0.06,
+        1.1
+      ],
+      "position": [
+        0,
+        0.52,
+        0
+      ],
+      "rotation": [
+        8,
+        0,
+        0
+      ],
+      "material": "tray_surface"
+    },
+    {
+      "id": "divider",
+      "type": "box",
+      "size": [
+        2.7,
+        0.05,
+        0.02
+      ],
+      "position": [
+        0,
+        0.64,
+        -0.35
+      ],
+      "material": "divider",
+      "repeat": {
+        "axis": "z",
+        "count": 3,
+        "spacing": 0.35
+      }
+    }
+  ]
+}

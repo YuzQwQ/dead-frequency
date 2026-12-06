@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "id": "market_office_chair",
+  "name": "通用办公椅",
+  "category": "furniture",
+  "materials": {
+    "cushion": {
+      "color": "#454f4a"
+    }
+  },
+  "parts": [
+    {
+      "id": "seat",
+      "type": "box",
+      "size": [
+        0.46,
+        0.105,
+        0.45
+      ],
+      "position": [
+        0,
+        0.49,
+        0
+      ],
+      "material": "cushion"
+    },
+    {
+      "id": "back",
+      "type": "box",
+      "size": [
+        0.43,
+        0.39,
+        0.084
+      ],
+      "position": [
+        0,
+        0.776,
+        -0.212
+      ],
+      "material": "cushion",
+      "rotation": [
+        -6,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "back_mount",
+      "type": "box",
+      "size": [
+        0.056,
+        0.38,
+        0.048
+      ],
+      "position": [
+        0,
+        0.62,
+        -0.245
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "post",
+      "type": "cylinder",
+      "radius": 0.046,
+      "height": 0.33,
+      "segments": 10,
+      "position": [
+        0,
+        0.257,
+        0
+      ],
+      "material": "steel",
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "wheel_hub",
+      "type": "cylinder",
+      "radius": 0.081,
+      "height": 0.068,
+      "segments": 10,
+      "position": [
+        0,
+        0.113,
+        0
+      ],
+      "material": "plastic_dark",
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "base_0",
+      "type": "box",
+      "size": [
+        0.044,
+        0.048,
+        0.248
+      ],
+      "position": [
+        0,
+        0.111,
+        0.124
+      ],
+      "material": "plastic_dark",
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "wheel_0",
+      "type": "cylinder",
+      "radius": 0.038,
+      "height": 0.043,
+      "segments": 10,
+      "position": [
+        0,
+        0.038,
+        0.241
+      ],
+      "material": "rubber",
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "id": "base_1",
+      "type": "box",
+      "size": [
+        0.044,
+        0.048,
+        0.248
+      ],
+      "position": [
+        0.11793100802059904,
+        0.111,
+        0.038318107302493486
+      ],
+      "material": "plastic_dark",
+      "rotation": [
+        0,
+        72,
+        0
+      ]
+    },
+    {
+      "id": "wheel_1",
+      "type": "cylinder",
+      "radius": 0.038,
+      "height": 0.043,
+      "segments": 10,
+      "position": [
+        0.229204620427132,
+        0.038,
+        0.07447309564436233
+      ],
+      "material": "rubber",
+      "rotation": [
+        0,
+        72,
+        90
+      ]
+    },
+    {
+      "id": "base_2",
+      "type": "box",
+      "size": [
+        0.044,
+        0.048,
+        0.248
+      ],
+      "position": [
+        0.07288537128426668,
+        0.111,
+        -0.10031810730249346
+      ],
+      "material": "plastic_dark",
+      "rotation": [
+        0,
+        144,
+        0
+      ]
+    },
+    {
+      "id": "wheel_2",
+      "type": "cylinder",
+      "radius": 0.038,
+      "height": 0.043,
+      "segments": 10,
+      "position": [
+        0.14165624580248604,
+        0.038,
+        -0.1949730956443623
+      ],
+      "material": "rubber",
+      "rotation": [
+        0,
+        144,
+        90
+      ]
+    },
+    {
+      "id": "base_3",
+      "type": "box",
+      "size": [
+        0.044,
+        0.048,
+        0.248
+      ],
+      "position": [
+        -0.07288537128426666,
+        0.111,
+        -0.10031810730249348
+      ],
+      "material": "plastic_dark",
+      "rotation": [
+        0,
+        216,
+        0
+      ]
+    },
+    {
+      "id": "wheel_3",
+      "type": "cylinder",
+      "radius": 0.038,
+      "height": 0.043,
+      "segments": 10,
+      "position": [
+        -0.141656245802486,
+        0.038,
+        -0.19497309564436233
+      ],
+      "material": "rubber",
+      "rotation": [
+        0,
+        216,
+        90
+      ]
+    },
+    {
+      "id": "base_4",
+      "type": "box",
+      "size": [
+        0.044,
+        0.048,
+        0.248
+      ],
+      "position": [
+        -0.11793100802059905,
+        0.111,
+        0.03831810730249346
+      ],
+      "material": "plastic_dark",
+      "rotation": [
+        0,
+        288,
+        0
+      ]
+    },
+    {
+      "id": "wheel_4",
+      "type": "cylinder",
+      "radius": 0.038,
+      "height": 0.043,
+      "segments": 10,
+      "position": [
+        -0.22920462042713202,
+        0.038,
+        0.07447309564436227
+      ],
+      "material": "rubber",
+      "rotation": [
+        0,
+        288,
+        90
+      ]
+    }
+  ]
+}

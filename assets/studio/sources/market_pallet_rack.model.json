@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "market_pallet_rack",
+  "name": "工业托盘货架",
+  "category": "furniture",
+  "materials": {
+    "beam": {
+      "color": "#a17e49"
+    }
+  },
+  "parts": [
+    {
+      "id": "upright",
+      "type": "box",
+      "size": [
+        0.085,
+        2.602,
+        0.075
+      ],
+      "position": [
+        0.87,
+        1.319,
+        -0.447
+      ],
+      "material": "painted_metal",
+      "repeat": {
+        "axis": "z",
+        "count": 2,
+        "spacing": 0.894
+      },
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "foot",
+      "type": "box",
+      "size": [
+        0.18,
+        0.025,
+        0.16
+      ],
+      "position": [
+        0.87,
+        0.0125,
+        -0.447
+      ],
+      "material": "steel",
+      "repeat": {
+        "axis": "z",
+        "count": 2,
+        "spacing": 0.894
+      },
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "beam",
+      "type": "box",
+      "size": [
+        1.72,
+        0.095,
+        0.08
+      ],
+      "position": [
+        0,
+        0.63,
+        -0.395
+      ],
+      "material": "beam",
+      "repeat": {
+        "axis": "y",
+        "count": 2,
+        "spacing": 1.03
+      },
+      "mirror": {
+        "axis": "z"
+      }
+    },
+    {
+      "id": "deck",
+      "type": "box",
+      "size": [
+        1.67,
+        0.045,
+        0.73
+      ],
+      "position": [
+        0,
+        0.695,
+        0
+      ],
+      "material": "steel",
+      "repeat": {
+        "axis": "y",
+        "count": 2,
+        "spacing": 1.03
+      }
+    },
+    {
+      "id": "side_brace",
+      "type": "box",
+      "size": [
+        0.038,
+        0.82,
+        0.034
+      ],
+      "position": [
+        0.87,
+        1.17,
+        0
+      ],
+      "material": "steel",
+      "rotation": [
+        58,
+        0,
+        0
+      ],
+      "repeat": {
+        "axis": "y",
+        "count": 2,
+        "spacing": 0.76
+      },
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "end_stop",
+      "type": "box",
+      "size": [
+        0.045,
+        0.12,
+        0.084
+      ],
+      "position": [
+        0.78,
+        1.75,
+        -0.395
+      ],
+      "material": "beam",
+      "mirror": {
+        "axis": "x"
+      }
+    }
+  ]
+}

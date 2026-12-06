@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "id": "sector_pump_unit",
+  "name": "水泵房固定式水泵机组",
+  "category": "industrial",
+  "materials": {
+    "cast_iron": {
+      "color": "#5d615e"
+    },
+    "pump_green": {
+      "color": "#596b57"
+    }
+  },
+  "parts": [
+    {
+      "id": "base",
+      "type": "box",
+      "size": [
+        1.35,
+        0.1,
+        0.58
+      ],
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "material": "concrete"
+    },
+    {
+      "id": "motor",
+      "type": "cylinder",
+      "radius": 0.2,
+      "height": 0.6,
+      "segments": 12,
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "position": [
+        -0.3,
+        0.3,
+        0
+      ],
+      "material": "pump_green"
+    },
+    {
+      "id": "motor_end",
+      "type": "cylinder",
+      "radius": 0.21,
+      "height": 0.04,
+      "segments": 12,
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "position": [
+        -0.61,
+        0.3,
+        0
+      ],
+      "material": "cast_iron"
+    },
+    {
+      "id": "coupling",
+      "type": "box",
+      "size": [
+        0.24,
+        0.1,
+        0.1
+      ],
+      "position": [
+        0.1,
+        0.3,
+        0
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "pump_casing",
+      "type": "cylinder",
+      "radius": 0.24,
+      "height": 0.3,
+      "segments": 12,
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "position": [
+        0.35,
+        0.34,
+        0
+      ],
+      "material": "cast_iron"
+    },
+    {
+      "id": "pipe",
+      "type": "cylinder",
+      "radius": 0.065,
+      "height": 0.14,
+      "segments": 12,
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "position": [
+        0.35,
+        0.34,
+        0.24
+      ],
+      "material": "steel",
+      "mirror": {
+        "axis": "z"
+      }
+    },
+    {
+      "id": "gauge_stem",
+      "type": "cylinder",
+      "radius": 0.03,
+      "height": 0.22,
+      "segments": 8,
+      "position": [
+        0.35,
+        0.69,
+        0
+      ],
+      "material": "brass"
+    },
+    {
+      "id": "gauge",
+      "type": "cylinder",
+      "radius": 0.09,
+      "height": 0.12,
+      "segments": 12,
+      "position": [
+        0.35,
+        0.84,
+        0
+      ],
+      "material": "brass"
+    }
+  ]
+}

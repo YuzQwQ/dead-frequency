@@ -3,11 +3,13 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
-import { items } from '../src/data.ts';
+import { items, weapons } from '../src/data.ts';
 import { hasProp } from '../src/props.ts';
+import { isWearable } from '../src/wearables.ts';
+import { attachmentIds } from '../src/weapon-stats.ts';
 
 /* 把模型渲染成物品图标。武器走 side（正交侧视，枪口向左），
-   收集品走 iso（25°~30° 轻俯视 + 弱透视 / 近似等轴测）。
+   穿戴装备使用各自的正交机位，收集品使用原有弱透视等轴机位。
    输出 assets/icons/<id>.png（透明背景），另外拼一张联系表方便整体校对。
    调试：ICON_ELEV / ICON_AZIM / ICON_PERSP 环境变量可临时改相机参数。 */
 
@@ -19,12 +21,13 @@ if (!process.env.PLAYWRIGHT_BROWSERS_PATH && existsSync(cache)) process.env.PLAY
 const { chromium } = await import('playwright');
 
 const SIZE = Number(process.env.ICON_SIZE ?? 512);
-const weapons = ['k9', 'ar56', 'p12'];
-const props = Object.keys(items).filter(id => hasProp(id));
-const all = [...weapons, ...props];
+const weaponIds = Object.keys(weapons);
+const props = Object.keys(items).filter(id => hasProp(id) || items[id].kind==='skin');
+const all = [...weaponIds, ...attachmentIds, ...props];
 const only = process.argv.slice(2).filter(arg => !arg.startsWith('--'));
 const ids = only.length ? only : all;
 const sheetOnly = process.argv.includes('--sheet-only');
+const fixedFrame = process.argv.includes('--fixed-frame');
 
 /* 视角参数透传给渲染舞台，方便不改代码就对比不同俯角 / 透视强度 */
 const viewParams = new URLSearchParams();
@@ -45,21 +48,26 @@ try {
 
   for (const id of ids) {
     if (sheetOnly && !existsSync(join(outDir, `${id}.png`))) continue;
-    const view = weapons.includes(id) ? 'side' : 'iso';
+    const view = weaponIds.includes(id) || items[id]?.kind==='skin' ? 'side' : items[id]?.stashOnly ? 'front-elevated' : isWearable(id) ? 'wearable' : 'iso';
     if (sheetOnly) continue;
     await page.goto(`${url}/art/icon.html?id=${id}&view=${view}${tune ? '&' + tune : ''}`);
     await page.locator('#stage[data-ready="true"]').waitFor();
     /* 舞台会给出紧贴模型的屏幕包围盒；按它裁剪，图标就没有多余空白 */
     const box = String(await page.locator('#stage').getAttribute('data-box')).split(',').map(Number);
+    if (box.length!==4 || box.some(value=>!Number.isFinite(value)) || box[2]<=0 || box[3]<=0)
+      throw new Error(`Invalid framing for ${id}: ${box}`);
     const pad = Math.max(4, Math.round(Math.max(box[2], box[3]) * .035));
     const clip = {
       x: Math.max(0, box[0] - pad), y: Math.max(0, box[1] - pad),
       width: Math.min(SIZE - Math.max(0, box[0] - pad), box[2] + pad * 2),
       height: Math.min(SIZE - Math.max(0, box[1] - pad), box[3] + pad * 2),
     };
-    await page.screenshot({ path:join(outDir, `${id}.png`), omitBackground:true, clip });
+    await page.screenshot({ path:join(outDir, `${id}.png`), omitBackground:true,...(fixedFrame?{}:{clip}) });
   }
   if (errors.length) throw new Error('Page errors:\n' + errors.join('\n'));
+  if (process.argv.includes('--icons-only')) {
+    console.log(`Generated ${ids.length} inventory icons`);
+  } else {
 
   /* 联系表：深色底、8 列，按「武器 / 收集品」分组，方便一眼看出哪张图糊了 */
   const cell = id => `<figure><img src="../../assets/icons/${id}.png" alt="${id}"><figcaption>${items[id].name}</figcaption></figure>`;
@@ -78,7 +86,7 @@ try {
     overflow:hidden; text-overflow:ellipsis; }
 </style>
 <h2>DEAD FREQUENCY / ITEM ICONS</h2>
-<p>${sheetIds.length} 张 · 武器为正交侧视（枪口向左），收集品为 28° 轻俯视 + 弱透视近似等轴测（方位 45°） · 透明背景${missing.length ? ' · 缺：' + missing.join(' ') : ''}</p>
+<p>${sheetIds.length} 张 · 武器正交侧视 · 穿戴装备独立正交机位 · 普通搜刮物弱透视 28° / 45° · 透明背景${missing.length ? ' · 缺：' + missing.join(' ') : ''}</p>
 <div class="grid">${sheetIds.map(cell).join('')}</div>`;
   const sheet = join(root, 'art', 'previews', 'item-icons.png');
   await mkdir(join(root, 'art', 'previews'), { recursive:true });
@@ -92,6 +100,7 @@ try {
   await sheetPage.screenshot({ path:sheet, fullPage:true });
   await writeFile(join(outDir, 'index.json'), JSON.stringify({ size:SIZE, ids:sheetIds }, null, 2) + '\n');
   console.log(`Generated ${sheetIds.length} icons (${SIZE}px) -> assets/icons/ ; contact sheet -> art/previews/item-icons.png`);
+  }
 } finally {
   await browser.close();
   await server?.close();

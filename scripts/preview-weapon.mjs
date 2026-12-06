@@ -50,7 +50,10 @@ try {
   const profile=newProfile();
   if (id==='k9') profile.kit.gear.secondary=stack(id);
   else profile.kit.gear.primary=stack(id);
-  insert(profile.kit.bag,stack(weapons[id].ammo,7));
+  profile.kit.pockets[0].length=0;
+  const ammo=weapons[id].ammo;
+  assert.equal(insert(profile.kit.pockets[0],stack(ammo==='ammo_919_rip' ? 'ammo_556_m193' : 'ammo_919_rip',24)),24);
+  assert.equal(insert(profile.kit.pockets[2],stack(ammo,7)),7);
   await raid.addInitScript(({key,profile})=>{
     localStorage.setItem(key,JSON.stringify(profile));
     let seed=466064;
@@ -60,12 +63,23 @@ try {
   await raid.getByRole('button',{name:'开始出击',exact:true}).click();
   await raid.waitForFunction(id=>window.deadFrequencyState?.().locked && window.deadFrequencyState().combat===id,id);
   await capture(raid,'first-person');
+  if (['akm','g36c','uzi','scar','mk47'].includes(id)) {
+    // Strafe across the spawn lane so a crate ahead cannot stop the walk sample.
+    await raid.keyboard.down('d');
+    try {
+      await raid.waitForFunction(()=>window.deadFrequencyState().hud.moving>2);
+      await capture(raid,'walking');
+    } finally {
+      await raid.keyboard.up('d');
+    }
+  }
   await raid.mouse.down({button:'right'});
   await raid.waitForFunction(()=>window.deadFrequencyState().hud.ads>.96);
   await capture(raid,'ads');
   await raid.mouse.up({button:'right'});
   const capacity=weapons[id].capacity;
   const reserve=await raid.evaluate(()=>window.deadFrequencyState().hud.reserve);
+  assert.equal(reserve,7,'Only the matching ammo in quick slots is available.');
   await raid.mouse.click(680,390);
   await raid.waitForFunction(n=>window.deadFrequencyState().hud.rounds===n,capacity-1);
   if (motion) {
@@ -76,8 +90,17 @@ try {
     const hud=window.deadFrequencyState().hud;
     return hud.rounds===capacity && hud.reserve===reserve-1;
   },{capacity,reserve});
+  if (weapons[id].automatic) {
+    await raid.mouse.down();
+    await raid.waitForFunction(n=>window.deadFrequencyState().hud.rounds<=n,capacity-3);
+    await raid.mouse.up();
+  }
+  await raid.keyboard.press('3');
+  await raid.waitForFunction(()=>window.deadFrequencyState().hud.knife);
+  await raid.keyboard.press(id==='k9' ? '2' : '1');
+  await raid.waitForFunction(id=>window.deadFrequencyState().combat===id,id);
   assert.deepEqual(errors,[]);
-  console.log(`Generated ${id} studio and in-game previews. Fire and reload passed.`);
+  console.log(`Generated ${id} studio and in-game previews. Fire, reload and weapon switching passed.`);
 } finally {
   await browser.close();
   await server?.close();

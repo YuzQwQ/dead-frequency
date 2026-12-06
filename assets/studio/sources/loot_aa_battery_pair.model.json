@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "loot_aa_battery_pair",
+  "name": "干电池双只装",
+  "category": "collectible",
+  "materials": {
+    "battery_body": {
+      "color": "#56676b"
+    },
+    "battery_band": {
+      "color": "#bd9858"
+    },
+    "battery_cap": {
+      "color": "#a6aaa0"
+    },
+    "wrap": {
+      "color": "#83908a"
+    },
+    "print": {
+      "color": "#d4c8a2"
+    },
+    "ink": {
+      "color": "#464e4d"
+    }
+  },
+  "icon": {
+    "resolution": 512,
+    "yaw": 21,
+    "pitch": 48,
+    "padding": 0.14
+  },
+  "parts": [
+    {"id": "body", "type": "cylinder", "material": "battery_body", "radius": 0.011, "height": 0.0475, "segments": 8, "rotation": [90, 0, 0], "position": [-0.0115, 0.011, 0], "repeat": {"axis": "x", "count": 2, "spacing": 0.023}},
+    {"id": "brass_band", "type": "cylinder", "material": "battery_band", "radius": 0.0112, "height": 0.011, "segments": 8, "rotation": [90, 0, 0], "position": [-0.0115, 0.011, -0.016], "repeat": {"axis": "x", "count": 2, "spacing": 0.023}},
+    {"id": "positive_cap", "type": "cylinder", "material": "battery_cap", "radius": 0.0108, "height": 0.003, "segments": 8, "rotation": [90, 0, 0], "position": [-0.0115, 0.011, -0.0234], "repeat": {"axis": "x", "count": 2, "spacing": 0.023}},
+    {"id": "nub", "type": "cylinder", "material": "battery_cap", "radius": 0.004, "height": 0.004, "segments": 8, "rotation": [90, 0, 0], "position": [-0.0115, 0.011, -0.0259], "repeat": {"axis": "x", "count": 2, "spacing": 0.023}},
+    {"id": "negative_cap", "type": "cylinder", "material": "battery_cap", "radius": 0.011, "height": 0.003, "segments": 8, "rotation": [90, 0, 0], "position": [-0.0115, 0.011, 0.0237], "repeat": {"axis": "x", "count": 2, "spacing": 0.023}},
+    {"id": "wrapped_section", "type": "rounded_box", "material": "wrap", "size": [0.046, 0.0218, 0.016], "position": [0, 0.011, 0.006], "radius": 0.003},
+    {"id": "pack_label", "type": "box", "material": "print", "size": [0.03, 0.001, 0.01], "position": [0, 0.022, 0.006]},
+    {"id": "label_bars", "type": "box", "material": "ink", "size": [0.003, 0.001, 0.007], "position": [-0.009, 0.0227, 0.006], "repeat": {"axis": "x", "count": 4, "spacing": 0.006}},
+    {"id": "plus_long", "type": "box", "material": "ink", "size": [0.0015, 0.001, 0.006], "position": [-0.0115, 0.0225, -0.016], "repeat": {"axis": "x", "count": 2, "spacing": 0.023}},
+    {"id": "plus_cross", "type": "box", "material": "ink", "size": [0.006, 0.001, 0.0015], "position": [-0.0115, 0.0227, -0.016], "repeat": {"axis": "x", "count": 2, "spacing": 0.023}}
+  ]
+}

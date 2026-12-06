@@ -1,8 +1,13 @@
 import type { ModelPart, ModelRecipe } from '../model-parts.ts';
 import type { WeaponRecipe } from './weapons.ts';
 import type { WeaponId } from '../data.ts';
+import { isZone } from '../skin-zones.ts';
+import { splitFirstPersonHands } from './hand-parts.ts';
 
-export type EditableModelId=WeaponId|'knife';
+export type EditableModelId=WeaponId|'knife'|'open-hands'|'left-hand-grip';
+export function isStandaloneHand(id:EditableModelId):id is 'open-hands'|'left-hand-grip' {
+  return id==='open-hands'||id==='left-hand-grip';
+}
 type Mutable<T>={-readonly [K in keyof T]:Mutable<T[K]>};
 export type EditablePart=Mutable<ModelPart>;
 export type EditableRecipe=Mutable<ModelRecipe & Partial<Omit<WeaponRecipe,keyof ModelRecipe>>>;
@@ -37,8 +42,10 @@ export function parseModel(value:unknown,id:EditableModelId):EditableRecipe {
       hasLegacyViews=true;
     }
     if (part.hand!==undefined && part.hand!==true) fail('手部标记无效。');
+    if (part.zone!==undefined && !isZone(part.zone)) fail('涂装分区无效。');
     if (part.kind==='group') {
       if (!Array.isArray(part.parts)) fail('分组缺少部件列表。');
+      if (part.scale!==undefined && (!real(part.scale) || part.scale<=0)) fail('分组缩放须为正数。');
       for (const child of part.parts as unknown[]) visit(child);
     } else {
       if (typeof part.material!=='string' || !Object.hasOwn(materials,part.material)) fail('找不到指定材质。');
@@ -95,16 +102,17 @@ export function parseModel(value:unknown,id:EditableModelId):EditableRecipe {
     }
   };
   for (const part of value.parts) visit(part);
-  if (id!=='knife') {
+  if (id!=='knife' && !isStandaloneHand(id)) {
     if (typeof value.concept!=='string' || !vector(value.muzzle,3) || !real(value.sightHeight) ||
       (value.viewDepth!==undefined && !real(value.viewDepth))) throw new Error('武器配方缺少有效的预览或持枪参数。');
     if (value.motion!==undefined && (!object(value.motion) || typeof value.motion.part!=='string' ||
       !names.has(value.motion.part) || !vector(value.motion.travel,3))) throw new Error('泵柄动画部件或行程无效。');
   } else if (value.muzzle!==undefined || value.motion!==undefined || value.sightHeight!==undefined) {
-    throw new Error('当前选择的是小刀，请导入小刀配方。');
+    throw new Error(id==='knife' ? '当前选择的是小刀，请导入小刀配方。'
+      : '当前选择的是手部模型，请导入手部配方。');
   }
   const recipe=value as unknown as EditableRecipe;
-  if (!hasLegacyViews) return recipe;
+  if (!hasLegacyViews) return {...recipe,parts:splitFirstPersonHands(recipe.parts) as EditablePart[]};
   const sharedStock=id==='p12' && recipe.parts.some(part=>part.name==='stock');
   function migrate(parts:EditablePart[]):EditablePart[] {
     return parts.filter(part=>{
@@ -117,6 +125,6 @@ export function parseModel(value:unknown,id:EditableModelId):EditableRecipe {
       return true;
     });
   }
-  recipe.parts=migrate(recipe.parts);
+  recipe.parts=splitFirstPersonHands(migrate(recipe.parts)) as EditablePart[];
   return recipe;
 }

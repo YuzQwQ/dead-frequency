@@ -1,0 +1,39 @@
+.storage-editor {
+  color:#d5d9d7;background:#202629;border:1px solid #627267;
+  width:min(740px,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);
+  padding:1rem;overflow:auto;
+}
+.storage-editor::backdrop { background:#080e11bf; }
+.storage-editor h2 { margin:0;font-size:1.2rem; }
+.storage-editor>label { display:flex;align-items:center;gap:.7rem;margin:.9rem 0; }
+.storage-editor input,.storage-editor select,.storage-editor textarea {
+  color:inherit;background:#171e1b;border:1px solid #526256;padding:.35rem;
+}
+.storage-editor-workspace { display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:1rem;align-items:start; }
+.storage-editor-viewport { max-width:100%;overflow:auto; }
+.storage-editor-board {
+  --layout-cell:27px;
+  display:grid;width:calc(14 * var(--layout-cell));height:calc(14 * var(--layout-cell));
+  grid-template-columns:repeat(14,var(--layout-cell));grid-template-rows:repeat(14,var(--layout-cell));
+  background-color:#1a2220;
+  background-image:linear-gradient(90deg,#46504c 1px,transparent 1px),linear-gradient(#46504c 1px,transparent 1px);
+  background-size:var(--layout-cell) var(--layout-cell);
+  outline:1px solid #46504c;outline-offset:-1px;touch-action:none;
+}
+.storage-editor-board>button {
+  min-width:0;min-height:0;padding:0;margin:1px;border:1px solid #748977;
+  color:#e7eee0;background:#395347e6;font:700 .75rem var(--mono);cursor:grab;
+}
+.storage-editor-board>button[aria-pressed=true] { border-color:#ccce90;background:#667252;z-index:1; }
+.storage-editor-board>button.invalid { border-color:#efa18f;background:#783e36; }
+.storage-editor-controls p { margin:0 0 .75rem;font-size:.82rem;color:#aeb9ae; }
+.storage-editor-fields { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-bottom:.8rem; }
+.storage-editor-fields label { display:grid;gap:.3rem;font-size:.78rem; }
+.storage-editor-fields input { min-width:0; }
+.storage-editor-total { display:block;margin:.55rem 0 .8rem;font:700 .8rem var(--mono); }
+.storage-editor-message { margin:.45rem 0;min-height:1.4rem;color:#e1ad88;font-size:.8rem; }
+.storage-editor summary { cursor:pointer;font-size:.83rem;color:#afbcae; }
+.storage-editor textarea { width:100%;display:block;margin:.5rem 0; }
+@media (max-width:680px) {
+  .storage-editor-workspace { grid-template-columns:minmax(0,1fr); }
+}

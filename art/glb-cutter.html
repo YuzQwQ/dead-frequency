@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLB 切分器 / Dead Frequency</title>
+  </head>
+  <body>
+    <header class="app-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div><p>DEAD FREQUENCY</p><h1>GLB 切分器</h1></div>
+      </div>
+      <nav class="actions" aria-label="操作">
+        <button data-action="open">打开模型</button>
+        <button data-action="reference">参考图</button>
+        <button data-action="undo" title="Ctrl+Z">撤销</button>
+        <button data-action="reset">重置切分</button>
+        <button data-action="export-rules">导出规则</button>
+        <button class="primary" data-action="export-glb">导出 GLB</button>
+      </nav>
+      <input id="file" type="file" accept=".glb,model/gltf-binary" hidden>
+      <input id="reference-file" type="file" accept="image/*" hidden>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel parts-panel" aria-label="部件">
+        <div class="panel-title"><h2>部件</h2><span id="part-count">0</span></div>
+        <div class="panel-tools">
+          <button data-action="lock-others" title="锁定除选中以外的全部部件">锁定其余</button>
+          <button data-action="unlock-all">全部解锁</button>
+          <button data-action="merge-all" title="把当前所有部件合成一个">合并全部</button>
+          <button data-action="export-selected" title="只导出选中的部件">导出选中</button>
+        </div>
+        <div class="part-list" id="part-list"></div>
+      </aside>
+
+      <section class="stage" id="stage">
+        <canvas id="view"></canvas>
+        <img id="reference" hidden alt="参考图">
+        <div class="view-tabs" role="group" aria-label="视图">
+          <button data-view="side" aria-pressed="true">侧视</button>
+          <button data-view="top" aria-pressed="false">顶视</button>
+          <button data-view="front" aria-pressed="false">正视</button>
+        </div>
+        <div class="mode-tabs" role="group" aria-label="模式">
+          <button data-mode="draw" aria-pressed="true">画线 <small>1</small></button>
+          <button data-mode="move" aria-pressed="false">移动 <small>2</small></button>
+        </div>
+        <p class="hint"><b>左键加点</b>连成折线，<b>右键确认</b>切分 · 切到移动模式可拖动线 · 滚轮缩放 · 右键拖拽平移 · Esc 取消当前折线</p>
+      </section>
+
+      <aside class="panel info-panel" aria-label="信息">
+        <div class="panel-title"><h2>状态</h2><span id="view-name">侧视</span></div>
+        <div class="info-body">
+          <div class="kv"><span>三角面</span><span id="tri-count">0</span></div>
+          <div class="kv"><span>顶点</span><span id="vert-count">0</span></div>
+          <div class="kv"><span>部件</span><span id="parts-count">0</span></div>
+          <div class="kv"><span>已锁定</span><span id="lock-count">0</span></div>
+          <div class="kv"><span>切线</span><span id="line-count">0</span></div>
+          <div class="kv"><span>待切割部件</span><span id="target-count">全部未锁定</span></div>
+          <label class="field">参考图透明度
+            <input id="reference-opacity" type="range" min="0" max="100" value="50">
+          </label>
+          <div class="tips">
+            <p>· <b>画线</b>：左键逐点放折点，<b>右键单击</b>确认切分，Esc 放弃；折点两端会自动延伸，保证切透模型。</p>
+            <p>· <b>移动</b>：点线选中，拖折点改形状、拖线段整体平移，改完自动重算；Delete 删除选中的线。</p>
+            <p>· 切线会一直保留，随视图切换显示对应的那几条，方便反复微调。</p>
+            <p>· <b>锁定</b> 🔒：锁住已切好的部件，后续切线不再切到它（会变成半透明）。顶部「锁定其余」= 只留选中那块可切。</p>
+            <p>· 先点选一个部件，新切线只作用于它；不选则切所有未锁定的部件。</p>
+            <p>· <b>合并碎片</b>：先点选中要保留的部件，再 <b>Shift 点击</b>要并进来的那块。切开时被线穿过的小块常落在另一侧，用合并处理。</p>
+            <p>· 点色块改颜色，点名字可重命名（如 <code>stock</code>、<code>body</code>）。</p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="status-bar"><span id="status" role="status" aria-live="polite">打开一个 GLB 开始</span><span id="file-name"></span></footer>
+    <script type="module" src="/src/tools/glb-cutter.ts"></script>
+  </body>
+</html>

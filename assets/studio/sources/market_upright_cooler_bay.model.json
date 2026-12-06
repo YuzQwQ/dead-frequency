@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "id": "market_upright_cooler_bay",
+  "name": "丰裕超市立式冷柜单元",
+  "category": "furniture",
+  "materials": {
+    "vent_dark": {
+      "color": "#2f3533"
+    },
+    "door_frame": {
+      "color": "#a7aaa3"
+    }
+  },
+  "parts": [
+    {
+      "id": "side_panel",
+      "type": "box",
+      "size": [
+        0.04,
+        2.12,
+        0.85
+      ],
+      "position": [
+        0.53,
+        1.06,
+        0
+      ],
+      "material": "door_frame",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "back_panel",
+      "type": "box",
+      "size": [
+        1.02,
+        2.02,
+        0.03
+      ],
+      "position": [
+        0,
+        1.07,
+        -0.41
+      ],
+      "material": "plastic_light"
+    },
+    {
+      "id": "top_panel",
+      "type": "box",
+      "size": [
+        1.02,
+        0.06,
+        0.85
+      ],
+      "position": [
+        0,
+        2.09,
+        0
+      ],
+      "material": "door_frame"
+    },
+    {
+      "id": "bottom_panel",
+      "type": "box",
+      "size": [
+        1.02,
+        0.1,
+        0.85
+      ],
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "material": "plastic_light"
+    },
+    {
+      "id": "door_post",
+      "type": "box",
+      "size": [
+        0.05,
+        1.78,
+        0.03
+      ],
+      "position": [
+        0.5,
+        1.1,
+        0.405
+      ],
+      "material": "door_frame",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "door_rail",
+      "type": "box",
+      "size": [
+        0.96,
+        0.05,
+        0.03
+      ],
+      "position": [
+        0,
+        0.22,
+        0.405
+      ],
+      "material": "door_frame",
+      "repeat": {
+        "axis": "y",
+        "count": 2,
+        "spacing": 1.76
+      }
+    },
+    {
+      "id": "glass",
+      "type": "box",
+      "size": [
+        0.92,
+        1.7,
+        0.008
+      ],
+      "position": [
+        0,
+        1.1,
+        0.415
+      ],
+      "material": "glass"
+    },
+    {
+      "id": "inner_shelf",
+      "type": "box",
+      "size": [
+        0.92,
+        0.025,
+        0.8
+      ],
+      "position": [
+        0,
+        0.6,
+        0.005
+      ],
+      "material": "aluminum",
+      "repeat": {
+        "axis": "y",
+        "count": 3,
+        "spacing": 0.55
+      }
+    },
+    {
+      "id": "vent_panel",
+      "type": "box",
+      "size": [
+        0.92,
+        0.18,
+        0.012
+      ],
+      "position": [
+        0,
+        0.16,
+        0.408
+      ],
+      "material": "vent_dark"
+    },
+    {
+      "id": "vent_slot",
+      "type": "box",
+      "size": [
+        0.88,
+        0.012,
+        0.006
+      ],
+      "position": [
+        0,
+        0.11,
+        0.419
+      ],
+      "material": "aluminum",
+      "repeat": {
+        "axis": "y",
+        "count": 3,
+        "spacing": 0.035
+      }
+    }
+  ]
+}

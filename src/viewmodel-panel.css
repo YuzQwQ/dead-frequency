@@ -35,3 +35,11 @@
 .viewmodel-panel button { padding: .3rem .48rem; margin: .12rem .2rem .12rem 0; font-size: inherit; }
 .viewmodel-panel p { margin: .3rem 0 0; }
 .viewmodel-panel p:empty { display: none; }
+.viewmodel-panel .hand-tuning-angle {
+  grid-template-columns: minmax(0,1fr) max-content;
+  column-gap: .55rem;
+  margin: .4rem 0;
+}
+.hand-tuning-angle span { grid-column: 1; grid-row: 1; }
+.hand-tuning-angle input { grid-column: 1 / -1; grid-row: 2; width: 100%; margin: 0; accent-color: #b6c39c; }
+.hand-tuning-angle output { grid-column: 2; grid-row: 1; text-align: right; font-variant-numeric: tabular-nums; }

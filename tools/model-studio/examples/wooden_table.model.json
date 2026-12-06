@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "wooden_table",
+  "name": "木质办公桌",
+  "category": "furniture",
+  "origin": "bottom_center",
+  "parts": [
+    {"id":"tabletop","type":"rounded_box","size":[1.2,0.06,0.7],"radius":0.012,"position":[0,0.73,0],"material":"wood_light"},
+    {"id":"legs","type":"box","size":[0.06,0.7,0.06],"material":"wood_dark","attach":{"target":"tabletop","face":"bottom","placement":"four_corners","inset":0.06}},
+    {"id":"front_apron","type":"box","size":[1.04,0.075,0.045],"material":"wood_dark","position":[0,0.6625,0.2675],"mirror":{"axis":"z"}},
+    {"id":"side_apron","type":"box","size":[0.045,0.075,0.55],"material":"wood_dark","position":[0.51,0.6625,0],"mirror":{"axis":"x"}}
+  ]
+}

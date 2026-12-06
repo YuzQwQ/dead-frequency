@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "id": "market_filing_cabinet",
+  "name": "多层文件柜",
+  "category": "furniture",
+  "materials": {},
+  "parts": [
+    {
+      "id": "case",
+      "type": "box",
+      "size": [
+        0.47,
+        1.26,
+        0.61
+      ],
+      "position": [
+        0,
+        0.675,
+        0
+      ],
+      "material": "painted_metal"
+    },
+    {
+      "id": "plinth",
+      "type": "box",
+      "size": [
+        0.41,
+        0.045,
+        0.55
+      ],
+      "position": [
+        0,
+        0.0225,
+        -0.006
+      ],
+      "material": "plastic_dark"
+    },
+    {
+      "id": "drawer",
+      "type": "box",
+      "size": [
+        0.435,
+        0.279,
+        0.032
+      ],
+      "position": [
+        0,
+        0.22,
+        0.304
+      ],
+      "material": "steel",
+      "repeat": {
+        "axis": "y",
+        "count": 4,
+        "spacing": 0.305
+      }
+    },
+    {
+      "id": "label_frame",
+      "type": "box",
+      "size": [
+        0.104,
+        0.052,
+        0.014
+      ],
+      "position": [
+        -0.101,
+        0.245,
+        0.324
+      ],
+      "material": "aluminum",
+      "repeat": {
+        "axis": "y",
+        "count": 4,
+        "spacing": 0.305
+      }
+    },
+    {
+      "id": "label",
+      "type": "box",
+      "size": [
+        0.081,
+        0.034,
+        0.005
+      ],
+      "position": [
+        -0.101,
+        0.245,
+        0.333
+      ],
+      "material": "plastic_light",
+      "repeat": {
+        "axis": "y",
+        "count": 4,
+        "spacing": 0.305
+      }
+    },
+    {
+      "id": "pull",
+      "type": "box",
+      "size": [
+        0.092,
+        0.018,
+        0.032
+      ],
+      "position": [
+        0.074,
+        0.22,
+        0.335
+      ],
+      "material": "plastic_dark",
+      "repeat": {
+        "axis": "y",
+        "count": 4,
+        "spacing": 0.305
+      }
+    }
+  ]
+}

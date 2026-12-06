@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "loot_ceramic_fuse",
+  "name": "陶瓷工业保险丝",
+  "category": "collectible",
+  "materials": {
+    "porcelain": {
+      "color": "#c5bc9e"
+    },
+    "collar": {
+      "color": "#969482"
+    },
+    "end_cap": {
+      "color": "#777e75"
+    },
+    "batch_mark": {
+      "color": "#8c5948"
+    }
+  },
+  "icon": {
+    "resolution": 512,
+    "yaw": 42,
+    "pitch": 37,
+    "padding": 0.14
+  },
+  "parts": [
+    {"id": "core", "type": "cylinder", "material": "porcelain", "radius": 0.015, "height": 0.079, "segments": 8, "rotation": [90, 0, 0], "position": [0, 0, 0]},
+    {"id": "caps", "type": "cylinder", "material": "end_cap", "radius": 0.018, "height": 0.021, "segments": 8, "rotation": [90, 0, 0], "position": [0, 0, -0.041], "repeat": {"axis": "z", "count": 2, "spacing": 0.082}},
+    {"id": "lip", "type": "cylinder", "material": "collar", "radius": 0.0184, "height": 0.005, "segments": 8, "rotation": [90, 0, 0], "position": [0, 0, -0.033], "repeat": {"axis": "z", "count": 2, "spacing": 0.066}},
+    {"id": "rings", "type": "cylinder", "material": "porcelain", "radius": 0.0162, "height": 0.003, "segments": 8, "rotation": [90, 0, 0], "position": [0, 0, -0.025], "repeat": {"axis": "z", "count": 2, "spacing": 0.05}},
+    {"id": "batch", "type": "box", "material": "batch_mark", "size": [0.008, 0.001, 0.003], "position": [0, 0.015, -0.009], "repeat": {"axis": "z", "count": 4, "spacing": 0.006}},
+    {"id": "end_contacts", "type": "cylinder", "material": "collar", "radius": 0.011, "height": 0.002, "segments": 8, "rotation": [90, 0, 0], "position": [0, 0, -0.0515], "repeat": {"axis": "z", "count": 2, "spacing": 0.103}}
+  ]
+}

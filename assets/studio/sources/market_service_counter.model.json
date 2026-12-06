@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "market_service_counter",
+  "name": "顾客服务柜台",
+  "category": "furniture",
+  "materials": {
+    "service": {
+      "color": "#667b76"
+    },
+    "laminate": {
+      "color": "#999483"
+    },
+    "woodgrain": {
+      "color": "#85745c"
+    }
+  },
+  "parts": [
+    {
+      "id": "plinth",
+      "type": "box",
+      "size": [
+        1.84,
+        0.12,
+        0.75
+      ],
+      "position": [
+        0,
+        0.06,
+        0
+      ],
+      "material": "plastic_dark"
+    },
+    {
+      "id": "fascia",
+      "type": "box",
+      "size": [
+        1.95,
+        0.98,
+        0.062
+      ],
+      "position": [
+        0,
+        0.619,
+        0.352
+      ],
+      "material": "service"
+    },
+    {
+      "id": "customer_top",
+      "type": "box",
+      "size": [
+        1.98,
+        0.054,
+        0.36
+      ],
+      "position": [
+        0,
+        1.136,
+        0.232
+      ],
+      "material": "laminate"
+    },
+    {
+      "id": "work_top",
+      "type": "box",
+      "size": [
+        1.94,
+        0.052,
+        0.58
+      ],
+      "position": [
+        0,
+        0.882,
+        -0.161
+      ],
+      "material": "woodgrain"
+    },
+    {
+      "id": "end_panel",
+      "type": "box",
+      "size": [
+        0.055,
+        0.94,
+        0.798
+      ],
+      "position": [
+        0.93,
+        0.541,
+        -0.022
+      ],
+      "material": "service",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "storage_divider",
+      "type": "box",
+      "size": [
+        0.048,
+        0.718,
+        0.47
+      ],
+      "position": [
+        0.29,
+        0.465,
+        -0.078
+      ],
+      "material": "laminate"
+    },
+    {
+      "id": "storage_shelf",
+      "type": "box",
+      "size": [
+        0.574,
+        0.034,
+        0.465
+      ],
+      "position": [
+        0.604,
+        0.474,
+        -0.07
+      ],
+      "material": "woodgrain"
+    },
+    {
+      "id": "fascia_band",
+      "type": "box",
+      "size": [
+        1.85,
+        0.062,
+        0.021
+      ],
+      "position": [
+        0,
+        0.68,
+        0.389
+      ],
+      "material": "aluminum"
+    }
+  ]
+}

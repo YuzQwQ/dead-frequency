@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "market_kitchen_shelving",
+  "name": "不锈钢厨具置物柜",
+  "category": "furniture",
+  "materials": {},
+  "parts": [
+    {
+      "id": "post",
+      "type": "box",
+      "size": [
+        0.037,
+        1.66,
+        0.038
+      ],
+      "position": [
+        0.54,
+        0.865,
+        -0.233
+      ],
+      "material": "aluminum",
+      "repeat": {
+        "axis": "z",
+        "count": 2,
+        "spacing": 0.466
+      },
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "leveling_foot",
+      "type": "cylinder",
+      "radius": 0.029,
+      "height": 0.048,
+      "segments": 10,
+      "position": [
+        0.54,
+        0.024,
+        -0.233
+      ],
+      "material": "plastic_dark",
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "repeat": {
+        "axis": "z",
+        "count": 2,
+        "spacing": 0.466
+      },
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "tray",
+      "type": "box",
+      "size": [
+        1.08,
+        0.035,
+        0.475
+      ],
+      "position": [
+        0,
+        0.23,
+        0
+      ],
+      "material": "aluminum",
+      "repeat": {
+        "axis": "y",
+        "count": 3,
+        "spacing": 0.565
+      }
+    },
+    {
+      "id": "tray_edge",
+      "type": "box",
+      "size": [
+        1.051,
+        0.053,
+        0.027
+      ],
+      "position": [
+        0,
+        0.247,
+        0.239
+      ],
+      "material": "steel",
+      "repeat": {
+        "axis": "y",
+        "count": 3,
+        "spacing": 0.565
+      },
+      "mirror": {
+        "axis": "z"
+      }
+    },
+    {
+      "id": "rear_brace",
+      "type": "box",
+      "size": [
+        1.04,
+        0.038,
+        0.03
+      ],
+      "position": [
+        0,
+        1.54,
+        -0.239
+      ],
+      "material": "steel"
+    }
+  ]
+}

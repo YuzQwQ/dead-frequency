@@ -1,22 +1,39 @@
 import './editor.css';
 import p12 from '../models/p12.json' with { type:'json' };
-import ar56 from '../models/ar56.json' with { type:'json' };
+import { ar56Model as ar56 } from '../models/ar56-model.ts';
+import g36c from '../models/g36c.json' with { type:'json' };
+import akm from '../models/akm.json' with { type:'json' };
+import sks from '../models/sks.json' with { type:'json' };
+import uzi from '../models/uzi.json' with { type:'json' };
+import scar from '../models/scar.json' with { type:'json' };
+import mk47 from '../models/mk47.json' with { type:'json' };
+import mp5 from '../models/mp5.json' with { type:'json' };
 import k9 from '../models/k9.json' with { type:'json' };
 import knife from '../models/knife.json' with { type:'json' };
+import openHands from '../models/open-hands.json' with { type:'json' };
+import { leftHandGrip } from '../models/left-hand-grip.ts';
 import p12Drawing from '../../art/p12-reference.svg?url';
 import ar56Drawing from '../../art/m4a1-reference.svg?url';
+import akmDrawing from '../../art/akm-reference.svg?url';
+import mp5Drawing from '../../art/mp5-reference.svg?url';
 import k9Drawing from '../../art/glock17-reference.svg?url';
 import knifeDrawing from '../../art/knife-reference.svg?url';
-import { parseModel } from '../models/format.ts';
-import type { EditableModelId, EditablePart, EditableRecipe } from '../models/format.ts';
+import g36cDrawing from '../../art/g36c-reference.svg?url';
+import sksDrawing from '../../art/sks-reference.svg?url';
+import uziDrawing from '../../art/uzi-reference.svg?url';
+import scarDrawing from '../../art/scar-reference.svg?url';
+import mk47Drawing from '../../art/mk47-reference.svg?url';
+import { isStandaloneHand, parseModel } from '../models/format.ts';
+import type { EditablePart, EditableRecipe } from '../models/format.ts';
 import { EditorViewport } from './editor-viewport.ts';
 import type { Angle, Tool } from './editor-viewport.ts';
 import { duplicatePart, findPart, listNames, stringifyModel, uniqueName } from './editor-parts.ts';
 
 const byId=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
-const source={p12,ar56,k9,knife};
-const defaultPart={p12:'receiver',ar56:'receiver',k9:'slide',knife:'blade'};
-const reference={p12:p12Drawing,ar56:ar56Drawing,k9:k9Drawing,knife:knifeDrawing};
+const source={p12,ar56,g36c,akm,sks,scar,mk47,uzi,mp5,k9,knife,'open-hands':openHands,'left-hand-grip':leftHandGrip};
+type EditableModelId=keyof typeof source;
+const defaultPart={p12:'receiver',ar56:'receiver',g36c:'receiver-assembly',akm:'receiver',sks:'receiver',scar:'receiver-assembly',mk47:'upper-receiver',uzi:'receiver',mp5:'receiver',k9:'slide',knife:'blade'};
+const reference={p12:p12Drawing,ar56:ar56Drawing,g36c:g36cDrawing,akm:akmDrawing,sks:sksDrawing,scar:scarDrawing,mk47:mk47Drawing,uzi:uziDrawing,mp5:mp5Drawing,k9:k9Drawing,knife:knifeDrawing};
 const isModelId=(value:string|null):value is EditableModelId=>value!==null && Object.hasOwn(source,value);
 const names={box:'方盒',barrel:'八边圆柱',profile:'挤出轮廓',loft:'八边截面体',group:'分组'};
 const labels:Record<string,string>={
@@ -25,17 +42,96 @@ const labels:Record<string,string>={
   'forward-tube':'枪管','lower-tube':'下方管身','fore-collar':'前接环','muzzle-band':'枪口外缘','muzzle-shadow':'枪口暗面',
   'top-rib':'顶轨','sight-marker':'前准星',pump:'泵柄','pump-wood':'泵柄木件','pump-comb':'泵柄上缘','pump-band':'泵柄束带',
   'support-hand':'支撑手','firing-hand':'持枪手','right-hand':'持刀手',blade:'刀身',
-  'left-hand':'左手','left-sleeve':'左臂与袖口','left-mitt':'左手掌部与四指','left-thumb':'左拇指',
+  'left-hand':'左手','left-sleeve':'左臂与袖口','left-mitt':'左手掌部','left-thumb':'左拇指',
+  'left-wrist':'左手腕','right-wrist':'右手腕','grip-wrist':'持枪手腕','support-wrist':'支撑手腕',
   'fingers-base':'四指第一节','fingers-middle':'四指第二节','fingers-tip':'四指第三节',
-  'support-sleeve':'支撑臂与袖口','grip-sleeve':'持枪臂与袖口','support-glove':'支撑手套','grip-glove':'持枪手套',
-  'support-thumb':'拇指','grip-thumb':'拇指','sleeve':'手臂与袖口','mitt':'掌部与四指',
+  'support-sleeve':'支撑臂与袖口','grip-sleeve':'持枪臂与袖口','support-glove':'支撑手掌部','grip-glove':'持枪手掌部',
+  'support-thumb':'拇指','grip-thumb':'拇指','sleeve':'手臂与袖口','mitt':'掌部',
   'blade-channel':'刀面槽纹','handle-pin':'握柄铆钉','tail-mark':'橙色尾标',
   'barrel-assembly':'枪管组件','handguard-assembly':'护木组件','receiver-assembly':'机匣组件',
   'carry-handle':'提把','magazine-assembly':'弹匣组件','magazine':'弹匣','grip-assembly':'握把与扳机',
   'stock-assembly':'枪托组件','front-sight-frame':'三角准星','handguard':'护木',
   'slide-assembly':'套筒组件',slide:'套筒','slide-window':'抛壳口','grip-panel':'握把侧面','grip-base':'握把底板',
   guard:'护手',handle:'握柄','spine-mark':'橙色识别块',palm:'掌部',thumb:'拇指',knuckles:'指关节',wrist:'手腕',forearm:'前臂',
+  'rail-assembly':'导轨组件',rail:'顶轨','rail-bridge-front':'导轨前支撑','rail-bridge-mid':'导轨中支撑','rail-bridge-rear':'导轨后支撑',
+  'front-sight-tower':'前准星座','front-sight-aperture':'环形照门','front-sight-post':'准星柱',
+  'rear-sight':'后照门','rear-sight-aperture':'照门孔','rear-sight-detent':'照门卡榫',
+  'flash-hider':'消焰器','flash-hider-tip':'消焰器前段','flash-hider-slot-1':'消焰器开槽一','flash-hider-slot-2':'消焰器开槽二',
+  'barrel-collar':'枪管接环','front-sling-stud':'前背带环','charging-handle':'拉机柄','charging-knob':'拉机柄头',
+  'handguard-seam':'护木接缝','handguard-rail':'下导轨','handguard-vent-1':'散热口一','handguard-vent-2':'散热口二',
+  'bolt-window':'枪机窗口','bolt-window-frame':'枪机窗口边框','ejection-port':'抛壳口',
+  marking:'涂装标记','marking-text':'型号铭文','fire-selector':'快慢机','mag-release':'弹匣释放',
+  magwell:'弹匣井','trigger-housing':'扳机组','magazine-rib-front':'弹匣前竖筋','magazine-rib-rear':'弹匣后竖筋','magazine-stud':'弹匣铆钉',
+  'stock-hinge':'枪托铰接','stock-upper':'枪托上梁','stock-web':'枪托下撑','stock-lower':'枪托斜撑',
+  'stock-butt':'托底板','stock-sling-hole':'背带孔','stock-latch':'枪托卡扣',
+  /* SKS */
+  'muzzle-collar':'枪口套环','muzzle-bore':'枪口内孔','barrel':'枪管','barrel-band':'枪管束带',
+  'front-sight-assembly':'准星组件','front-sight-base':'准星底座','front-sight-hood':'准星护圈',
+  'front-sight-window':'护圈开口','front-sight-lug':'刺刀座',
+  'gas-block':'导气箍','gas-tube':'导气管','handguard-retainer':'护木卡箍',
+  'upper-handguard':'上护木','upper-handguard-band':'上护木前箍','upper-handguard-band-rear':'上护木后箍',
+  'fore-end':'下护木','fore-end-groove':'护木指槽','fore-end-seam':'护木接缝','sling-stud':'背带环座',
+  'receiver-cover':'机匣盖','receiver-cover-seam':'机匣盖接缝','bolt-slot':'枪机导槽',
+  'charging-handle-knob':'拉机柄球头','receiver-pin-front':'机匣销前','receiver-pin-rear':'机匣销后',
+  'receiver-side-seam':'机匣侧缝',
+  'rear-sight-assembly':'照门组件','rear-sight-base':'照门座','rear-sight-leaf':'照门板',
+  'rear-sight-notch':'照门缺口','rear-sight-slider':'照门滑块','rear-sight-pivot':'照门铰销',
+  'magazine-seam':'弹仓接缝','magazine-latch':'弹仓卡榫','trigger-group':'扳机组件',
+  'trigger-guard':'扳机护圈','trigger':'扳机',
+  'stock-wrist-shadow':'枪颈暗面','butt-plate':'托底板','stock-comb-line':'托腮线',
+  'stock-pin-front':'枪托销前','stock-pin-rear':'枪托销后','recoil-crossbolt':'机匣横销',
+  /* UZI */
+  'muzzle-crown':'枪口内孔','barrel-nut':'枪管螺母','barrel-nut-ring':'螺母卡环',
+  'top-cover':'机匣顶盖','top-cover-seam':'顶盖接缝','side-rib-1':'机匣加强筋','rear-cap':'机匣后端盖',
+  'sling-loop':'背带环',
+  'front-sight-ear':'准星护耳','rear-sight-ear':'照门护耳',
+  'cocking-base':'拉机柄座','cocking-knob':'拉机柄头','cocking-knob-cap':'拉机柄顶盖',
+  'foregrip':'前握套','foregrip-rib-1':'前握套竖筋','foregrip-front-cap':'前握套端盖',
+  'grip-rib-1':'握把防滑筋','magwell-skirt':'弹匣井护裙','magwell-collar':'弹匣井卡箍',
+  'magazine-base':'弹匣底板','magazine-rib':'弹匣加强筋','magazine-catch':'弹匣卡扣',
+  'stock-strut':'托架斜撑','stock-strut-slot':'托架减重槽','stock-pivot':'托架铰销',
+  /* SCAR-L */
+  'barrel-step':'枪管台阶','barrel-throat':'枪管尾段','muzzle-device':'消焰器','muzzle-slot-1':'消焰器开槽',
+  'gas-plug':'导气塞','handguard-front-cap':'护木前盖','handguard-slot':'护木长槽','handguard-rail-tooth-1':'下导轨齿',
+  'receiver-lower':'下机匣','bolt':'枪机','receiver-panel-line':'机匣侧面线','receiver-screw-1':'机匣螺钉','receiver-marking':'型号标记',
+  'rail-base':'导轨座','top-rail':'顶部长导轨','top-rail-slot-1':'导轨开槽',
+  'magazine-rib-1':'弹匣竖筋','stock-cheek':'托腮垫','stock-sling-slot':'背带开孔',
+  'stock-hook':'托底钩','butt-pad':'橡胶托底板',
+  /* MK47 Mutant */
+  'handguard-top-rail':'护木顶轨','handguard-bottom-rail':'护木下导轨',
+  'handguard-mlok-upper-1':'护木 M-LOK 槽上排','handguard-mlok-lower-1':'护木 M-LOK 槽下排',
+  'handguard-bottom-tooth-1':'下导轨齿一',
+  'front-sight-pin':'准星销',
+  'upper-receiver':'上机匣','upper-rail':'上机匣顶轨','upper-rail-tooth-1':'顶轨齿一',
+  'ejection-rail':'抛壳口导轨','brass-deflector':'抛壳挡板',
+  'forward-assist':'辅助闭锁','forward-assist-pad':'辅助闭锁按钮',
+  'charging-latch':'拉机柄卡榫','upper-receiver-line':'上机匣侧面线',
+  'bolt-catch':'枪机挂机柄','serial-plate':'序列号铭牌',
+  'rear-sight-tower':'照门座塔','rear-sight-window':'照门窗口','rear-sight-drum':'照门转轮',
+  'magazine-floor':'弹匣底盖','magazine-floor-plate':'弹匣底盖板','trigger-pin':'扳机销',
+  'buffer-tube':'缓冲管','castle-nut':'托座锁环','end-plate':'托座端板',
+  'stock-body':'枪托主体','stock-slot':'枪托减重槽','stock-butt-pad':'枪托底板','stock-toe':'枪托托踵',
 };
+const digits:Record<string,string>={index:'食指',middle:'中指',ring:'无名指',little:'小指',thumb:'拇指'};
+const segments:Record<string,string>={base:'第一节',middle:'第二节',tip:'末节'};
+const handLabels:Record<string,string>={
+  'right-hand':'右手','right-sleeve':'右前臂','left-sleeve':'左前臂',
+  'left-cuff':'左袖口','right-cuff':'右袖口',
+  'left-palm':'左手掌','right-palm':'右手掌','left-wrist-shell':'左手腕网格','right-wrist-shell':'右手腕网格',
+  'left-back-panel':'左手背护片','right-back-panel':'右手背护片',
+  'left-palm-pad':'左掌垫','right-palm-pad':'右掌垫','left-thumb-web':'左虎口','right-thumb-web':'右虎口',
+  'grip-wrist-pivot':'右手腕关节','support-wrist-pivot':'左手腕关节',
+  'grip-back-panel':'右手背护片','support-back-panel':'左手背护片',
+  'grip-palm-pad':'右掌垫','support-palm-pad':'左掌垫','grip-thumb-web':'右虎口','support-thumb-web':'左虎口',
+};
+function partLabel(name:string) {
+  if ((isStandaloneHand(id)||id==='ar56') && Object.hasOwn(handLabels,name)) return handLabels[name];
+  if (Object.hasOwn(labels,name)) return labels[name];
+  const digit=name.match(/^(?:(?:grip|support|left|right)-)?(index|middle|ring|little|thumb)(?:-(base|middle|tip)(-pivot)?)?$/);
+  if (digit) return digits[digit[1]]+(digit[3]?'关节':segments[digit[2]]??'');
+  const knife=name.match(/^fingers-(base|middle|tip)-(index|middle|ring|little)$/);
+  return knife ? digits[knife[2]]+segments[knife[1]] : name;
+}
 const axes=['X','Y','Z'];
 const format=(n:number)=>Number(n.toFixed(5));
 const degrees=(n:number)=>format(n*180/Math.PI);
@@ -90,6 +186,9 @@ function saveDraft(message:string) {
 }
 
 function loadAsset(next:EditableModelId) {
+  if (isStandaloneHand(next) || isStandaloneHand(id)) {
+    angle.value=inputs.angle=next==='open-hands' ? 'rear-perspective' : 'perspective';
+  }
   id=next;
   asset.value=id;
   model=parseModel(structuredClone(source[id]),id);
@@ -102,7 +201,7 @@ function loadAsset(next:EditableModelId) {
   past=[];
   future=[];
   linkedFile=undefined;
-  selected=findPart(model.parts,defaultPart[id]) ? defaultPart[id] : model.parts[0]?.name;
+  selected=initialSelection();
   point=0;
   inputs.pose=0;
   pose.value='0';
@@ -110,6 +209,11 @@ function loadAsset(next:EditableModelId) {
   drawModel(true);
   report(invalidDraft ? '草稿无法读取，已打开随编辑器附带的配方。'
     : restored ? '已恢复此模型的本地草稿。' : '已打开模型。',invalidDraft);
+}
+
+function initialSelection() {
+  if (isStandaloneHand(id)) return undefined;
+  return findPart(model.parts,defaultPart[id]) ? defaultPart[id] : model.parts[0]?.name;
 }
 
 function checkpoint(next:EditableRecipe,message='本地草稿已保存。') {
@@ -164,20 +268,24 @@ function selectPart(name:string|undefined) {
 
 function drawModel(fit=false,revealSelection=true) {
   if (selected && !findPart(model.parts,selected)) selected=model.parts[0]?.name;
-  viewport.setModel(model,view.value==='with-hands');
+  const handsOnly=isStandaloneHand(id);
+  view.hidden=handsOnly;
+  getButton('reference').hidden=handsOnly;
+  viewport.setModel(model,handsOnly || view.value==='with-hands',inputs.pose);
   if (selected && !viewport.hasPart(selected)) {
     if (revealSelection) {
       view.value='with-hands';
-      viewport.setModel(model,true);
+      viewport.setModel(model,true,inputs.pose);
     } else selected=undefined;
   }
   viewport.select(selected);
   if (fit) viewport.angle(inputs.angle);
   byId('pose-control').hidden=!model.motion;
   updateViewHelp();
-  byId('target-file').textContent=linkedFile ? `已关联 ${linkedFile.handle.name}` : `src/models/${id}.json`;
+  const extension=id==='left-hand-grip'?'ts':'json';
+  byId('target-file').textContent=linkedFile ? `已关联 ${linkedFile.handle.name}` : `src/models/${id}.${extension}`;
   byId('write-file').hidden=!linkedFile;
-  byId('view-caption').textContent=`${angle.selectedOptions[0]?.textContent} · ${view.selectedOptions[0]?.textContent}`;
+  updateViewCaption();
   getButton('undo').disabled=!past.length;
   getButton('redo').disabled=!future.length;
   drawTree();
@@ -189,7 +297,7 @@ function drawTree() {
   const term=filter.value.trim().toLowerCase();
   const rows=(parts:EditablePart[],depth:number):string => parts.map(part=>{
     const children=part.kind==='group' ? rows(part.parts,depth+1) : '';
-    const label=Object.hasOwn(labels,part.name) ? labels[part.name] : part.name;
+    const label=partLabel(part.name);
     if (term && !part.name.toLowerCase().includes(term) && !label.toLowerCase().includes(term) && !children) return '';
     return `<button class="tree-row" data-part="${html(part.name)}" aria-current="${selected===part.name}" style="--indent:${depth}" title="${html(part.name)}">
       <span class="part-icon ${part.kind}" aria-hidden="true">${part.kind==='group'?'+':''}</span>
@@ -244,7 +352,7 @@ function drawProperties() {
       ${coords('位置','at',part.at ?? [0,0,0])}
       ${coords('旋转°','rotation',(part.rotation ?? [0,0,0]).map(degrees))}
       <label class="field">部件归属<select id="part-layer">
-        ${option('','随上级（根部件为武器）',part.hand?'hand':'')}${option('hand','手部',part.hand?'hand':'')}
+        ${option('',isStandaloneHand(id)?'随上级':'随上级（根部件为武器）',part.hand?'hand':'')}${option('hand','手部',part.hand?'hand':'')}
       </select></label>
       ${part.kind==='box'||part.kind==='barrel' ? coords('尺寸','size',part.size) : ''}
       ${part.kind==='profile' ? `<div class="stacked">${input(part.edgeDepth!==undefined?'主体厚度':'厚度',part.depth,'data-dimension="depth"')}
@@ -402,7 +510,7 @@ async function readFile(imported:File,fileHandle?:FileHandle) {
     const parsed=parseModel(JSON.parse(contents),next);
     if (next!==id) loadAsset(next);
     checkpoint(parsed,`已打开 ${imported.name}。`);
-    selected=findPart(model.parts,defaultPart[id]) ? defaultPart[id] : model.parts[0]?.name;
+    selected=initialSelection();
     linkedFile=fileHandle ? {handle:fileHandle,contents} : undefined;
     inputs.pose=0;
     pose.value='0';
@@ -431,7 +539,8 @@ function exportModel() {
   download.download=id+'.json';
   download.click();
   window.setTimeout(()=>URL.revokeObjectURL(url),5000);
-  report(`已导出 ${id}.json。可替换 src/models/ 下的同名配方。`);
+  report(id==='left-hand-grip' ? `已导出 ${id}.json。可在编辑器里重新打开。`
+    : `已导出 ${id}.json。可替换 src/models/ 下的同名配方。`);
 }
 
 async function writeFile() {
@@ -468,7 +577,7 @@ function bind() {
   angle.addEventListener('change',()=>{
     inputs.angle=angle.value as Angle;
     viewport.angle(inputs.angle);
-    byId('view-caption').textContent=`${angle.selectedOptions[0].textContent} · ${view.selectedOptions[0].textContent}`;
+    updateViewCaption();
   });
   view.addEventListener('change',()=>{
     drawModel(false,false);
@@ -506,7 +615,12 @@ function bind() {
           drawModel(true);
         }
         break;
-      case 'reference':byId<HTMLImageElement>('reference-image').src=reference[id];dialog.showModal();break;
+      case 'reference':
+        if (!isStandaloneHand(id)) {
+          byId<HTMLImageElement>('reference-image').src=reference[id];
+          dialog.showModal();
+        }
+        break;
       case 'close-reference':dialog.close();break;
     }
   });
@@ -560,6 +674,11 @@ function updateViewHelp() {
   viewHelp.textContent=inputs.pose>0
     ? '泵柄预览中 · 拉回零位即可用操作轴编辑'
     : '拖动空白处旋转 · 滚轮缩放 · 右键拖动平移';
+}
+
+function updateViewCaption() {
+  const angleLabel=angle.selectedOptions[0]?.textContent ?? '';
+  byId('view-caption').textContent=isStandaloneHand(id) ? angleLabel : `${angleLabel} · ${view.selectedOptions[0]?.textContent}`;
 }
 
 function setTool(tool:Tool) {

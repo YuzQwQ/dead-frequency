@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>人物装备预览 / Dead Frequency</title>
+</head>
+<body>
+  <header><span>DEAD FREQUENCY</span><h1>基础人物 · 装备预览</h1></header>
+  <main>
+    <section class="stage" aria-label="人物模型视口">
+      <div id="canvas"></div>
+      <div id="framing" class="views" aria-label="取景范围"></div>
+      <div class="views" aria-label="观察角度"></div>
+    </section>
+    <aside>
+      <fieldset id="revision"><legend>模型版本</legend></fieldset>
+      <fieldset id="shoulder-preview"><legend>肩颈试样</legend>
+        <select id="shoulder-profile" aria-label="肩颈试样">
+          <option value="">回退后基准</option>
+          <option value="a">A · 近水平肩线</option>
+          <option value="b">B · 轻微下斜肩线</option>
+          <option value="c">C · 自然下斜肩线</option>
+        </select>
+        <button type="button" id="compare-shoulders" aria-haspopup="dialog">对照三种肩线</button>
+      </fieldset>
+      <fieldset id="outfits"><legend>角色</legend></fieldset>
+      <fieldset id="faces"><legend>面部预设</legend></fieldset>
+      <button type="button" class="comparison-open" id="compare-eyes" aria-haspopup="dialog">对照眼睛原型</button>
+      <button type="button" class="comparison-open" id="compare-jaw" aria-haspopup="dialog">对照三种脸型</button>
+      <fieldset id="appearance"><legend>外观部件</legend></fieldset>
+      <fieldset id="actions"><legend>外观配置</legend></fieldset>
+      <fieldset id="presets"><legend>穿戴组合</legend></fieldset>
+      <fieldset id="equipment"><legend>装备槽</legend></fieldset>
+      <fieldset id="motion"><legend>姿态</legend></fieldset>
+      <output id="stats" aria-live="polite"></output>
+    </aside>
+  </main>
+  <dialog id="eye-comparison" class="comparison" aria-labelledby="eye-comparison-title">
+    <div class="comparison-header">
+      <h2 id="eye-comparison-title">眼睛原型对照</h2>
+      <div id="comparison-angle" role="group" aria-label="对照角度"></div>
+      <form method="dialog"><button>关闭</button></form>
+    </div>
+    <div class="comparison-grid">
+      <figure><canvas data-eyes="current" width="420" height="285" aria-label="原版眼睛"></canvas>
+        <figcaption><strong>A · 原版眼睛</strong><span>眼白、虹膜和瞳孔</span></figcaption></figure>
+      <figure><canvas data-eyes="minimal" width="420" height="285" aria-label="极简原型"></canvas>
+        <figcaption><strong>B · 极简原型</strong><span>纯色圆角方眼</span></figcaption></figure>
+      <figure><canvas data-eyes="cartoon" width="420" height="285" aria-label="卡通原型"></canvas>
+        <figcaption><strong>C · 卡通原型</strong><span>深色圆角方眼，带一点高光</span></figcaption></figure>
+      <figure><canvas data-eyes="natural" width="420" height="285" aria-label="简化拟人方案"></canvas>
+        <figcaption><strong>D · 简化拟人方案</strong><span>简化眼白与大瞳孔</span></figcaption></figure>
+    </div>
+  </dialog>
+  <dialog id="jaw-comparison" class="comparison" aria-labelledby="jaw-comparison-title">
+    <div class="comparison-header">
+      <h2 id="jaw-comparison-title">脸型对照</h2>
+      <form method="dialog"><button>关闭</button></form>
+    </div>
+    <div class="comparison-grid profile-grid">
+      <figure><canvas data-head="1" width="420" height="330" aria-label="硬朗型正面"></canvas>
+        <figcaption><strong>硬朗型 · 正面</strong></figcaption></figure>
+      <figure><canvas data-head="0" width="420" height="330" aria-label="标准型正面"></canvas>
+        <figcaption><strong>标准型 · 正面</strong></figcaption></figure>
+      <figure><canvas data-head="2" width="420" height="330" aria-label="清瘦型正面"></canvas>
+        <figcaption><strong>清瘦型 · 正面</strong></figcaption></figure>
+      <figure><canvas data-head="1" data-angle="oblique" width="420" height="330" aria-label="硬朗型斜侧"></canvas>
+        <figcaption><strong>硬朗型 · 斜侧</strong></figcaption></figure>
+      <figure><canvas data-head="0" data-angle="oblique" width="420" height="330" aria-label="标准型斜侧"></canvas>
+        <figcaption><strong>标准型 · 斜侧</strong></figcaption></figure>
+      <figure><canvas data-head="2" data-angle="oblique" width="420" height="330" aria-label="清瘦型斜侧"></canvas>
+        <figcaption><strong>清瘦型 · 斜侧</strong></figcaption></figure>
+    </div>
+  </dialog>
+  <dialog id="shoulder-comparison" class="comparison" aria-labelledby="shoulder-comparison-title">
+    <div class="comparison-header">
+      <h2 id="shoulder-comparison-title">肩颈轮廓对照</h2>
+      <form method="dialog"><button>关闭</button></form>
+    </div>
+    <div class="comparison-grid profile-grid">
+      <figure><canvas data-shoulder="a" width="420" height="330" aria-label="A 近水平肩线正面"></canvas>
+        <figcaption><strong>A · 近水平肩线 · 正面</strong></figcaption></figure>
+      <figure><canvas data-shoulder="b" width="420" height="330" aria-label="B 轻微下斜肩线正面"></canvas>
+        <figcaption><strong>B · 轻微下斜肩线 · 正面</strong></figcaption></figure>
+      <figure><canvas data-shoulder="c" width="420" height="330" aria-label="C 自然下斜肩线正面"></canvas>
+        <figcaption><strong>C · 自然下斜肩线 · 正面</strong></figcaption></figure>
+      <figure><canvas data-shoulder="a" data-angle="oblique" width="420" height="330" aria-label="A 近水平肩线斜侧"></canvas>
+        <figcaption><strong>A · 近水平肩线 · 斜侧</strong></figcaption></figure>
+      <figure><canvas data-shoulder="b" data-angle="oblique" width="420" height="330" aria-label="B 轻微下斜肩线斜侧"></canvas>
+        <figcaption><strong>B · 轻微下斜肩线 · 斜侧</strong></figcaption></figure>
+      <figure><canvas data-shoulder="c" data-angle="oblique" width="420" height="330" aria-label="C 自然下斜肩线斜侧"></canvas>
+        <figcaption><strong>C · 自然下斜肩线 · 斜侧</strong></figcaption></figure>
+    </div>
+  </dialog>
+  <script type="module" src="/src/tools/character-preview.ts"></script>
+</body>
+</html>

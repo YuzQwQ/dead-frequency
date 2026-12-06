@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "loot_bottled_water",
+  "name": "旧瓶装水",
+  "category": "collectible",
+  "materials": {
+    "plastic": {
+      "color": "#91aaab"
+    },
+    "rib": {
+      "color": "#a4b7b0"
+    },
+    "edge": {
+      "color": "#839e9e"
+    },
+    "blue": {
+      "color": "#607d86"
+    },
+    "ring": {
+      "color": "#546e73"
+    },
+    "wrap": {
+      "color": "#c1bdaa"
+    },
+    "ink": {
+      "color": "#617d7b"
+    }
+  },
+  "icon": {
+    "resolution": 512,
+    "yaw": 25,
+    "pitch": 12,
+    "padding": 0.12
+  },
+  "parts": [
+    {"id": "base", "type": "cylinder", "material": "edge", "radius": 0.027, "height": 0.012, "position": [0, 0.006, 0], "segments": 8},
+    {"id": "body", "type": "cylinder", "material": "plastic", "radius": 0.0305, "height": 0.132, "position": [0, 0.078, 0], "segments": 8},
+    {"id": "molded_ribs", "type": "cylinder", "material": "rib", "radius": 0.032, "height": 0.006, "position": [0, 0.021, 0], "segments": 8, "repeat": {"axis": "y", "count": 3, "spacing": 0.011}},
+    {"id": "shoulder_rib", "type": "cylinder", "material": "rib", "radius": 0.0316, "height": 0.006, "position": [0, 0.135, 0], "segments": 8},
+    {"id": "shoulder", "type": "cone", "material": "plastic", "radiusBottom": 0.0305, "radiusTop": 0.014, "height": 0.035, "position": [0, 0.1615, 0], "segments": 8},
+    {"id": "neck", "type": "cylinder", "material": "edge", "radius": 0.014, "height": 0.011, "position": [0, 0.181, 0], "segments": 8},
+    {"id": "tamper_ring", "type": "cylinder", "material": "ring", "radius": 0.0175, "height": 0.004, "position": [0, 0.185, 0], "segments": 8},
+    {"id": "cap", "type": "cylinder", "material": "blue", "radius": 0.0174, "height": 0.014, "position": [0, 0.195, 0], "segments": 8},
+    {"id": "cap_top", "type": "cylinder", "material": "rib", "radius": 0.0158, "height": 0.003, "position": [0, 0.202, 0], "segments": 8},
+    {"id": "faded_label", "type": "cylinder", "material": "wrap", "radius": 0.0311, "height": 0.042, "position": [0, 0.084, 0], "segments": 8},
+    {"id": "label_rim", "type": "cylinder", "material": "blue", "radius": 0.0313, "height": 0.005, "position": [0, 0.1, 0], "segments": 8},
+    {"id": "label_diamond", "type": "box", "material": "ink", "size": [0.01, 0.01, 0.0018], "position": [0, 0.085, -0.031], "rotation": [0, 0, 45]},
+    {"id": "label_line", "type": "box", "material": "ink", "size": [0.013, 0.0026, 0.002], "position": [0, 0.07, -0.031]},
+    {"id": "label_trace", "type": "box", "material": "rib", "size": [0.009, 0.0018, 0.0014], "position": [0, 0.077, -0.032]},
+    {"id": "shoulder_highlight", "type": "box", "material": "rib", "size": [0.003, 0.021, 0.002], "position": [-0.014, 0.151, -0.021], "rotation": [17, -17, 0.09]}
+  ]
+}

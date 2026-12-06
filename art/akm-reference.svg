@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 242" role="img" aria-labelledby="title">
+  <title id="title">AKM · Dead Frequency 低多边形侧视概念</title>
+  <g stroke-linejoin="round">
+    <path fill="#86512c" d="M43 65h124l34 10 57-21v46l-72 17-139 58z"/>
+    <path fill="#a56b3c" d="M43 65h124l34 10 57-21v14l-59 23-38-11H43z"/>
+    <path fill="#653c23" d="M48 159l146-51 64-19v11l-72 17-139 58z"/>
+    <path fill="#282a2a" d="M38 65h13l4 105-10 7-7-5z"/>
+    <path fill="#782d31" d="M374 102h55l10 37 20 31 36 37-32 27-44-38-27-42z"/>
+    <path fill="#4b2226" d="M382 105h10l19 48 23 34 39 37-9 9-44-38-26-42z"/>
+    <path fill="none" stroke="#9b4444" stroke-width="4" d="M414 111l10 35 23 35 32 30"/>
+    <path fill="#774624" d="M261 96h61l-11 24-25 82-39-13 17-68z"/>
+    <path fill="#9d6336" d="M267 115l35 7-20 69-28-8z"/>
+    <path fill="#303332" d="M245 60l28-24h212l24 18-6 52-258-2z"/>
+    <path fill="#494d4c" d="M251 61l24-24h207l22 16-11 17H251z"/>
+    <path fill="#262928" d="M257 72h238v9H257z"/>
+    <path fill="#555650" d="M416 63h65v18h-65z"/>
+    <path fill="#343636" d="M280 83l98-13h30v10l-103 16-25-3z"/>
+    <path fill="none" stroke="#343636" stroke-width="6" d="M321 103v23l10 10h33l12-11v-23"/>
+    <path fill="none" stroke="#252727" stroke-width="5" d="M339 103v13l6 8"/>
+    <path fill="#292d2c" d="M608 72h104v13H608zm-3 19h103v4H605zm3-41h38l22 22h-16l-13-12h-31z"/>
+    <path fill="#895329" d="M489 70h120l-2 31-110 9-11-10z"/>
+    <path fill="#9c6234" d="M501 45l108 5v18l-109-4z"/>
+    <path fill="#282a29" d="M604 48h8v54h-8zm92 21l4-31h9v44h-19v-8z"/>
+    <path fill="#242727" d="M704 68h18v19h-18zM458 34h45v8h-45z"/>
+  </g>
+</svg>

@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "id": "sector_broadcast_rack",
+  "name": "07 转播大楼广播机柜",
+  "category": "industrial",
+  "materials": {
+    "rack_panel": {
+      "color": "#59635e"
+    },
+    "rack_vent": {
+      "color": "#2b322f"
+    },
+    "status_green": {
+      "color": "#6b7f5a"
+    },
+    "status_amber": {
+      "color": "#9b8352"
+    }
+  },
+  "parts": [
+    {
+      "id": "side_panel",
+      "type": "box",
+      "size": [
+        0.04,
+        2.05,
+        0.82
+      ],
+      "position": [
+        0.32,
+        1.025,
+        0
+      ],
+      "material": "steel",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "top_panel",
+      "type": "box",
+      "size": [
+        0.6,
+        0.04,
+        0.82
+      ],
+      "position": [
+        0,
+        2.03,
+        0
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "bottom_panel",
+      "type": "box",
+      "size": [
+        0.6,
+        0.04,
+        0.82
+      ],
+      "position": [
+        0,
+        0.02,
+        0
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "back_panel",
+      "type": "box",
+      "size": [
+        0.6,
+        1.97,
+        0.03
+      ],
+      "position": [
+        0,
+        1.025,
+        -0.395
+      ],
+      "material": "painted_metal"
+    },
+    {
+      "id": "device_panel",
+      "type": "box",
+      "size": [
+        0.58,
+        0.22,
+        0.03
+      ],
+      "position": [
+        0,
+        0.35,
+        0.385
+      ],
+      "material": "rack_panel",
+      "repeat": {
+        "axis": "y",
+        "count": 4,
+        "span": 1.35
+      }
+    },
+    {
+      "id": "vent_slot",
+      "type": "box",
+      "size": [
+        0.3,
+        0.012,
+        0.008
+      ],
+      "material": "rack_vent",
+      "attach": {
+        "target": "device_panel",
+        "face": "front",
+        "placement": "center_left",
+        "inset": 0.04,
+        "offset": [
+          0,
+          0.03,
+          0
+        ]
+      },
+      "repeat": {
+        "axis": "y",
+        "count": 3,
+        "spacing": 0.035
+      }
+    },
+    {
+      "id": "status_green",
+      "type": "box",
+      "size": [
+        0.028,
+        0.028,
+        0.008
+      ],
+      "material": "status_green",
+      "attach": {
+        "target": "device_panel",
+        "face": "front",
+        "placement": "center_right",
+        "inset": 0.04,
+        "offset": [
+          0,
+          0.035,
+          0
+        ]
+      }
+    },
+    {
+      "id": "status_amber",
+      "type": "box",
+      "size": [
+        0.028,
+        0.028,
+        0.008
+      ],
+      "material": "status_amber",
+      "attach": {
+        "target": "device_panel",
+        "face": "front",
+        "placement": "center_right",
+        "inset": 0.04,
+        "offset": [
+          0,
+          -0.035,
+          0
+        ]
+      }
+    }
+  ]
+}

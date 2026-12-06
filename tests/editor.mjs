@@ -159,6 +159,40 @@ try {
   const rifle=await exported();
   assert.equal(rifle.name,'ar56.json');
   assert.ok(rifle.value.parts.some(part=>part.name==='carry-handle'));
+  await page.locator('[data-part="grip-back-panel"]').click();
+  assert.equal(await page.getByLabel('可见部件').inputValue(),'with-hands');
+  assert.equal(await page.locator('#part-name').inputValue(),'grip-back-panel');
+  await page.getByLabel('当前模型').selectOption('open-hands');
+  assert.equal(await page.getByLabel('镜头视角').inputValue(),'rear-perspective');
+  assert.equal(await page.getByLabel('可见部件').isVisible(),false);
+  await page.getByLabel('镜头视角').selectOption('top');
+  await page.locator('[data-part="right-index-tip-pivot"]').click();
+  await edit('旋转° X',-12);
+  const openHands=await exported();
+  assert.equal(openHands.name,'open-hands.json');
+  for (const side of ['left','right']) {
+    const hand=openHands.value.parts.find(part=>part.name===side+'-hand');
+    assert.equal(hand.hand,true);
+    const wrist=hand.parts.find(part=>part.name===side+'-wrist');
+    for (const digit of ['index','middle','ring','little','thumb']) {
+      assert.ok(wrist.parts.some(part=>part.name===side+'-'+digit && part.kind==='group'));
+    }
+    const index=wrist.parts.find(part=>part.name===side+'-index');
+    const middle=index.parts.find(part=>part.name===side+'-index-middle-pivot');
+    const tip=middle.parts.find(part=>part.name===side+'-index-tip-pivot');
+    if (side==='left') assert.equal(tip.rotation,undefined);
+    else assert.ok(Math.abs(tip.rotation[0]+Math.PI/15)<.00001);
+  }
+  await page.getByLabel('当前模型').selectOption('left-hand-grip');
+  assert.equal(await page.getByLabel('可见部件').isVisible(),false);
+  await page.getByLabel('镜头视角').selectOption('side');
+  await page.locator('[data-part="left-index-middle-pivot"]').click();
+  assert.ok(Number(await page.getByRole('spinbutton',{name:'旋转° X'}).inputValue())<-20);
+  const emptyGrip=await exported();
+  assert.equal(emptyGrip.name,'left-hand-grip.json');
+  assert.deepEqual(emptyGrip.value.parts.map(part=>part.name),['left-hand']);
+  const gripWrist=emptyGrip.value.parts[0].parts.find(part=>part.name==='left-wrist');
+  assert.equal(gripWrist.parts.filter(part=>part.kind==='group'&&part.rotation).length,5);
   await page.getByLabel('当前模型').selectOption('k9');
   assert.equal(await page.locator('#part-name').inputValue(),'slide');
   assert.equal((await exported()).name,'k9.json');

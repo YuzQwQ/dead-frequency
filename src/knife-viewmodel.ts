@@ -45,7 +45,8 @@ function transform(node:T.Group,pose:Transform) {
 
 export class KnifeViewModel {
   readonly root=group('ViewModelRoot');
-  private motion=group('MotionLayer',this.root);
+  private equipLayer=group('EquipLayer',this.root);
+  private motion=group('MotionLayer',this.equipLayer);
   private rightArm=group('RightArmRoot',this.motion);
   private attackLayer=group('KnifeAttack',this.rightArm);
   private supportLayer=group('SupportAttack',this.motion);
@@ -160,24 +161,30 @@ export class KnifeViewModel {
 
   private clearMotion() {
     this.clock=0;
+    this.equipLayer.position.set(0,0,0);
+    this.equipLayer.rotation.set(0,0,0);
     this.motion.position.set(0,0,0);
     this.motion.rotation.set(0,0,0);
     setKnifeAttack(this.attackLayer,this.wristAttack,this.supportLayer,null);
   }
 
-  update(now:number,step:number,pace:number,attack:Readonly<MeleeMotion>|null=null) {
+  update(now:number,step:number,pace:number,attack:Readonly<MeleeMotion>|null=null,equip=1) {
     const dt=this.lastTime ? Math.min(.05,Math.max(0,now-this.lastTime)) : 0;
     this.lastTime=now;
     const {paused,breathing,sway}=this.config.animation;
     if (paused) return;
+    const lowering=1-T.MathUtils.smoothstep(equip,0,.88);
+    const twist=1-T.MathUtils.smoothstep(equip,.12,1);
+    this.equipLayer.position.set(lowering*.085,-lowering*.52,lowering*.12);
+    this.equipLayer.rotation.set(-lowering*.24,twist*.46,-twist*.35);
     setKnifeAttack(this.attackLayer,this.wristAttack,this.supportLayer,attack);
     this.clock+=dt;
     const ease=1-Math.exp(-12*dt);
     const breath=(1-Math.cos(this.clock*1.7))*.5*breathing;
-    const phase=this.simulateWalk ? this.clock*7 : step;
+    const phase=this.simulateWalk ? this.clock*5.2 : step;
     const walking=sway*(this.simulateWalk ? .72 : pace);
-    const stride=Math.sin(phase)*walking;
-    const lift=(1-Math.cos(phase*2))*.5*walking;
+    const stride=Math.sin(phase)*walking*1.6;
+    const lift=(1-Math.cos(phase*2))*.70*walking;
     this.motion.position.x=T.MathUtils.lerp(this.motion.position.x,stride,ease);
     this.motion.position.y=T.MathUtils.lerp(this.motion.position.y,breath+lift,ease);
     this.motion.rotation.z=T.MathUtils.lerp(this.motion.rotation.z,stride*.65,ease);

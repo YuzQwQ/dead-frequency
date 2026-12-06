@@ -1,0 +1,14 @@
+{
+  "schemaVersion":1,
+  "id":"industrial_shelf",
+  "name":"工业货架",
+  "category":"industrial",
+  "parts":[
+    {"id":"base","type":"group"},
+    {"id":"shelf_pan","type":"box","parent":"base","size":[1.02,0.04,0.43],"position":[0,0.18,0],"material":"steel","repeat":{"axis":"y","count":4,"span":1.38}},
+    {"id":"front_beam","type":"box","parent":"base","size":[1.02,0.055,0.028],"material":"painted_metal","attach":{"target":"shelf_pan","face":"front","gap":-0.008},"mirror":{"axis":"z"}},
+    {"id":"leg_row","type":"group","position":[0.505,0,0],"mirror":{"axis":"x"}},
+    {"id":"post","type":"box","parent":"leg_row","size":[0.045,1.68,0.045],"position":[0,0.84,0.216],"material":"painted_metal","mirror":{"axis":"z"}},
+    {"id":"foot","type":"box","parent":"leg_row","size":[0.075,0.035,0.068],"material":"rubber","attach":{"target":"post","face":"bottom"}}
+  ]
+}

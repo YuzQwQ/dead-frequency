@@ -6,12 +6,16 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import {
   BAG_CAPACITY, EXTRACT_SECONDS, RAID_SECONDS, STASH_CAPACITY,
-  armor, catNames, healing, items, lootNames, lootTables, rarityNames, vendors, weapons,
+  armor, catNames, items, lootNames, lootTables, merchantOfferUnitPrice, rarityNames, vendors, weapons,
 } from '../src/data.ts';
-import { containerSites } from '../src/sector.ts';
+import { enemyLoadouts, kitEntries, salvagerAmmo, salvagerAttachmentOptions, salvagerCollectibles, salvagerLoadouts, sellPrice, stack } from '../src/inventory.ts';
+import { modSlots } from '../src/weapon-stats.ts';
+import { healthMedicines } from '../src/health-medicine.ts';
+import { newProfile } from '../src/save.ts';
+import { areaAt, containerSites, containerSpecs } from '../src/sector.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const sell = def => Math.max(1, Math.floor(def.price * (def.kind === 'salvage' ? .8 : .54)));
+const sell = id => sellPrice(stack(id));
 const round = (n, digits = 0) => Number(n.toFixed(digits));
 const num = n => n.toLocaleString('zh-CN');
 /* 图标直接内联成 data URI：wiki 是单文件，不能依赖旁边的 assets 目录 */
@@ -23,6 +27,67 @@ const iconOf = id => {
   }
   return iconCache.get(id);
 };
+
+/* ---------- 物品来源 ----------
+   口径：容器写「单抽出现概率」，拾荒者写携带，商人与初始配发按实际配置推导。
+   全部从现有数据算，不另维护一份清单：
+   容器 → lootTables，商人 → vendors，初始 → newProfile()，拾荒者 → scavKit / enemyLoadouts。 */
+const sourceIndex = new Map();
+/* 来源标签用玩家在局内看到的容器名：同类容器只有一种代表作 */
+const sourceNames = {
+  ...lootNames,
+  ...Object.fromEntries(Object.entries(containerSpecs).map(([kind, spec]) => [kind, spec.name])),
+  corpse: '尸体',
+};
+const addSource = (id, source) => {
+  if (!items[id]) return;
+  const list = sourceIndex.get(id) ?? [];
+  /* 同一来源只记一次：初始配发会从仓库和口袋各扫到同一件东西 */
+  if (list.some(existing => existing.type === source.type && existing.label === source.label)) return;
+  list.push(source);
+  sourceIndex.set(id, list);
+};
+for (const [kind, table] of Object.entries(lootTables)) {
+  const total = table.pool.reduce((sum, [, weight]) => sum + weight, 0);
+  for (const [id, weight] of table.pool) {
+    addSource(id, { type: 'loot', label: sourceNames[kind], chance: round(weight / total * 100, 1) });
+  }
+}
+for (const vendor of vendors) for (const [id] of vendor.offers) addSource(id, { type: 'vendor', label: vendor.name });
+/* 新档案：仓库 + 随身装备 / 口袋里的东西 */
+const fresh = newProfile();
+for (const entry of [...fresh.stash, ...kitEntries(fresh.kit)]) addSource(entry.id, { type: 'initial', label: '初始配发' });
+/* 破产救济：save.ts supplyRelief() 固定发这三样 */
+for (const id of ['k9', 'ammo_919_rip', 'bandage']) addSource(id, { type: 'relief', label: '破产补给' });
+/* 拾荒者：主武器固定 M4A1；装备按 enemyLoadouts 概率；弹挂 / 背包杂物见 scavKit() */
+const scavGear = new Set(['ar56', 'ammo_556_m193', 'bandage', 'relay', 'copper', 'life06', 'ind02', 'intel', 'knitCap', 'workCap', 'life33']);
+for (const loadout of enemyLoadouts) {
+  scavGear.add(loadout.rig); scavGear.add(loadout.pack);
+  if (loadout.helmet) scavGear.add(loadout.helmet);
+  if (loadout.armor) scavGear.add(loadout.armor);
+  if (loadout.headset) scavGear.add(loadout.headset);
+}
+for (const id of scavGear) addSource(id, { type: 'scav', label: '拾荒者携带' });
+/* 受雇回收员：装备按 salvagerLoadouts，弹药按主武器口径，随身战利品见 salvagerKit() */
+const salvagerGear = new Set(['headsetScout', ...salvagerCollectibles]);
+for (const loadout of salvagerLoadouts) {
+  for (const id of [loadout.helmet,loadout.armor,loadout.rig,loadout.pack,...loadout.healing,...loadout.injuries])
+    salvagerGear.add(id);
+  for (const primary of loadout.primary) {
+    salvagerGear.add(primary);
+    for (const tier of loadout.ammoTiers) salvagerGear.add(salvagerAmmo(primary,tier));
+    const attachments={};
+    for (const slot of modSlots) {
+      const options=salvagerAttachmentOptions(primary,slot,loadout.tier,attachments);
+      for (const id of options) salvagerGear.add(id);
+      if (slot==='handguard'&&options.length) attachments.handguard={id:options[0],qty:1,key:options[0]};
+    }
+  }
+}
+for (const id of salvagerGear) addSource(id, { type: 'salvager', label: '受雇回收员携带' });
+const SOURCE_ORDER = { loot: 0, scav: 1, salvager: 2, vendor: 3, initial: 4, relief: 5 };
+const sortSources = sources => sources.sort((a, b) =>
+  SOURCE_ORDER[a.type] - SOURCE_ORDER[b.type] || (b.chance ?? 0) - (a.chance ?? 0) || a.label.localeCompare(b.label, 'zh'));
 
 /* ---------- 物品 ---------- */
 const catalog = Object.entries(items).map(([id, def]) => ({
@@ -38,14 +103,15 @@ const catalog = Object.entries(items).map(([id, def]) => ({
   rarity: rarityNames[def.r],
   w: def.w,
   price: def.price,
-  sell: sell(def),
+  sell: sell(id),
   /* 尺寸走格子系统：宽×高，数量是两者乘积（占几格） */
   size: def.width + '×' + def.height,
   slots: def.width * def.height,
   stack: def.stack,
   description: def.description,
   /* 单格价值：拿着占地方的东西值不值，主要看这个 */
-  perSlot: round(sell(def) / (def.width * def.height)),
+  perSlot: round(sell(id) / (def.width * def.height)),
+  sources: sortSources(sourceIndex.get(id) ?? []),
 }));
 
 /* ---------- 武器 ---------- */
@@ -61,7 +127,7 @@ const weaponRows = Object.entries(weapons).map(([id, w]) => {
     spread: round(w.spread * 1000), range: w.range,
     dps: round(dps),
     mode: w.automatic ? '全自动' : (w.pellets > 1 ? '泵动' : '半自动'),
-    recoil: w.recoil, price: def.price, sell: sell(def), weight: def.w, size: def.size,
+    recoil: w.recoil, price: def.price, sell: sell(id), weight: def.w, size: def.size,
   };
 });
 
@@ -69,11 +135,11 @@ const weaponRows = Object.entries(weapons).map(([id, w]) => {
 const armorRows = Object.entries(armor).map(([id, a]) => ({
   id, name: items[id].name,
   protection: round(a.protection * 100), durability: a.durability,
-  weight: items[id].w, price: items[id].price, sell: sell(items[id]),
+  weight: items[id].w, price: items[id].price, sell: sell(id),
   note: items[id].description,
 }));
-const healingRows = Object.entries(healing).map(([id, amount]) => ({
-  id, name: items[id].name, amount, weight: items[id].w, price: items[id].price,
+const healingRows = Object.entries(healthMedicines).map(([id, medicine]) => ({
+  id, name: items[id].name, amount: medicine.capacity, weight: items[id].w, price: items[id].price,
   stack: items[id].stack, note: items[id].description,
 }));
 
@@ -91,14 +157,26 @@ const loot = Object.entries(lootTables).map(([kind, table]) => {
       id, name: items[id].name, mark: items[id].mark, catName: catNames[items[id].cat],
       r: items[id].r, rarity: rarityNames[items[id].r],
       chance: round(chance * 100, 1), min, max,
-      per: round(chance * avgQty * sell(items[id])),
+      per: round(chance * avgQty * sell(id)),
     };
   }).sort((a, b) => b.per - a.per);
   const draws = (table.count[0] + table.count[1]) / 2;
+  /* 产出类型：把单抽权重按分类汇总，先看「这箱出什么类型」，再看下面的逐物品概率 */
+  const cats = [...table.pool.reduce((map, [id, weight]) => {
+    const cat = items[id].cat;
+    map.set(cat, (map.get(cat) ?? 0) + weight);
+    return map;
+  }, new Map()).entries()]
+    .map(([cat, weight]) => ({ cat, name: catNames[cat], share: round(weight / total * 100) }))
+    .sort((a, b) => b.share - a.share);
   return {
     kind, name: lootNames[kind], sites: siteCount[kind] ?? 0,
+    title: kind === 'corpse' ? '拾荒者尸体' : containerSpecs[kind]?.name ?? lootNames[kind],
     draws: table.count, expected: round(rows.reduce((s, row) => s + row.per, 0) * draws),
     max: Math.max(...rows.map(row => row.chance)),
+    cats, top: rows.slice(0, 3),
+    /* 具体点位：名字 + 所在建筑 / 区域，方便看分布和下一批往哪儿加 */
+    sitesList: containerSites.filter(site => site.kind === kind).map(site => ({ name: site.name, area: areaAt(site.x, site.z) })),
     rows,
   };
 }).sort((a, b) => b.expected - a.expected);
@@ -106,11 +184,14 @@ const loot = Object.entries(lootTables).map(([kind, table]) => {
 /* ---------- 商人 ---------- */
 const vendorRows = vendors.map(v => ({
   name: v.name, call: v.call,
-  offers: v.offers.map(([id, qty]) => ({
-    name: items[id].name, qty, price: items[id].price * qty,
-    unit: items[id].price, mark: items[id].mark, r: items[id].r,
-  })),
+  offers: v.offers.map(offer=>{
+    const [id,qty]=offer,unit=merchantOfferUnitPrice(offer);
+    return {name:items[id].name,qty,unit,price:unit*qty,mark:items[id].mark,r:items[id].r};
+  }),
 }));
+
+/* 没有任何来源的物品：图鉴里标出来，正好是下一批内容要补的缺口 */
+const noSource = catalog.filter(item => !item.sources.length);
 
 const data = {
   generated: new Date().toISOString().slice(0, 16).replace('T', ' '),
@@ -132,7 +213,7 @@ const html = `<!DOCTYPE html>
   --ink:#e9ead7;--muted:#a4b2a5;--dim:#78897c;
   --panel:#19221e;--panel-2:#222d26;--line:#405044;--line-soft:#313e35;
   --amber:#f0bb70;--green:#a2c797;--red:#e38371;
-  --r1:#a1a99e;--r2:#94bf88;--r3:#95b9d3;--r4:#d3b273;--r5:#cfade1;
+  --r1:#a1a99e;--r2:#94bf88;--r3:#95b9d3;--r4:#cfade1;--r5:#d3b273;--r6:#d05a5a;
   --mono:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;
 }
 *{box-sizing:border-box}
@@ -196,6 +277,7 @@ select{
 .chip.r3[aria-pressed=true]{background:var(--r3);border-color:var(--r3)}
 .chip.r4[aria-pressed=true]{background:var(--r4);border-color:var(--r4)}
 .chip.r5[aria-pressed=true]{background:var(--r5);border-color:var(--r5)}
+.chip.r6[aria-pressed=true]{background:var(--r6);border-color:var(--r6)}
 .count{color:var(--dim);font-size:.8rem;margin-left:auto;font-family:var(--mono)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,318px),1fr));gap:.7rem;align-items:start}
 .card{
@@ -208,6 +290,7 @@ select{
 .card[data-r="3"]{border-left-color:var(--r3)}
 .card[data-r="4"]{border-left-color:var(--r4)}
 .card[data-r="5"]{border-left-color:var(--r5)}
+.card[data-r="6"]{border-left-color:var(--r6)}
 .card-head{display:flex;gap:.6rem;align-items:flex-start}
 .mark{
   flex:0 0 42px;height:42px;display:grid;place-items:center;background:#1b2721;
@@ -220,7 +303,8 @@ select{
 .card[data-r="2"] .mark{border-left-color:var(--r2);color:#cfe4c8}
 .card[data-r="3"] .mark{border-left-color:var(--r3);color:#d3e6f2}
 .card[data-r="4"] .mark{border-left-color:var(--r4);color:#f0dcb4}
-.card[data-r="5"] .mark{border-left-color:var(--r5);color:#ecd9f5}
+.card[data-r="5"] .mark{border-left-color:var(--r5);color:#f0dcb4}
+.card[data-r="6"] .mark{border-left-color:var(--r6);color:#f0c9c9}
 .title{min-width:0;flex:1}
 .title h3{margin:0;font-size:.98rem;font-weight:700;letter-spacing:.01em;overflow-wrap:anywhere}
 .tags{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.22rem}
@@ -229,7 +313,8 @@ select{
 .card[data-r="2"] .tag.rar{color:var(--r2);border-color:#4a6346}
 .card[data-r="3"] .tag.rar{color:var(--r3);border-color:#445a67}
 .card[data-r="4"] .tag.rar{color:var(--r4);border-color:#6b5738}
-.card[data-r="5"] .tag.rar{color:var(--r5);border-color:#5d4a68}
+.card[data-r="5"] .tag.rar{color:var(--r5);border-color:#6b5738}
+.card[data-r="6"] .tag.rar{color:var(--r6);border-color:#6b3a3a}
 dl.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;margin:0}
 dl.facts div{background:#1b2721;border:1px solid #2f3c33;padding:.3rem .4rem}
 dl.facts dt{color:var(--dim);font-size:.63rem;letter-spacing:.1em;text-transform:uppercase}
@@ -237,6 +322,19 @@ dl.facts dd{margin:.1rem 0 0;font:700 .82rem var(--mono);color:var(--ink)}
 dl.facts dd small{font-weight:400;color:var(--dim);font-size:.72rem}
 .desc{margin:0;color:var(--muted);font-size:.83rem;line-height:1.66;white-space:pre-line}
 .desc.clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.sources{display:flex;flex-wrap:wrap;gap:.26rem;align-items:baseline;padding-top:.5rem;border-top:1px dashed #2c3830}
+.sources b{color:var(--dim);font-size:.66rem;letter-spacing:.1em;font-weight:600;flex:none}
+.src{font-size:.68rem;color:#b9c6b6;background:#1b2721;border:1px solid #2f3c33;padding:.06rem .32rem;white-space:nowrap}
+.src.loot{color:var(--green)}
+.src.vendor{color:var(--amber)}
+.src.initial{color:#9cc3da}
+.src.scav{color:#c8a9c8}
+.src.salvager{color:#a6c8b0}
+.src.relief{color:#d7a3a3}
+.src.none{color:var(--red);border-color:#5a3a36}
+.cats{display:flex;flex-wrap:wrap;gap:.22rem}
+.site-list{color:var(--dim);font-size:.79rem;margin:.6rem 0 0}
+.note.warn{color:var(--red)}
 .more{align-self:flex-start;color:var(--dim);background:none;border:0;padding:0;font-size:.76rem;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .more:hover{color:var(--amber)}
 table{width:100%;border-collapse:collapse;font-size:.84rem;min-width:420px}
@@ -296,17 +394,20 @@ kbd{font:700 .72rem var(--mono);background:#222d26;border:1px solid #465548;padd
       <div class="stat"><small>容器</small><b>${containerSites.length}</b></div>
       <div class="stat"><small>背包</small><b>${BAG_CAPACITY} 格</b></div>
       <div class="stat"><small>仓库</small><b>${STASH_CAPACITY} 格</b></div>
+      <div class="stat"><small>无来源</small><b>${noSource.length}</b></div>
     </div>
   </section>
 
   <section class="items-sec" id="items">
   <h2 class="sec">物品图鉴</h2>
-  <p class="sec-note">回收价＝卖给维克托能拿到的信用点。单格价值＝回收价 ÷ 占格，决定「这东西值不值得占背包」。</p>
+  <p class="sec-note">图鉴按满状态物品的基准回收价估值。跟盘物资的成交报价以商人界面为准。单格基准估值＝基准回收价 ÷ 占格。每张卡的「来源」里，容器后的百分比是单抽出现概率。</p>
+  ${noSource.length ? `<p class="note warn">暂无任何来源（可放进下一批补充）：${noSource.map(item => item.name).join('、')}</p>` : '<p class="note">所有物品都至少有一个来源。</p>'}
+  <p class="note">来源口径：容器后的百分比是单抽出现概率，不代表「这箱一定出」；「拾荒者携带」指敌人配装，击杀后可从尸体取得；「初始配发」是新档案自带；「破产补给」是破产后的免费救济。</p>
   <div class="toolbar">
     <div class="row" id="catBar"></div>
     <div class="row" id="rarBar"></div>
     <div class="row">
-      <input type="search" id="q" placeholder="搜索名称 / 代号 / 描述…" aria-label="搜索物品">
+      <input type="search" id="q" placeholder="搜索名称 / 代号 / 描述 / 来源…" aria-label="搜索物品">
       <select id="sort" aria-label="排序">
         <option value="cat">按分类</option>
         <option value="value">按回收价</option>
@@ -351,9 +452,24 @@ kbd{font:700 .72rem var(--mono);background:#222d26;border:1px solid #465548;padd
   </div>
 
   <h2 class="sec" id="loot">容器与掉落</h2>
-  <p class="sec-note">概率＝该物品在一次抽取里出现的权重占比；期望＝概率 × 平均数量 × 回收价，一箱取 ${loot[0].draws[0]}–${loot[0].draws[1]} 次。</p>
+  <p class="sec-note">先看每种容器「产出什么类型」，再往下按容器展开逐物品概率。类型占比＝该类物品在单抽权重里的份额；概率＝该物品在一次抽取里的权重占比；期望＝概率 × 平均数量 × 回收价。</p>
+  <div class="panel"><table>
+    <thead><tr><th>容器</th><th class="n">点位</th><th class="n">每箱抽取</th><th>产出类型（单抽占比）</th><th>代表产出</th><th class="n">单箱期望</th></tr></thead>
+    <tbody>${loot.map(box => `<tr>
+      <td><b>${box.title}</b><br><small style="color:var(--dim)">${box.kind === 'corpse' ? '击杀敌人后生成' : box.sites + ' 处固定点位'}</small></td>
+      <td class="n">${box.sites || '—'}</td>
+      <td class="n">${box.draws[0]}–${box.draws[1]}</td>
+      <td><div class="cats">${box.cats.map(cat => '<span class="tag">' + cat.name + ' ' + cat.share + '%</span>').join('')}</div></td>
+      <td>${box.top.map(row => row.name).join('、')}</td>
+      <td class="n">${num(box.expected)}</td>
+    </tr>`).join('')}</tbody>
+  </table></div>
+  <p class="note">${Object.keys(containerSpecs).length} 种固定容器各自使用同类模型与掉落表。异常样本箱和残响核心使用独立掉落表，残响核心只抽取异常相关遗物。遗落物资保留玩家丢下的物品。人类尸体上的装备来自敌人实际配装。</p>
   ${loot.map((box, index) => `<details class="panel loot-box"${index === 0 ? ' open' : ''}>
-    <summary><span class="loot-name">${box.name}容器</span><span class="sub">${box.sites} 处 · 每箱 ${box.draws[0]}–${box.draws[1]} 抽 · 单箱期望约 ${num(box.expected)} CR</span></summary>
+    <summary><span class="loot-name">${box.title}</span><span class="sub">${box.sites ? box.sites + ' 处' : '动态生成'} · 每箱 ${box.draws[0]}–${box.draws[1]} 抽 · 单箱期望约 ${num(box.expected)} CR · 主要类型 ${box.cats.slice(0, 3).map(cat => cat.name).join(' / ')}</span></summary>
+    ${box.sitesList.length
+      ? '<p class="site-list">点位：' + box.sites + ' 处 · ' + [...new Set(box.sitesList.map(site => site.area))].join(' / ') + '</p>'
+      : `<p class="site-list">${box.kind==='echo_core' ? '回响体或游离体消散后生成。' : '击杀拾荒者后在尸体处生成。'}</p>`}
     <table class="loot-table"><thead><tr><th>物品</th><th class="pw">概率</th><th class="n">数量</th><th class="n">期望值</th></tr></thead>
     <tbody>${box.rows.map(row => `<tr>
       <td>${row.name} <small style="color:var(--dim)">${row.catName} · ${row.rarity}</small></td>
@@ -411,14 +527,14 @@ CATS.forEach(key => {
   b.innerHTML = catLabel[key] + '<span class="n">' + n + '</span>';
   catBar.append(b);
 });
-for (let r = 1; r <= 5; r++) {
+for (let r = 1; r <= 6; r++) {
   const n = DATA.catalog.filter(i => i.r === r).length;
   const b = document.createElement('button');
   b.className = 'chip r' + r;
   b.type = 'button';
   b.dataset.rar = String(r);
   b.setAttribute('aria-pressed', 'false');
-  b.innerHTML = DATA.catalog.find(i => i.r === r).rarity + '<span class="n">' + n + '</span>';
+  b.innerHTML = (DATA.catalog.find(i => i.r === r)?.rarity ?? '') + '<span class="n">' + n + '</span>';
   document.getElementById('rarBar').append(b);
 }
 const allRar = document.createElement('button');
@@ -448,6 +564,7 @@ grid.addEventListener('click', e => {
 });
 
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sourceText = source => source.type === 'loot' ? source.label + ' ' + source.chance + '%' : source.label;
 const order = {weapon:0, ammo:1, armor:2, med:3, elec:4, ind:5, mil:6, intel:7, life:8, odd:9};
 const sorters = {
   cat: (a, b) => order[a.cat] - order[b.cat] || a.name.localeCompare(b.name, 'zh'),
@@ -481,6 +598,11 @@ function card(item) {
     + '<div><dt>占格</dt><dd>' + item.size + '</dd></div>'
     + '<div><dt>重量</dt><dd>' + item.w + '<small>kg</small></dd></div>'
     + '</dl>'
+    + '<div class="sources"><b>来源</b>'
+    + (item.sources.length
+        ? item.sources.map(source => '<span class="src ' + source.type + '">' + esc(sourceText(source)) + '</span>').join('')
+        : '<span class="src none">暂无来源</span>')
+    + '</div>'
     + '<p class="desc' + (long ? ' clamp' : '') + '">' + esc(item.description) + '</p>'
     + (long ? '<button class="more" type="button">展开全文</button>' : '')
     + '</article>';
@@ -491,7 +613,7 @@ function render() {
   const list = DATA.catalog.filter(i =>
     (cat === 'all' || i.cat === cat) &&
     (!rar || i.r === rar) &&
-    (!needle || [i.name, i.mark, i.catName, i.rarity, i.description].join(' ').toLowerCase().includes(needle))
+    (!needle || [i.name, i.mark, i.catName, i.rarity, i.description, i.sources.map(source => source.label).join(' ')].join(' ').toLowerCase().includes(needle))
   ).sort(sorters[sortSel.value]);
   grid.innerHTML = list.map(card).join('') || '<p class="note">没有匹配的物品。</p>';
   countEl.textContent = list.length + ' / ' + DATA.catalog.length + ' 件';

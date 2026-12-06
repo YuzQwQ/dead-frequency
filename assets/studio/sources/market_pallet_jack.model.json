@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "id": "market_pallet_jack",
+  "name": "手动搬运车",
+  "category": "furniture",
+  "materials": {
+    "safety": {
+      "color": "#a38848"
+    }
+  },
+  "parts": [
+    {
+      "id": "fork",
+      "type": "box",
+      "size": [
+        0.145,
+        0.075,
+        0.99
+      ],
+      "position": [
+        0.21,
+        0.102,
+        -0.21
+      ],
+      "material": "safety",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "fork_tip",
+      "type": "box",
+      "size": [
+        0.13,
+        0.058,
+        0.15
+      ],
+      "position": [
+        0.21,
+        0.091,
+        -0.735
+      ],
+      "material": "safety",
+      "rotation": [
+        -9,
+        0,
+        0
+      ],
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "crosshead",
+      "type": "box",
+      "size": [
+        0.52,
+        0.104,
+        0.18
+      ],
+      "position": [
+        0,
+        0.135,
+        0.3
+      ],
+      "material": "safety"
+    },
+    {
+      "id": "pump_mount",
+      "type": "box",
+      "size": [
+        0.22,
+        0.108,
+        0.19
+      ],
+      "position": [
+        0,
+        0.209,
+        0.39
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "pump",
+      "type": "cylinder",
+      "radius": 0.065,
+      "height": 0.16,
+      "segments": 10,
+      "position": [
+        0,
+        0.293,
+        0.416
+      ],
+      "material": "aluminum",
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "steering_wheel",
+      "type": "cylinder",
+      "radius": 0.091,
+      "height": 0.075,
+      "segments": 10,
+      "position": [
+        0,
+        0.092,
+        0.49
+      ],
+      "material": "rubber",
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "id": "fork_roller",
+      "type": "cylinder",
+      "radius": 0.041,
+      "height": 0.093,
+      "segments": 10,
+      "position": [
+        0.21,
+        0.047,
+        -0.56
+      ],
+      "material": "rubber",
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "handle_stem",
+      "type": "box",
+      "size": [
+        0.038,
+        0.74,
+        0.058
+      ],
+      "position": [
+        0,
+        0.61,
+        0.5
+      ],
+      "material": "plastic_dark",
+      "rotation": [
+        12,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "handle_side",
+      "type": "box",
+      "size": [
+        0.035,
+        0.16,
+        0.043
+      ],
+      "position": [
+        0.098,
+        1,
+        0.58
+      ],
+      "material": "plastic_dark",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "handle_top",
+      "type": "box",
+      "size": [
+        0.221,
+        0.038,
+        0.048
+      ],
+      "position": [
+        0,
+        1.09,
+        0.58
+      ],
+      "material": "plastic_dark"
+    },
+    {
+      "id": "handle_bottom",
+      "type": "box",
+      "size": [
+        0.218,
+        0.036,
+        0.038
+      ],
+      "position": [
+        0,
+        0.917,
+        0.58
+      ],
+      "material": "steel"
+    }
+  ]
+}

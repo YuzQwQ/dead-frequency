@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "id": "market_shopping_cart",
+  "name": "丰裕超市购物车",
+  "category": "furniture",
+  "parts": [
+    {
+      "id": "axle",
+      "type": "box",
+      "size": [
+        0.5,
+        0.03,
+        0.03
+      ],
+      "position": [
+        0,
+        0.13,
+        -0.3
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "front_axle",
+      "type": "box",
+      "size": [
+        0.5,
+        0.03,
+        0.03
+      ],
+      "position": [
+        0,
+        0.13,
+        0.36
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "side_frame",
+      "type": "box",
+      "size": [
+        0.04,
+        0.04,
+        0.8
+      ],
+      "position": [
+        0.27,
+        0.13,
+        0.03
+      ],
+      "material": "aluminum",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "wheel",
+      "type": "cylinder",
+      "radius": 0.055,
+      "height": 0.04,
+      "segments": 12,
+      "rotation": [
+        0,
+        0,
+        90
+      ],
+      "position": [
+        0.265,
+        0.055,
+        -0.35
+      ],
+      "material": "rubber",
+      "mirror": {
+        "axis": "x"
+      },
+      "repeat": {
+        "axis": "z",
+        "count": 2,
+        "spacing": 0.7
+      }
+    },
+    {
+      "id": "basket_floor",
+      "type": "box",
+      "size": [
+        0.5,
+        0.02,
+        0.8
+      ],
+      "position": [
+        0,
+        0.3,
+        0.055
+      ],
+      "material": "plastic_light"
+    },
+    {
+      "id": "basket_side_rail",
+      "type": "box",
+      "size": [
+        0.018,
+        0.018,
+        0.8
+      ],
+      "position": [
+        0.25,
+        0.8,
+        0.055
+      ],
+      "material": "aluminum",
+      "mirror": {
+        "axis": "x"
+      },
+      "repeat": {
+        "axis": "y",
+        "count": 2,
+        "spacing": -0.25
+      }
+    },
+    {
+      "id": "basket_front_rail",
+      "type": "box",
+      "size": [
+        0.5,
+        0.018,
+        0.018
+      ],
+      "position": [
+        0,
+        0.8,
+        0.455
+      ],
+      "material": "aluminum",
+      "repeat": {
+        "axis": "y",
+        "count": 2,
+        "spacing": -0.25
+      }
+    },
+    {
+      "id": "basket_back_rail",
+      "type": "box",
+      "size": [
+        0.5,
+        0.018,
+        0.018
+      ],
+      "position": [
+        0,
+        0.8,
+        -0.345
+      ],
+      "material": "aluminum",
+      "repeat": {
+        "axis": "y",
+        "count": 2,
+        "spacing": -0.25
+      }
+    },
+    {
+      "id": "basket_front_post",
+      "type": "box",
+      "size": [
+        0.018,
+        0.5,
+        0.018
+      ],
+      "position": [
+        0.25,
+        0.55,
+        0.455
+      ],
+      "material": "aluminum",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "basket_back_post",
+      "type": "box",
+      "size": [
+        0.018,
+        0.5,
+        0.018
+      ],
+      "position": [
+        0.25,
+        0.55,
+        -0.345
+      ],
+      "material": "aluminum",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "handle",
+      "type": "box",
+      "size": [
+        0.46,
+        0.03,
+        0.03
+      ],
+      "position": [
+        0,
+        0.865,
+        -0.45
+      ],
+      "material": "plastic_dark"
+    },
+    {
+      "id": "handle_stem",
+      "type": "box",
+      "size": [
+        0.02,
+        0.02,
+        0.14
+      ],
+      "position": [
+        0.2,
+        0.84,
+        -0.385
+      ],
+      "material": "aluminum",
+      "mirror": {
+        "axis": "x"
+      }
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": "market_packing_bench",
+  "name": "分拣打包工作台",
+  "category": "furniture",
+  "materials": {
+    "woodgrain": {
+      "color": "#85745c"
+    },
+    "laminate": {
+      "color": "#999483"
+    }
+  },
+  "parts": [
+    {
+      "id": "top",
+      "type": "box",
+      "size": [
+        1.67,
+        0.062,
+        0.745
+      ],
+      "position": [
+        0,
+        0.927,
+        0
+      ],
+      "material": "woodgrain"
+    },
+    {
+      "id": "corner_leg",
+      "type": "box",
+      "size": [
+        0.055,
+        0.9,
+        0.055
+      ],
+      "position": [
+        0.745,
+        0.45,
+        -0.3
+      ],
+      "material": "steel",
+      "repeat": {
+        "axis": "z",
+        "count": 2,
+        "spacing": 0.6
+      },
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "bottom_shelf",
+      "type": "box",
+      "size": [
+        1.43,
+        0.035,
+        0.53
+      ],
+      "position": [
+        0,
+        0.205,
+        0
+      ],
+      "material": "painted_metal"
+    },
+    {
+      "id": "paper_upright",
+      "type": "box",
+      "size": [
+        0.038,
+        0.48,
+        0.043
+      ],
+      "position": [
+        0.72,
+        1.19,
+        -0.31
+      ],
+      "material": "steel",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "roller",
+      "type": "cylinder",
+      "radius": 0.026,
+      "height": 1.4,
+      "segments": 10,
+      "position": [
+        0,
+        1.38,
+        -0.31
+      ],
+      "material": "steel",
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "id": "paper_roll",
+      "type": "cylinder",
+      "radius": 0.103,
+      "height": 0.79,
+      "segments": 10,
+      "position": [
+        0.21,
+        1.38,
+        -0.31
+      ],
+      "material": "laminate",
+      "rotation": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "id": "lower_crossbar",
+      "type": "box",
+      "size": [
+        1.39,
+        0.05,
+        0.035
+      ],
+      "position": [
+        0,
+        0.18,
+        -0.29
+      ],
+      "material": "steel"
+    }
+  ]
+}

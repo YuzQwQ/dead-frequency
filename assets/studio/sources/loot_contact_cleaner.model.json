@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "loot_contact_cleaner",
+  "name": "电接点清洁剂",
+  "category": "collectible",
+  "materials": {
+    "can": {
+      "color": "#637d76"
+    },
+    "alloy": {
+      "color": "#9aa99d"
+    },
+    "cap": {
+      "color": "#9b5546"
+    },
+    "cap_ink": {
+      "color": "#79433b"
+    },
+    "label": {
+      "color": "#c0b591"
+    },
+    "label_ink": {
+      "color": "#596459"
+    },
+    "caution": {
+      "color": "#a76a4b"
+    },
+    "straw": {
+      "color": "#ba8b55"
+    }
+  },
+  "icon": {
+    "resolution": 512,
+    "yaw": 24,
+    "pitch": 18,
+    "padding": 0.13
+  },
+  "parts": [
+    {"id": "body", "type": "cylinder", "material": "can", "radius": 0.0264, "height": 0.139, "segments": 8, "position": [0, 0.0735, 0]},
+    {"id": "base_crimp", "type": "cylinder", "material": "alloy", "radius": 0.027, "height": 0.006, "segments": 8, "position": [0, 0.003, 0]},
+    {"id": "shoulder", "type": "cone", "material": "alloy", "radiusBottom": 0.0264, "radiusTop": 0.0183, "height": 0.013, "segments": 8, "position": [0, 0.1485, 0]},
+    {"id": "neck", "type": "cylinder", "material": "alloy", "radius": 0.0184, "height": 0.006, "segments": 8, "position": [0, 0.156, 0]},
+    {"id": "cap", "type": "cylinder", "material": "cap", "radius": 0.0195, "height": 0.024, "segments": 8, "position": [0, 0.17, 0]},
+    {"id": "cap_rim", "type": "cylinder", "material": "cap_ink", "radius": 0.02, "height": 0.004, "segments": 8, "position": [0, 0.16, 0]},
+    {"id": "label", "type": "cylinder", "material": "label", "radius": 0.0267, "height": 0.061, "segments": 8, "position": [0, 0.086, 0]},
+    {"id": "lower_band", "type": "cylinder", "material": "caution", "radius": 0.0269, "height": 0.009, "segments": 8, "position": [0, 0.061, 0]},
+    {"id": "label_strip", "type": "box", "material": "label_ink", "size": [0.016, 0.008, 0.0017], "position": [0, 0.103, -0.0258]},
+    {"id": "label_line_a", "type": "box", "material": "label_ink", "size": [0.012, 0.0023, 0.0018], "position": [0.001, 0.092, -0.0258]},
+    {"id": "label_line_b", "type": "box", "material": "label_ink", "size": [0.011, 0.0023, 0.0018], "position": [-0.001, 0.086, -0.0258]},
+    {"id": "label_line_c", "type": "box", "material": "label_ink", "size": [0.008, 0.0023, 0.0018], "position": [-0.002, 0.08, -0.0258]},
+    {"id": "extension_straw", "type": "cylinder", "material": "straw", "radius": 0.0019, "height": 0.124, "segments": 8, "position": [0.024, 0.087, -0.011]},
+    {"id": "straw_clip_top", "type": "box", "material": "can", "size": [0.007, 0.007, 0.009], "position": [0.024, 0.13, -0.01]},
+    {"id": "straw_clip_bottom", "type": "box", "material": "can", "size": [0.007, 0.007, 0.01], "position": [0.024, 0.041, -0.01]}
+  ]
+}

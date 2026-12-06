@@ -3,9 +3,16 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'vite';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const editor = process.argv[2] === 'editor';
-const entry = editor ? 'src/tools/model-editor.ts' : 'src/main.ts';
-const page = editor ? 'art/editor.html' : 'index.html';
+const targets = {
+  game: ['src/main.ts','index.html','死寂频段.html'],
+  editor: ['src/tools/model-editor.ts','art/editor.html','建模编辑器.html'],
+  map: ['src/tools/map-editor.ts','art/map-editor.html','地图编辑器.html'],
+  character: ['src/tools/character-preview.ts','art/character-preview.html','人物装备预览.html'],
+  cutter: ['src/tools/glb-cutter.ts','art/glb-cutter.html','GLB切分器.html'],
+};
+const target=process.argv[2] ?? 'game';
+if (!Object.hasOwn(targets,target)) throw new Error(`Unknown offline target: ${target}`);
+const [entry,page,filename]=targets[target];
 const bundle = await build({
   root,
   configFile: false,
@@ -33,12 +40,12 @@ if (!template.includes(entryTag) || !template.includes('</head>')) {
   throw new Error('Unable to locate the stylesheet and script insertion points in index.html.');
 }
 
-const credits = editor ? '' : await readFile(new URL('../AUDIO_CREDITS.md', import.meta.url), 'utf8');
+const credits = target==='game' ? await readFile(new URL('../AUDIO_CREDITS.md', import.meta.url), 'utf8') : '';
 const html = template
   .replace('</head>', () => `<style>\n${String(stylesheet.source).replace(/<\/style/gi, '<\\/style')}\n</style>\n</head>`)
   .replace(entryTag, () => `<script>\n${script.code.replace(/<\/script/gi, '<\\/script')}\n</script>`)
   .concat(credits ? `\n<!--\n${credits.replace(/-->/g, '--&gt;')}\n-->\n` : '');
 
-const output = new URL(editor ? '../建模编辑器.html' : '../死寂频段.html', import.meta.url);
+const output = new URL('../'+filename, import.meta.url);
 await writeFile(output, html);
 console.log(`${fileURLToPath(output)} (${(Buffer.byteLength(html) / 1024 / 1024).toFixed(2)} MiB)`);

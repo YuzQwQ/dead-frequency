@@ -1,0 +1,3766 @@
+{
+  "version": 1,
+  "name": "丰裕超市 · 模块摆件",
+  "reference": "supermarket",
+  "placements": [
+    {
+      "id": "market-1",
+      "module": "market_pallet_rack",
+      "position": [
+        -21.75,
+        0.027,
+        -52.739999999999995
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-2",
+      "module": "market_pallet_rack",
+      "position": [
+        -21.75,
+        0.027,
+        -50.699999999999996
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-3",
+      "module": "market_pallet_rack",
+      "position": [
+        -21.75,
+        0.027,
+        -48.66
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-4",
+      "module": "market_pallet_rack",
+      "position": [
+        -21.75,
+        0.027,
+        -40.89
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-5",
+      "module": "market_pallet_rack",
+      "position": [
+        -21.75,
+        0.027,
+        -38.849999999999994
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-6",
+      "module": "market_pallet_rack",
+      "position": [
+        -21.75,
+        0.027,
+        -36.81
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-7",
+      "module": "market_pallet_rack",
+      "position": [
+        -15.75,
+        0.027,
+        -52.739999999999995
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-8",
+      "module": "market_pallet_rack",
+      "position": [
+        -15.75,
+        0.027,
+        -50.699999999999996
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-9",
+      "module": "market_pallet_rack",
+      "position": [
+        -15.75,
+        0.027,
+        -48.66
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-10",
+      "module": "market_pallet_rack",
+      "position": [
+        -15.75,
+        0.027,
+        -40.89
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-11",
+      "module": "market_pallet_rack",
+      "position": [
+        -15.75,
+        0.027,
+        -38.849999999999994
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-12",
+      "module": "market_pallet_rack",
+      "position": [
+        -15.75,
+        0.027,
+        -36.81
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-13",
+      "module": "market_pallet_rack",
+      "position": [
+        -9.75,
+        0.027,
+        -52.739999999999995
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-14",
+      "module": "market_pallet_rack",
+      "position": [
+        -9.75,
+        0.027,
+        -50.699999999999996
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-15",
+      "module": "market_pallet_rack",
+      "position": [
+        -9.75,
+        0.027,
+        -48.66
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-16",
+      "module": "market_pallet_rack",
+      "position": [
+        -9.75,
+        0.027,
+        -40.89
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-17",
+      "module": "market_pallet_rack",
+      "position": [
+        -9.75,
+        0.027,
+        -38.849999999999994
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-18",
+      "module": "market_pallet_rack",
+      "position": [
+        -9.75,
+        0.027,
+        -36.81
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-19",
+      "module": "market_pallet_rack",
+      "position": [
+        9.75,
+        0.027,
+        -52.739999999999995
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-20",
+      "module": "market_pallet_rack",
+      "position": [
+        9.75,
+        0.027,
+        -50.699999999999996
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-21",
+      "module": "market_pallet_rack",
+      "position": [
+        9.75,
+        0.027,
+        -48.66
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-22",
+      "module": "market_pallet_rack",
+      "position": [
+        9.75,
+        0.027,
+        -40.89
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-23",
+      "module": "market_pallet_rack",
+      "position": [
+        9.75,
+        0.027,
+        -38.849999999999994
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-24",
+      "module": "market_pallet_rack",
+      "position": [
+        9.75,
+        0.027,
+        -36.81
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-25",
+      "module": "market_pallet_rack",
+      "position": [
+        15.75,
+        0.027,
+        -52.739999999999995
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-26",
+      "module": "market_pallet_rack",
+      "position": [
+        15.75,
+        0.027,
+        -50.699999999999996
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-27",
+      "module": "market_pallet_rack",
+      "position": [
+        15.75,
+        0.027,
+        -48.66
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-28",
+      "module": "market_pallet_rack",
+      "position": [
+        15.75,
+        0.027,
+        -40.89
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-29",
+      "module": "market_pallet_rack",
+      "position": [
+        15.75,
+        0.027,
+        -38.849999999999994
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-30",
+      "module": "market_pallet_rack",
+      "position": [
+        15.75,
+        0.027,
+        -36.81
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-31",
+      "module": "market_pallet_rack",
+      "position": [
+        21.75,
+        0.027,
+        -52.739999999999995
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-32",
+      "module": "market_pallet_rack",
+      "position": [
+        21.75,
+        0.027,
+        -50.699999999999996
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-33",
+      "module": "market_pallet_rack",
+      "position": [
+        21.75,
+        0.027,
+        -48.66
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-34",
+      "module": "market_pallet_rack",
+      "position": [
+        21.75,
+        0.027,
+        -40.89
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-35",
+      "module": "market_pallet_rack",
+      "position": [
+        21.75,
+        0.027,
+        -38.849999999999994
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-36",
+      "module": "market_pallet_rack",
+      "position": [
+        21.75,
+        0.027,
+        -36.81
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-37",
+      "module": "market_pallet_jack",
+      "position": [
+        -38.7,
+        0.027,
+        -49.800000000000004
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-38",
+      "module": "market_packing_bench",
+      "position": [
+        -36.900000000000006,
+        0.027,
+        -40.349999999999994
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-39",
+      "module": "market_packing_bench",
+      "position": [
+        -33.45,
+        0.027,
+        -40.349999999999994
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-40",
+      "module": "market_office_desk",
+      "position": [
+        34.5,
+        0.027,
+        -54.449999999999996
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-41",
+      "module": "market_office_chair",
+      "position": [
+        34.5,
+        0.027,
+        -53.099999999999994
+      ],
+      "yaw": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-42",
+      "module": "market_filing_cabinet",
+      "position": [
+        40.95,
+        0.027,
+        -54
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-43",
+      "module": "market_pallet_jack",
+      "position": [
+        33,
+        0.027,
+        -43.95
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-44",
+      "module": "market_pallet_rack",
+      "position": [
+        -42,
+        0.012,
+        -23.52
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-45",
+      "module": "market_pallet_rack",
+      "position": [
+        -42,
+        0.012,
+        -21.48
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-46",
+      "module": "market_pallet_rack",
+      "position": [
+        -37.650000000000006,
+        0.012,
+        -23.52
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-47",
+      "module": "market_pallet_rack",
+      "position": [
+        -37.650000000000006,
+        0.012,
+        -21.48
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-48",
+      "module": "market_pallet_rack",
+      "position": [
+        -33.3,
+        0.012,
+        -23.52
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-49",
+      "module": "market_pallet_rack",
+      "position": [
+        -33.3,
+        0.012,
+        -21.48
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-50",
+      "module": "market_pallet_rack",
+      "position": [
+        -28.950000000000003,
+        0.012,
+        -23.52
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-51",
+      "module": "market_pallet_rack",
+      "position": [
+        -28.950000000000003,
+        0.012,
+        -21.48
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-52",
+      "module": "market_pallet_rack",
+      "position": [
+        -15.54,
+        0.012,
+        -18
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-53",
+      "module": "market_pallet_rack",
+      "position": [
+        -13.5,
+        0.012,
+        -18
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-54",
+      "module": "market_pallet_rack",
+      "position": [
+        -11.46,
+        0.012,
+        -18
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-55",
+      "module": "market_kitchen_prep_sink",
+      "position": [
+        13.5,
+        0,
+        -27.450000000000003
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1.9117647058823528
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-56",
+      "module": "market_kitchen_prep_sink",
+      "position": [
+        28.5,
+        0,
+        -27.45
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1.9117647058823528
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-57",
+      "module": "market_kitchen_prep_sink",
+      "position": [
+        36.75,
+        0,
+        -20.1
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1.6176470588235294
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-58",
+      "module": "market_kitchen_shelving",
+      "position": [
+        42.974999999999994,
+        0.012,
+        -26.549999999999997
+      ],
+      "yaw": -90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-59",
+      "module": "market_maintenance_bench",
+      "position": [
+        -34.8,
+        0.012,
+        -12.299999999999999
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-60",
+      "module": "market_office_chair",
+      "position": [
+        -39.599999999999994,
+        0.012,
+        8.475000000000001
+      ],
+      "yaw": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-61",
+      "module": "market_staff_locker",
+      "position": [
+        -42.45,
+        0,
+        29
+      ],
+      "yaw": -180,
+      "scale": [
+        1.4999999999999998,
+        1,
+        1.4583333333333333
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-62",
+      "module": "market_staff_locker",
+      "position": [
+        -39.45,
+        0,
+        29
+      ],
+      "yaw": -180,
+      "scale": [
+        1.4999999999999998,
+        1,
+        1.4583333333333333
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-63",
+      "module": "market_staff_locker",
+      "position": [
+        -36.45,
+        0,
+        29
+      ],
+      "yaw": -180,
+      "scale": [
+        1.4999999999999998,
+        1,
+        1.4583333333333333
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-64",
+      "module": "market_security_console",
+      "position": [
+        36.6,
+        0.012,
+        -16.5
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-65",
+      "module": "market_office_chair",
+      "position": [
+        36.6,
+        0.012,
+        -15.5
+      ],
+      "yaw": -180,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-66",
+      "module": "market_service_counter",
+      "position": [
+        33.3,
+        0,
+        7.5
+      ],
+      "yaw": 0,
+      "scale": [
+        3.9388888514269333,
+        0.9098452370250718,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-67",
+      "module": "market_office_desk",
+      "position": [
+        36,
+        0.012,
+        26.5
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-68",
+      "module": "market_office_chair",
+      "position": [
+        36,
+        0.012,
+        28
+      ],
+      "yaw": -180,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-69",
+      "module": "market_filing_cabinet",
+      "position": [
+        44,
+        0,
+        29
+      ],
+      "yaw": -180,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-70",
+      "module": "market_gondola_bay",
+      "position": [
+        -22.5,
+        0,
+        -7.924999999999999
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9878048780487805,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-71",
+      "module": "market_gondola_bay",
+      "position": [
+        -22.5,
+        0,
+        -5.875
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9878048780487805,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-72",
+      "module": "market_gondola_bay",
+      "position": [
+        -17.25,
+        0,
+        -7.924999999999999
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9878048780487805,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-73",
+      "module": "market_gondola_bay",
+      "position": [
+        -17.25,
+        0,
+        -5.875
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9878048780487805,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-74",
+      "module": "market_gondola_bay",
+      "position": [
+        -12,
+        0,
+        -7.924999999999999
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9878048780487805,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-75",
+      "module": "market_gondola_bay",
+      "position": [
+        -12,
+        0,
+        -5.875
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9878048780487805,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-76",
+      "module": "market_gondola_bay",
+      "position": [
+        -6.75,
+        0,
+        -7.924999999999999
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9878048780487805,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-77",
+      "module": "market_gondola_bay",
+      "position": [
+        -6.75,
+        0,
+        -5.875
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9878048780487805,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-78",
+      "module": "market_gondola_bay",
+      "position": [
+        5.883333333333334,
+        0,
+        -10.5
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-79",
+      "module": "market_gondola_bay",
+      "position": [
+        7.8500000000000005,
+        0,
+        -10.5
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-80",
+      "module": "market_gondola_bay",
+      "position": [
+        9.816666666666666,
+        0,
+        -10.5
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-81",
+      "module": "market_gondola_bay",
+      "position": [
+        11.783333333333335,
+        0,
+        -10.5
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-82",
+      "module": "market_gondola_bay",
+      "position": [
+        13.75,
+        0,
+        -10.5
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-83",
+      "module": "market_gondola_bay",
+      "position": [
+        15.716666666666669,
+        0,
+        -10.5
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-84",
+      "module": "market_gondola_bay",
+      "position": [
+        5.883333333333334,
+        0,
+        -7.199999999999999
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-85",
+      "module": "market_gondola_bay",
+      "position": [
+        7.8500000000000005,
+        0,
+        -7.199999999999999
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-86",
+      "module": "market_gondola_bay",
+      "position": [
+        9.816666666666666,
+        0,
+        -7.199999999999999
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-87",
+      "module": "market_gondola_bay",
+      "position": [
+        11.783333333333335,
+        0,
+        -7.199999999999999
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-88",
+      "module": "market_gondola_bay",
+      "position": [
+        13.75,
+        0,
+        -7.199999999999999
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-89",
+      "module": "market_gondola_bay",
+      "position": [
+        15.716666666666669,
+        0,
+        -7.199999999999999
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-90",
+      "module": "market_gondola_bay",
+      "position": [
+        5.883333333333334,
+        0,
+        -3.8999999999999995
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-91",
+      "module": "market_gondola_bay",
+      "position": [
+        7.8500000000000005,
+        0,
+        -3.8999999999999995
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-92",
+      "module": "market_gondola_bay",
+      "position": [
+        9.816666666666666,
+        0,
+        -3.8999999999999995
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-93",
+      "module": "market_gondola_bay",
+      "position": [
+        11.783333333333335,
+        0,
+        -3.8999999999999995
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-94",
+      "module": "market_gondola_bay",
+      "position": [
+        13.75,
+        0,
+        -3.8999999999999995
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-95",
+      "module": "market_gondola_bay",
+      "position": [
+        15.716666666666669,
+        0,
+        -3.8999999999999995
+      ],
+      "yaw": 0,
+      "scale": [
+        0.9471544715447157,
+        0.8944954128440367,
+        0.8
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-96",
+      "module": "market_produce_island",
+      "position": [
+        -21.75,
+        0,
+        6
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-97",
+      "module": "market_produce_island",
+      "position": [
+        -14.100000000000001,
+        0,
+        6
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-98",
+      "module": "market_produce_island",
+      "position": [
+        -21.75,
+        0,
+        12.149999999999999
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-99",
+      "module": "market_produce_island",
+      "position": [
+        -14.100000000000001,
+        0,
+        12.149999999999999
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-100",
+      "module": "market_gondola_bay",
+      "position": [
+        -4.5,
+        0,
+        7.633333333333335
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9471544715447157,
+        0.8027522935779816,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-101",
+      "module": "market_gondola_bay",
+      "position": [
+        -4.5,
+        0,
+        9.600000000000001
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9471544715447157,
+        0.8027522935779816,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-102",
+      "module": "market_gondola_bay",
+      "position": [
+        -4.5,
+        0,
+        11.566666666666668
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9471544715447157,
+        0.8027522935779816,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-103",
+      "module": "market_gondola_bay",
+      "position": [
+        1.3499999999999999,
+        0,
+        7.633333333333335
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9471544715447157,
+        0.8027522935779816,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-104",
+      "module": "market_gondola_bay",
+      "position": [
+        1.3499999999999999,
+        0,
+        9.600000000000001
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9471544715447157,
+        0.8027522935779816,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-105",
+      "module": "market_gondola_bay",
+      "position": [
+        1.3499999999999999,
+        0,
+        11.566666666666668
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9471544715447157,
+        0.8027522935779816,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-106",
+      "module": "market_gondola_bay",
+      "position": [
+        7.199999999999999,
+        0,
+        7.633333333333335
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9471544715447157,
+        0.8027522935779816,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-107",
+      "module": "market_gondola_bay",
+      "position": [
+        7.199999999999999,
+        0,
+        9.600000000000001
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9471544715447157,
+        0.8027522935779816,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-108",
+      "module": "market_gondola_bay",
+      "position": [
+        7.199999999999999,
+        0,
+        11.566666666666668
+      ],
+      "yaw": -90,
+      "scale": [
+        0.9471544715447157,
+        0.8027522935779816,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-109",
+      "module": "market_upright_cooler_bay",
+      "position": [
+        21.6,
+        0,
+        6.916666666666667
+      ],
+      "yaw": -90,
+      "scale": [
+        1.0075757575757576,
+        1,
+        1.823529411764706
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-110",
+      "module": "market_upright_cooler_bay",
+      "position": [
+        21.6,
+        0,
+        8.05
+      ],
+      "yaw": -90,
+      "scale": [
+        1.0075757575757576,
+        1,
+        1.823529411764706
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-111",
+      "module": "market_upright_cooler_bay",
+      "position": [
+        21.6,
+        0,
+        9.183333333333334
+      ],
+      "yaw": -90,
+      "scale": [
+        1.0075757575757576,
+        1,
+        1.823529411764706
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-112",
+      "module": "market_upright_cooler_bay",
+      "position": [
+        21.6,
+        0,
+        10.316666666666666
+      ],
+      "yaw": -90,
+      "scale": [
+        1.0075757575757576,
+        1,
+        1.823529411764706
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-113",
+      "module": "market_upright_cooler_bay",
+      "position": [
+        21.6,
+        0,
+        11.45
+      ],
+      "yaw": -90,
+      "scale": [
+        1.0075757575757576,
+        1,
+        1.823529411764706
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-114",
+      "module": "market_upright_cooler_bay",
+      "position": [
+        21.6,
+        0,
+        12.583333333333332
+      ],
+      "yaw": -90,
+      "scale": [
+        1.0075757575757576,
+        1,
+        1.823529411764706
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-115",
+      "module": "market_deli_case",
+      "position": [
+        14.25,
+        0.038,
+        12.899999999999999
+      ],
+      "yaw": -90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-116",
+      "module": "market_checkout_lane",
+      "position": [
+        -22.049999999999997,
+        0,
+        20.174999999999997
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-117",
+      "module": "market_cash_register",
+      "position": [
+        -22.049999999999997,
+        0.92,
+        21.214999999999996
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-118",
+      "module": "market_checkout_lane",
+      "position": [
+        -13.649999999999999,
+        0,
+        20.174999999999997
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-119",
+      "module": "market_checkout_lane",
+      "position": [
+        -5.25,
+        0,
+        20.174999999999997
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-120",
+      "module": "market_cash_register",
+      "position": [
+        -5.25,
+        0.92,
+        21.214999999999996
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-121",
+      "module": "market_checkout_lane",
+      "position": [
+        3.149999999999997,
+        0,
+        20.174999999999997
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-122",
+      "module": "market_cash_register",
+      "position": [
+        3.149999999999997,
+        0.92,
+        21.214999999999996
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-123",
+      "module": "market_checkout_lane",
+      "position": [
+        11.549999999999999,
+        0,
+        20.174999999999997
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-124",
+      "module": "market_checkout_lane",
+      "position": [
+        19.950000000000003,
+        0,
+        20.174999999999997
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-125",
+      "module": "market_cash_register",
+      "position": [
+        19.950000000000003,
+        0.92,
+        21.214999999999996
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-126",
+      "module": "market_shopping_cart",
+      "position": [
+        -23.516666666666666,
+        0,
+        27.375
+      ],
+      "yaw": -90,
+      "scale": [
+        1,
+        1.0227272727272727,
+        0.9059921062073915
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-127",
+      "module": "market_shopping_cart",
+      "position": [
+        -22.65,
+        0,
+        27.375
+      ],
+      "yaw": -90,
+      "scale": [
+        1,
+        1.0227272727272727,
+        0.9059921062073915
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-128",
+      "module": "market_shopping_cart",
+      "position": [
+        -21.78333333333333,
+        0,
+        27.375
+      ],
+      "yaw": -90,
+      "scale": [
+        1,
+        1.0227272727272727,
+        0.9059921062073915
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-129",
+      "module": "market_shopping_cart",
+      "position": [
+        19.008333333333333,
+        0,
+        27.375
+      ],
+      "yaw": -90,
+      "scale": [
+        1,
+        1.0227272727272727,
+        0.9059921062073915
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-130",
+      "module": "market_shopping_cart",
+      "position": [
+        19.875,
+        0,
+        27.375
+      ],
+      "yaw": -90,
+      "scale": [
+        1,
+        1.0227272727272727,
+        0.9059921062073915
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "market-131",
+      "module": "market_shopping_cart",
+      "position": [
+        20.741666666666667,
+        0,
+        27.375
+      ],
+      "yaw": -90,
+      "scale": [
+        1,
+        1.0227272727272727,
+        0.9059921062073915
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "reference-container-supermarket-1",
+      "module": "container-supply",
+      "position": [
+        -35.925,
+        0,
+        -51.300000000000004
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "label": "收货区补给箱",
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "reference-container-supermarket-2",
+      "module": "container-file",
+      "position": [
+        37.8,
+        0,
+        -52.199999999999996
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "label": "物流办公室文件箱",
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "reference-container-supermarket-3",
+      "module": "container-supply",
+      "position": [
+        -24,
+        0,
+        -29.5
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "label": "仓库补给箱",
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "reference-container-supermarket-4",
+      "module": "container-sealed",
+      "position": [
+        -5,
+        0,
+        -25.5
+      ],
+      "yaw": -90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "label": "贵重商品箱",
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "reference-container-supermarket-5",
+      "module": "container-supply",
+      "position": [
+        -11.55,
+        0,
+        -1.9500000000000002
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "label": "副食补给箱",
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "reference-container-supermarket-6",
+      "module": "container-supply",
+      "position": [
+        18,
+        0,
+        5.1
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "label": "冷柜旁补给箱",
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "reference-container-supermarket-7",
+      "module": "container-register",
+      "position": [
+        -13.649999999999999,
+        0.92,
+        21.214999999999996
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "label": "收银机 02",
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "reference-container-supermarket-8",
+      "module": "container-register",
+      "position": [
+        11.549999999999999,
+        0.92,
+        21.214999999999996
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "label": "收银机 05",
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "reference-container-supermarket-9",
+      "module": "container-tool",
+      "position": [
+        -37.5,
+        0,
+        -0.5
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "label": "维修工具箱",
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "reference-container-supermarket-10",
+      "module": "container-duffel",
+      "position": [
+        -44,
+        0,
+        24
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "label": "员工储物柜",
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "reference-container-supermarket-11",
+      "module": "container-medical",
+      "position": [
+        -34.5,
+        0,
+        29
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "label": "员工医疗箱",
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "reference-container-supermarket-12",
+      "module": "container-duffel",
+      "position": [
+        44,
+        0,
+        8.1
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "label": "客服寄存柜",
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "reference-container-supermarket-13",
+      "module": "container-file",
+      "position": [
+        44,
+        0,
+        18.45
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "label": "经理文件柜",
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "reference-container-supermarket-14",
+      "module": "container-vaultPrivate",
+      "position": [
+        43,
+        0,
+        29
+      ],
+      "yaw": -180,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "label": "经理保险箱",
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-1",
+      "module": "container-file",
+      "position": [
+        44,
+        0,
+        19.45
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "label": "经理文件柜",
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-2",
+      "module": "container-vaultPrivate",
+      "position": [
+        42,
+        0,
+        29
+      ],
+      "yaw": -180,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-3",
+      "module": "container-sealed",
+      "position": [
+        44.3,
+        0,
+        26.5
+      ],
+      "yaw": -90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-4",
+      "module": "market_office_desk",
+      "position": [
+        38.5,
+        0,
+        1
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-5",
+      "module": "container-tool",
+      "position": [
+        44,
+        0,
+        14
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-6",
+      "module": "sector_breaker_cabinet",
+      "position": [
+        -44,
+        0,
+        -6
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-7",
+      "module": "sector_breaker_cabinet",
+      "position": [
+        -44,
+        0,
+        -5
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-8",
+      "module": "sector_breaker_cabinet",
+      "position": [
+        -44,
+        0,
+        -4
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-9",
+      "module": "sector_broadcast_rack",
+      "position": [
+        -44,
+        0,
+        -7
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-10",
+      "module": "container-duffel",
+      "position": [
+        -32.5,
+        0,
+        -0.5
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-11",
+      "module": "container-duffel",
+      "position": [
+        33.9,
+        0.8,
+        7.3
+      ],
+      "yaw": 180,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-12",
+      "module": "container-gear",
+      "position": [
+        30,
+        0,
+        4.5
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-14",
+      "module": "foldTable",
+      "position": [
+        31,
+        0,
+        1
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-16",
+      "module": "market_filing_cabinet",
+      "position": [
+        32.5,
+        0,
+        1
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-17",
+      "module": "market_filing_cabinet",
+      "position": [
+        33,
+        0,
+        1
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-13",
+      "module": "container-gear",
+      "position": [
+        -42,
+        0,
+        -40
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-15",
+      "module": "container-vault",
+      "position": [
+        37.5,
+        0,
+        -57.5
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-18",
+      "module": "container-medical",
+      "position": [
+        33.5,
+        0,
+        15.6
+      ],
+      "yaw": 0,
+      "scale": [
+        1.0083333333333333,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-19",
+      "module": "sector_dorm_bed",
+      "position": [
+        -31.5,
+        0,
+        28
+      ],
+      "yaw": -180,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-20",
+      "module": "container-smallSafe",
+      "position": [
+        -11.3,
+        0.7,
+        -18.1
+      ],
+      "yaw": -180,
+      "scale": [
+        1,
+        0.9802325581395349,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-21",
+      "module": "container-workwear",
+      "position": [
+        -8,
+        0.5,
+        -17.5
+      ],
+      "yaw": -180,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-24",
+      "module": "container-ammoBox",
+      "position": [
+        -13.5,
+        0.9,
+        -18.5
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-25",
+      "module": "container-storageBox",
+      "position": [
+        -22.5,
+        0,
+        -18
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-26",
+      "module": "container-weapon",
+      "position": [
+        -21,
+        0,
+        -18
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-27",
+      "module": "container-workwear",
+      "position": [
+        -31,
+        0.5,
+        -10.5
+      ],
+      "yaw": -90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-28",
+      "module": "container-workwear",
+      "position": [
+        -32.5,
+        0.5,
+        29.5
+      ],
+      "yaw": -180,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-29",
+      "module": "container-wallFirstAid",
+      "position": [
+        4.6,
+        1,
+        -20
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-30",
+      "module": "container-electronicsCabinet",
+      "position": [
+        43,
+        0,
+        0.5
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-31",
+      "module": "container-electronicsCabinet",
+      "position": [
+        -41,
+        0,
+        -0.5
+      ],
+      "yaw": -180,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-34",
+      "module": "container-ammoBox",
+      "position": [
+        21.9,
+        0.75,
+        -50.5
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-35",
+      "module": "container-anomaly",
+      "position": [
+        9.7,
+        0.75,
+        -38.7
+      ],
+      "yaw": -90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-36",
+      "module": "container-storageBox",
+      "position": [
+        21,
+        0,
+        -29
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-37",
+      "module": "container-duffel",
+      "position": [
+        11,
+        1,
+        -27.5
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-38",
+      "module": "market_office_desk",
+      "position": [
+        31.5,
+        0,
+        -16.5
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-39",
+      "module": "market_filing_cabinet",
+      "position": [
+        33,
+        0,
+        -16.5
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-40",
+      "module": "market_filing_cabinet",
+      "position": [
+        33.5,
+        0,
+        -16.5
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-41",
+      "module": "foldTable",
+      "position": [
+        30,
+        0,
+        -12.5
+      ],
+      "yaw": 90,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-42",
+      "module": "container-workwear",
+      "position": [
+        40,
+        0.5,
+        -17
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-43",
+      "module": "container-electronicsCabinet",
+      "position": [
+        39,
+        0,
+        -16.8
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-22",
+      "module": "container-safeElectronic",
+      "position": [
+        42,
+        0,
+        15.5
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-23",
+      "module": "container-sealedCrate",
+      "position": [
+        -34.5,
+        0,
+        -0.5
+      ],
+      "yaw": -180,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    },
+    {
+      "id": "module-33",
+      "module": "container-vault",
+      "position": [
+        -10,
+        0,
+        -29.5
+      ],
+      "yaw": 0,
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "extension": {
+        "axis": "x",
+        "count": 1,
+        "gap": 0
+      }
+    }
+  ],
+  "replaces": "supermarket",
+  "editableContainers": [
+    "supermarket"
+  ]
+}

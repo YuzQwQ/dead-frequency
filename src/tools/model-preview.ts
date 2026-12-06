@@ -1,17 +1,25 @@
 import * as T from 'three';
+import '../skin-art.ts';
 import { AssetFactory } from '../assets.ts';
 import type { WeaponModel } from '../assets.ts';
 import { items, weapons } from '../data.ts';
 import type { WeaponId } from '../data.ts';
+import { isSkin, skins, supportsSkin } from '../skins.ts';
+import { isSkinSeries } from '../skin-series.ts';
+import { preloadGunModels } from '../gun-glb.ts';
+
+await preloadGunModels();
 
 const params=new URLSearchParams(location.search);
 const stage=document.querySelector<HTMLElement>('#stage')!;
 const weapon=document.querySelector<HTMLSelectElement>('#weapon')!;
+const skin=document.querySelector<HTMLSelectElement>('#skin')!;
 const angle=document.querySelector<HTMLSelectElement>('#angle')!;
 const pose=document.querySelector<HTMLInputElement>('#pose')!;
 const ids=Object.keys(weapons) as WeaponId[];
 for (const id of ids) weapon.add(new Option(items[id].name,id));
 const requested=params.get('weapon') as WeaponId;
+const requestedSkin=params.get('skin');
 weapon.value=ids.includes(requested) ? requested : 'p12';
 angle.value=params.get('view')==='perspective' ? 'perspective' : 'side';
 pose.value=String(T.MathUtils.clamp(Number(params.get('pose'))||0,0,1));
@@ -57,21 +65,36 @@ function draw() {
   stage.dataset.ready='true';
 }
 
-function select() {
+function select(preferred=skin.value) {
   model?.root.removeFromParent();
   const id=weapon.value as WeaponId;
-  model=assets.gun(id,false);
+  const current=isSkin(preferred) ? skins[preferred] : undefined;
+  const series=current?.tier==='standard' ? current.series : isSkinSeries(preferred) ? preferred : undefined;
+  const available=(Object.keys(skins).filter(isSkin)).filter(candidate=>supportsSkin(candidate,id));
+  const finish=available.find(candidate=>candidate===preferred) ??
+    available.find(candidate=>{const spec=skins[candidate];return spec.tier==='standard' && spec.series===series;});
+  skin.replaceChildren(new Option('原厂',''),...available.map(candidate=>new Option(skins[candidate].name,candidate)));
+  skin.value=finish??'';
+  model=assets.gun(id,false,undefined,finish);
   model.flash.removeFromParent();
   scene.add(model.root);
   bounds.setFromObject(model.root).getCenter(center);
   bounds.getSize(size);
-  document.querySelector('#title')!.textContent=items[id].name;
+  document.querySelector('#title')!.textContent=items[id].name+(finish ? ' · '+skins[finish].name : '');
   document.querySelector<HTMLElement>('#travel')!.hidden=!model.posePump;
   draw();
+  /* 预览页按需渲染：贴图是异步解码的，加载完要补一帧，否则停在未上传的黑帧。 */
+  if (finish && !assets.skinReady(finish)) {
+    const selected=model;
+    void assets.whenSkinReady(finish).then(ready=>{
+      if (ready && selected===model) draw();
+    });
+  }
 }
 
-select();
-weapon.addEventListener('change',select);
+select(requestedSkin??'');
+weapon.addEventListener('change',()=>select());
+skin.addEventListener('change',()=>select());
 angle.addEventListener('change',draw);
 pose.addEventListener('input',draw);
 const observer=new ResizeObserver(draw);

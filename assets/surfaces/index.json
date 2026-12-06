@@ -1,0 +1,142 @@
+{
+  "size": 512,
+  "colorSpace": "sRGB",
+  "entries": [
+    {
+      "id": "floor-asphalt",
+      "name": "旧沥青",
+      "file": "floor-asphalt.png",
+      "repeatMeters": 4,
+      "surface": "floor",
+      "use": "主路、停车场"
+    },
+    {
+      "id": "floor-concrete",
+      "name": "水泥地坪",
+      "file": "floor-concrete.png",
+      "repeatMeters": 4,
+      "surface": "floor",
+      "use": "车间、仓库"
+    },
+    {
+      "id": "floor-ceramic",
+      "name": "商用地砖",
+      "file": "floor-ceramic.png",
+      "repeatMeters": 2.4,
+      "surface": "floor",
+      "use": "超市、门厅"
+    },
+    {
+      "id": "floor-pavers",
+      "name": "人行道铺砖",
+      "file": "floor-pavers.png",
+      "repeatMeters": 2.4,
+      "surface": "floor",
+      "use": "步道、广场"
+    },
+    {
+      "id": "wall-plaster",
+      "name": "旧乳胶漆",
+      "file": "wall-plaster.png",
+      "repeatMeters": 2,
+      "surface": "wall",
+      "use": "住宅、办公室"
+    },
+    {
+      "id": "wall-concrete",
+      "name": "清水混凝土",
+      "file": "wall-concrete.png",
+      "repeatMeters": 4,
+      "surface": "wall",
+      "use": "厂房、外墙"
+    },
+    {
+      "id": "wall-brick",
+      "name": "旧红砖",
+      "file": "wall-brick.png",
+      "repeatMeters": 2,
+      "surface": "wall",
+      "use": "商铺、后巷"
+    },
+    {
+      "id": "wall-ceramic",
+      "name": "浅灰釉面砖",
+      "file": "wall-ceramic.png",
+      "repeatMeters": 1.2,
+      "surface": "wall",
+      "use": "诊所、厨房"
+    },
+    {
+      "id": "floor-grass-soil",
+      "name": "草土混合地",
+      "file": "floor-grass-soil.png",
+      "repeatMeters": 4,
+      "surface": "floor",
+      "use": "研究区绿地、林缘"
+    },
+    {
+      "id": "floor-compacted-gravel",
+      "name": "压实碎石",
+      "file": "floor-compacted-gravel.png",
+      "repeatMeters": 2,
+      "surface": "floor",
+      "use": "水泵房外缘、路肩"
+    },
+    {
+      "id": "floor-matte-epoxy",
+      "name": "哑光环氧地坪",
+      "file": "floor-matte-epoxy.png",
+      "repeatMeters": 3,
+      "surface": "floor",
+      "use": "实验室、封闭测试室"
+    },
+    {
+      "id": "floor-slip-resistant-tile",
+      "name": "湿区防滑砖",
+      "file": "floor-slip-resistant-tile.png",
+      "repeatMeters": 1.2,
+      "surface": "floor",
+      "use": "水泵房湿区、公共浴室"
+    },
+    {
+      "id": "floor-commercial-vinyl",
+      "name": "商用 PVC 地材",
+      "file": "floor-commercial-vinyl.png",
+      "repeatMeters": 2,
+      "surface": "floor",
+      "use": "档案室、控制室、宿舍"
+    },
+    {
+      "id": "wall-corrugated-metal",
+      "name": "压型金属板",
+      "file": "wall-corrugated-metal.png",
+      "repeatMeters": 2,
+      "surface": "wall",
+      "use": "仓库、维修车间外墙"
+    },
+    {
+      "id": "floor-entry-mat",
+      "name": "商用除尘地垫",
+      "file": "floor-entry-mat.png",
+      "repeatMeters": 1.2,
+      "surface": "floor",
+      "use": "超市正门、公共建筑入口"
+    },
+    {
+      "id": "ceiling-steel-deck",
+      "name": "工业钢承板顶面",
+      "file": "ceiling-steel-deck.png",
+      "repeatMeters": 2,
+      "surface": "ceiling",
+      "use": "仓储大厅、工业厂房顶面"
+    },
+    {
+      "id": "wall-washable-panel",
+      "name": "易清洁墙板",
+      "file": "wall-washable-panel.png",
+      "repeatMeters": 2,
+      "surface": "wall",
+      "use": "食品加工厨房、清洁操作区"
+    }
+  ]
+}

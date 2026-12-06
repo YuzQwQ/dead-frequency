@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "id": "sector_breaker_cabinet",
+  "name": "配电柜单元",
+  "category": "industrial",
+  "materials": {
+    "grille_dark": {
+      "color": "#252b29"
+    },
+    "warning_panel": {
+      "color": "#9a8a56"
+    }
+  },
+  "parts": [
+    {
+      "id": "side_panel",
+      "type": "box",
+      "size": [
+        0.03,
+        1.84,
+        0.58
+      ],
+      "position": [
+        0.415,
+        0.92,
+        0
+      ],
+      "material": "steel",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "top_panel",
+      "type": "box",
+      "size": [
+        0.8,
+        0.03,
+        0.58
+      ],
+      "position": [
+        0,
+        1.825,
+        0
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "bottom_panel",
+      "type": "box",
+      "size": [
+        0.8,
+        0.03,
+        0.58
+      ],
+      "position": [
+        0,
+        0.015,
+        0
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "back_panel",
+      "type": "box",
+      "size": [
+        0.8,
+        1.78,
+        0.02
+      ],
+      "position": [
+        0,
+        0.92,
+        -0.28
+      ],
+      "material": "painted_metal"
+    },
+    {
+      "id": "door",
+      "type": "box",
+      "size": [
+        0.38,
+        1.72,
+        0.018
+      ],
+      "position": [
+        0.195,
+        0.92,
+        0.27
+      ],
+      "material": "painted_metal",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "handle",
+      "type": "box",
+      "size": [
+        0.02,
+        0.1,
+        0.012
+      ],
+      "position": [
+        0.03,
+        0.92,
+        0.284
+      ],
+      "material": "aluminum",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "grille",
+      "type": "box",
+      "size": [
+        0.42,
+        0.18,
+        0.008
+      ],
+      "position": [
+        0,
+        1.4,
+        0.280
+      ],
+      "material": "grille_dark"
+    },
+    {
+      "id": "grille_line",
+      "type": "box",
+      "size": [
+        0.4,
+        0.008,
+        0.006
+      ],
+      "position": [
+        0,
+        1.34,
+        0.287
+      ],
+      "material": "aluminum",
+      "repeat": {
+        "axis": "y",
+        "count": 4,
+        "spacing": 0.035
+      }
+    },
+    {
+      "id": "warning_panel",
+      "type": "box",
+      "size": [
+        0.16,
+        0.1,
+        0.008
+      ],
+      "position": [
+        0.24,
+        0.45,
+        0.283
+      ],
+      "material": "warning_panel"
+    }
+  ]
+}

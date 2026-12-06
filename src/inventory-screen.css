@@ -6,7 +6,6 @@
   --terminal-ink:#d5d9d7;
   --terminal-muted:#a0aaa5;
   --terminal-active:#a3ae87;
-  --inventory-cell:42px;
   display:flex;
   flex-direction:column;
   min-height:0;
@@ -38,11 +37,31 @@
 .inventory-standalone { grid-template-columns:minmax(0,980px);justify-content:center; }
 .inventory-three { grid-template-columns:minmax(500px,1.25fr) minmax(270px,1fr); }
 .inventory-corpse { grid-template-columns:repeat(2,minmax(430px,1fr)); }
+:is(.inventory-dialog,.stash-screen) {
+  --carried-width:calc(6 * var(--inventory-cell) + 1.4rem + 20px);
+  --player-panel-width:clamp(calc(230px + .65rem + var(--carried-width)),62vw,840px);
+}
+.inventory-dialog.equipment-raid { width:100%; }
+.inventory-dialog .inventory-heading { min-height:2.55rem; }
+.inventory-dialog .inventory-standalone { grid-template-columns:var(--player-panel-width);justify-content:start; }
+.inventory-dialog :is(.inventory-three,.inventory-corpse) {
+  grid-template-columns:var(--player-panel-width) minmax(270px,1fr);
+}
+.inventory-dialog .inventory-corpse { grid-template-columns:var(--player-panel-width) minmax(425px,1fr); }
+.stash-screen .inventory-three { grid-template-columns:var(--player-panel-width) minmax(270px,1fr); }
 /* 两栏各自限高并可独立滚动，背包底部的格子不会被整页裁掉 */
-.character-inventory { display:grid;grid-template-columns:minmax(230px,1.15fr) minmax(280px,1fr);grid-template-rows:minmax(0,1fr);height:100%;min-height:0;gap:.65rem; }
-.compact-character { grid-template-columns:minmax(170px,1.1fr) minmax(235px,1fr); }
+.character-inventory {
+  --gear-square:4.4rem;
+  --gear-label-height:1.25rem;
+  --gear-card-width:calc(var(--gear-square) + 2px);
+  --gear-card-height:calc(var(--gear-label-height) + var(--gear-square) + 2px);
+  display:grid;grid-template-columns:minmax(230px,1.15fr) minmax(var(--carried-width),1fr);
+  grid-template-rows:minmax(0,1fr);height:100%;min-height:0;gap:.65rem;
+}
+.compact-character { --gear-square:3.75rem;grid-template-columns:minmax(170px,1.1fr) minmax(235px,1fr); }
 .equipment-column,.carried-column,.external-column,.equipment-reading {
   min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:.7rem;
+  scrollbar-gutter:stable;
   background:var(--terminal-panel);border:1px solid var(--terminal-line);
 }
 .equipment-column { display:flex;flex-direction:column;gap:.42rem; }
@@ -53,51 +72,73 @@
 .equipment-reading { flex:1; }
 .equipment-reading h2 { font-size:1.25rem;margin:0 0 1rem; }
 .equipment-reading .sector-map { max-height:62dvh;width:auto;max-width:100%; }
+.equipment-reading .sector-map.coastal-map { width:100%;height:auto;max-height:none; }
+.coastal-routes { display:grid;grid-template-columns:repeat(auto-fit,minmax(218px,1fr));gap:.6rem 1.2rem; }
+.coastal-routes span { flex-wrap:wrap; }
+.coastal-routes strong { font-weight:650;color:#e2e7d3; }
+.coastal-routes small { color:#bac6b5; }
 .raid-readings { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;max-width:760px; }
 .raid-readings>div { padding:.9rem;border:1px solid var(--terminal-line); }
 .raid-readings dt { color:var(--terminal-muted);font-size:.85rem; }
 .raid-readings dd { margin:.4rem 0 0;font:700 1.6rem var(--mono); }
-/* ---------- 左侧角色装备：中央 3D 预览，四角固定尺寸装备槽 ---------- */
+/* ---------- 角色预览两侧使用三行等尺寸装备槽 ---------- */
 .protection-layout {
-  flex:1;min-height:280px;
+  flex:none;
   display:grid;
-  grid-template-columns:clamp(4.4rem,22%,5.6rem) minmax(0,1fr) clamp(4.4rem,22%,5.6rem);
-  grid-template-rows:4.6rem minmax(0,1fr);gap:.4rem;
+  grid-template-columns:var(--gear-card-width) minmax(0,1fr) var(--gear-card-width);
+  grid-template-rows:repeat(3,var(--gear-card-height));
+  grid-template-areas:"helmet preview headset" "armor preview melee" "charm preview secondary";
+  gap:.4rem;
 }
 .character-preview {
-  grid-area:1/2/3/3;min-width:0;min-height:0;position:relative;
+  grid-area:preview;min-width:0;min-height:0;position:relative;
   background:radial-gradient(64% 54% at 50% 62%,#29312b 0%,#1b211e 72%,transparent 100%);
 }
 .character-preview canvas,.inspection-preview canvas { position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:none; }
 .character-preview canvas:active,.inspection-preview canvas:active { cursor:grabbing; }
-.protection-layout [data-slot="helmet"] { grid-area:1/1; }
-.protection-layout [data-slot="headset"] { grid-area:1/3; }
-/* 两侧纵向槽固定高度并居中，角色预览再高也不会把它们拉成细长条 */
-.protection-layout [data-slot="armor"],.protection-layout [data-slot="melee"] { align-self:center;height:min(100%,12.5rem); }
-.protection-layout [data-slot="armor"] { grid-area:2/1; }
-.protection-layout [data-slot="melee"] { grid-area:2/3; }
-.compact-character .protection-layout [data-slot="armor"],.compact-character .protection-layout [data-slot="melee"] { height:auto;align-self:stretch; }
+.protection-layout [data-slot="helmet"] { grid-area:helmet; }
+.protection-layout [data-slot="headset"] { grid-area:headset; }
+.protection-layout [data-slot="armor"] { grid-area:armor; }
+.protection-layout [data-slot="melee"] { grid-area:melee; }
+.protection-layout [data-slot="charm"] { grid-area:charm; }
+.protection-layout [data-slot="secondary"] { grid-area:secondary; }
 /* 敌人 / 尸体面板没有 3D 预览：两列等尺寸槽，展示规范与玩家面板一致 */
 .compact-character .protection-layout {
-  flex:none;height:auto;min-height:0;
-  grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;
-  grid-auto-rows:5.6rem;gap:.35rem;
+  grid-template-columns:repeat(2,var(--gear-card-width));
+  grid-template-areas:"helmet headset" "armor ." "charm secondary";
+  gap:.35rem;
 }
-.compact-character .protection-layout .gear-slot { grid-area:auto; }
-/* 敌人面板没有近战槽，护甲独占第二行，避免右半边空着 */
-.compact-character .protection-layout:not(:has([data-slot="melee"])) [data-slot="armor"] { grid-column:1/-1; }
 
 /* ---------- 装备槽本身就是物品卡片：标题栏 + 展示区，不再套库存格 ---------- */
 .equipment-screen .gear-slot {
   --quality:#a1a99e;
-  position:relative;display:grid;grid-template-rows:auto minmax(0,1fr);
+  position:relative;display:grid;grid-template:var(--gear-label-height) minmax(0,1fr)/minmax(0,1fr);
+  contain:size;
   min-width:0;min-height:0;padding:0;overflow:hidden;
   background:var(--terminal-cell);border:1px solid var(--terminal-line);
 }
+.equipment-screen .gear-slot:not(.weapon-slot) {
+  width:var(--gear-card-width);height:var(--gear-card-height);
+  grid-template-rows:var(--gear-label-height) var(--gear-square);
+}
+/* 异常饰品：装备槽也铺黑紫底 + 右下角断裂波纹，和其他装备槽一眼区分。
+   ::before 用绝对定位，不参与上面的 grid 排版。 */
+.character-inventory .gear-slot[data-slot="charm"].is-equipped,
+.equipment-screen .gear-slot[data-slot="charm"].is-equipped,
+.stash-screen .gear-slot[data-slot="charm"].is-equipped {
+  background:radial-gradient(135% 135% at 68% 82%,#2b1b40 0%,#1a1129 48%,#0c0813 100%);
+}
+.character-inventory .gear-slot[data-slot="charm"].is-equipped::before,
+.equipment-screen .gear-slot[data-slot="charm"].is-equipped::before,
+.stash-screen .gear-slot[data-slot="charm"].is-equipped::before {
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23a878e8' stroke-linecap='round'%3E%3Ccircle cx='100' cy='100' r='26' stroke-width='2' stroke-dasharray='9 6 15 5' opacity='.95'/%3E%3Ccircle cx='100' cy='100' r='38' stroke-width='1.8' stroke-dasharray='13 7 21 6' opacity='.8'/%3E%3Ccircle cx='100' cy='100' r='52' stroke-width='1.6' stroke-dasharray='19 9 27 8' opacity='.62'/%3E%3Ccircle cx='100' cy='100' r='68' stroke-width='1.6' stroke-dasharray='25 11 33 10' opacity='.42'/%3E%3C/g%3E%3C/svg%3E") no-repeat 100% 100%/100% 100%;
+}
 .equipment-screen .gear-slot.r2 { --quality:#94bf88; }
 .equipment-screen .gear-slot.r3 { --quality:#95b9d3; }
-.equipment-screen .gear-slot.r4 { --quality:#d3b273; }
-.equipment-screen .gear-slot.r5 { --quality:#cfade1; }
+.equipment-screen .gear-slot.r4 { --quality:#cfade1; }
+.equipment-screen .gear-slot.r5 { --quality:#d3b273; }
+.equipment-screen .gear-slot.r6 { --quality:#d05a5a; }
 .equipment-screen .gear-slot.is-equipped {
   background:
     radial-gradient(115% 85% at 50% 38%,color-mix(in srgb,var(--quality) 34%,transparent),transparent 76%),
@@ -117,12 +158,15 @@
   opacity:.55;
 }
 .equipment-screen .gear-slot.is-empty { background:#1b211e;border-color:#39443e; }
+.equipment-screen .gear-slot:hover,.equipment-screen .gear-slot:focus-within {
+  border-color:color-mix(in srgb,var(--quality) 64%,var(--terminal-line));
+}
 .equipment-screen .gear-slot.is-empty .gear-target {
   background-image:repeating-linear-gradient(45deg,#ffffff05 0 1px,transparent 1px 9px);
 }
 .equipment-screen .gear-head {
   display:flex;align-items:center;justify-content:space-between;gap:.25rem;
-  min-height:1.2rem;padding:.1rem .32rem;
+  min-height:0;padding:.1rem .32rem;
   background:#171e1b;border-bottom:1px solid #39443e;
   color:var(--terminal-muted);font-size:.63rem;letter-spacing:.05em;
   white-space:nowrap;overflow:hidden;
@@ -145,7 +189,7 @@
 .equipment-screen .gear-target .cell::after { display:none; }
 .equipment-screen .gear-target .cell-mark,.equipment-screen .gear-target .cell i { display:none; }
 .equipment-screen .gear-target .cell-img {
-  left:4px;top:4px;width:calc(100% - 8px);height:calc(100% - 8px);
+  left:4px;top:1.05rem;width:calc(100% - 8px);height:calc(100% - 1.55rem);
   object-fit:contain;filter:drop-shadow(0 2px 5px #050a08bb);
 }
 .equipment-screen .gear-target .inventory-slot-icon svg { width:52%;height:52%; }
@@ -172,15 +216,15 @@
   display:block;width:54%;height:54%;max-width:72px;max-height:72px;
   fill:#8f9d8330;stroke:#a9b79a55;stroke-width:1.4;
 }
-/* 主 / 副武器：完整横向矩形，枪图直接铺满整个槽；固定高度，避免全屏面板把槽拉得过高 */
-.equipment-screen .weapon-slots { flex:none;display:grid;grid-template-rows:repeat(2,8.2rem);gap:.32rem; }
+/* 两个主武器沿用横向展示卡。 */
+.equipment-screen .weapon-slots { flex:none;display:grid;grid-template-rows:repeat(2,6.45rem);gap:.36rem; }
 .equipment-screen .weapon-slot { height:auto;min-height:0; }
 .equipment-screen .weapon-slot .gear-target .cell-img {
-  left:6px;top:4px;width:calc(100% - 12px);height:calc(100% - 8px);
+  left:6px;top:1rem;width:calc(100% - 12px);height:calc(100% - 1.75rem);
 }
 .equipment-screen .weapon-slot .slot-empty svg { width:auto;height:82%;max-width:none;max-height:none; }
 .equipment-screen .melee-inspect {
-  position:absolute;inset:0;display:grid;place-items:center;padding:0 6px;
+  position:absolute;inset:0;display:grid;place-items:center;padding:1rem 6px .2rem;
   border:0;background:transparent;color:#b4bfa7;
 }
 .equipment-screen .melee-inspect svg {
@@ -193,29 +237,30 @@
 }
 .equipment-screen .carried-section:last-child { border-bottom:0; }
 .equipment-screen .storage-head { display:flex;align-items:center;gap:.6rem;margin-bottom:.55rem; }
-.equipment-screen .storage-head .gear-slot { width:5.6rem;height:5.6rem;flex:none; }
+.equipment-screen .storage-head .gear-slot { flex:none; }
 .storage-head .capacity,.pocket-section .section-head>span,.external-column .section-head>span {
   color:var(--terminal-active);font: .73rem var(--mono);white-space:nowrap;padding-top:.15rem;
 }
 .equipment-screen .storage-head .capacity { margin-left:auto; }
 .pocket-section .section-head { margin-bottom:.45rem; }
 .pocket-section>span { display:block;color:var(--terminal-muted);font:.67rem var(--mono);margin-top:.4rem; }
-/* 分区之间留明显间距，分区内格子连续、统一 42px */
-.equipment-screen .gear-partitions { gap:.7rem; }
-.equipment-screen .gear-partitions>.inventory-scroll { padding:.24rem;background:#1a211e;border:1px solid #39443e; }
-.equipment-screen .inventory-grid {
-  --inventory-cell:42px;background-color:var(--terminal-cell);
-  background-image:linear-gradient(to right,var(--terminal-line) 1px,transparent 1px),linear-gradient(to bottom,var(--terminal-line) 1px,transparent 1px);
-  box-shadow:inset -1px -1px var(--terminal-line);
-}
+/* 分区之间留间距，分区内部沿用通用库存格尺寸 */
+.storage-board { position:relative;margin:.45rem 0; }
+.storage-part { position:absolute; }
+.storage-part>.inventory-scroll { margin:0;max-width:none;max-height:none;overflow:visible; }
 .equipment-screen .gear-partitions .inventory-scroll { max-height:none; }
 .equipment-screen .external-column .inventory-scroll { max-height:none; }
 .equipment-screen .stash-box { padding:0;border:0;background:transparent; }
 .equipment-screen .stash-title h2 { display:none; }
-.equipment-screen .cell { background:color-mix(in srgb,var(--quality) 14%,var(--terminal-cell)); }
-.equipment-screen .cell:hover { background:color-mix(in srgb,var(--quality) 23%,var(--terminal-cell)); }
-.equipment-screen .cell i { bottom:2px;right:3px; }
 .item-condition { position:absolute;bottom:1px;left:4px;width:calc(100% - 8px);height:3px;accent-color:#a3ae87; }
+.has-loot-mark .item-condition { width:calc(100% - 1.45rem); }
+.equipment-screen .gear-target:has(.loot-mark) .gear-state {right:1.35rem;}
+.equipment-screen .gear-target:has(.loot-mark) .item-condition {width:calc(100% - 1.45rem);}
+.gear-protection { color:#c8d1af; }
+.armor-condition { position:relative;height:8px;margin:12px 0;background:#343b37;overflow:hidden; }
+.armor-condition span,.armor-condition i { position:absolute;inset:0 auto 0 0; }
+.armor-condition span { background:#756958; }
+.armor-condition i { background:#a4b191; }
 .equipment-footer {
   display:flex;justify-content:space-between;align-items:center;gap:.7rem;flex-wrap:wrap;
   padding:.55rem .75rem;background:var(--terminal-panel);border:1px solid var(--terminal-line);
@@ -248,4 +293,199 @@
 @media(max-width:920px) {
   .inventory-three { grid-template-columns:minmax(460px,1.25fr) minmax(245px,1fr); }
   .inventory-corpse { grid-template-columns:repeat(2,minmax(450px,1fr)); }
+}
+
+/* 藏身处仓库：右栏工具固定，只有物资格区域纵向滚动。 */
+.stash-screen {
+  --terminal-bg:#101622;
+  --terminal-panel:#202c3d;
+  --terminal-cell:#243345;
+  --terminal-line:#3b4b5e;
+  --terminal-ink:#e5ecf1;
+  --terminal-muted:#b0bfcb;
+  --terminal-active:#bcc9d3;
+  --inventory-grid-fill:#182434;
+  --inventory-grid-line:#344559;
+  --stash-accent:#83e2e6;
+  /* 左栏（角色 + 背包）放宽，右栏仓库因此收窄；中间背包锁成固定宽，增量全给装备栏 */
+  --player-panel-width:clamp(calc(205px + .65rem + var(--carried-width)),50vw,960px);
+}
+.stash-screen .inventory-three { grid-template-columns:var(--player-panel-width) minmax(0,1fr); }
+/* 仓库页没有整条底栏：负重条收进装备栏底部，快捷键提示收进仓库底栏 */
+.stash-screen .stash-player { display:flex;flex-direction:column;gap:.65rem;min-height:0; }
+.stash-screen .stash-player>.character-inventory { flex:1;min-height:0;height:auto; }
+.stash-screen .stash-carry { flex:none;padding:.52rem .67rem; }
+.stash-screen .character-inventory { grid-template-columns:minmax(240px,1fr) var(--carried-width); }
+.stash-screen .equipment-column-head { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.36rem; }
+.stash-screen .equipment-column-head button { font-size:.74rem;padding:.29rem .45rem; }
+.stash-screen button.quiet,.stash-screen button.secondary { border-color:#506479;color:#e3ebf2;background:#243347; }
+.stash-screen button.quiet:hover,.stash-screen button.secondary:hover { background:#30435a; }
+.stash-screen button:focus-visible,.stash-screen input:focus-visible,.stash-scroller:focus-visible { outline:2px solid var(--stash-accent);outline-offset:-2px; }
+
+.stash-screen .gear-slot.is-equipped { background:var(--terminal-cell);border-color:color-mix(in srgb,var(--quality) 55%,var(--terminal-line)); }
+.stash-screen .gear-slot.is-equipped::after { display:none; }
+.stash-screen .gear-slot.is-empty,.stash-screen .gear-head { background:#192433;border-color:var(--terminal-line); }
+.stash-screen .gear-hotkey { background:#101622;border-color:#4c5d71; }
+.stash-screen .weapon-slots { grid-template-rows:auto auto; }
+.stash-screen .weapon-slot.is-equipped { height:5.25rem; }
+.stash-screen .weapon-slot.is-empty { height:2.55rem; }
+.stash-screen .weapon-slot.is-empty,.stash-screen .gear-slot.storage-drop-slot {
+  grid-template-columns:5rem minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+}
+.stash-screen :is(.weapon-slot.is-empty,.storage-drop-slot) .gear-head { border-bottom:0;border-right:1px solid var(--terminal-line); }
+.stash-screen .gear-slot.storage-drop-slot { width:100%;height:2.4rem; }
+.stash-screen .storage-drop-slot .slot-empty { color:#b0bfcb;font-size:.72rem; }
+.stash-screen .storage-collapsed .storage-head { margin:0; }
+
+.stash-pocket { position:relative;flex:none; }
+.pocket-key {
+  position:absolute;top:3px;left:3px;z-index:3;padding:1px 3px;
+  font:700 .62rem var(--mono);background:#101622;color:#c7d4df;border:1px solid #43566a;pointer-events:none;
+}
+
+.stash-screen .stash-column { display:flex;flex-direction:column;padding:0;overflow:hidden;scrollbar-gutter:auto; }
+.stash-toolbar { flex:none;display:grid;gap:.54rem;padding:.7rem;background:#202c3d;border-bottom:1px solid #43546a; }
+/* 收起搜索与分类：只留标题行，仓库网格因此多出两行高度 */
+.stash-toolbar.is-folded :is(.stash-tools,.stash-filter,.stash-matches) { display:none; }
+.stash-fold { flex:none; }
+.stash-toolbar .stash-head { justify-content:flex-start;gap:.52rem; }
+.stash-toolbar .stash-count { color:#dbe6ef;margin-right:auto; }
+.stash-toolbar .stash-head button { font-size:.78rem;white-space:nowrap; }
+.gear-detail:has(.stash-upgrade-detail) {
+  max-width:min(39rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;
+  background:#202c3d;border-color:#506479;color:#e5ecf1;
+}
+.stash-upgrade-summary { display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;color:#c5d2de; }
+.stash-upgrade-summary strong { color:#e5ecf1; }
+.stash-upgrade-levels { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.32rem; }
+.stash-upgrade-levels button { padding:.46rem .15rem;background:#182635;border-color:#495b70;color:#e5ecf1; }
+.stash-upgrade-levels button[aria-pressed="true"] { color:#83e2e6;border-color:#83e2e6;background:#254655; }
+.stash-upgrade-levels small { display:block;margin-top:.2rem;font-size:.7rem;color:#b0bfcb; }
+.stash-upgrade-detail dl>div { border-color:#506479; }
+.stash-upgrade-detail dt,.stash-upgrade-source { color:#b0bfcb; }
+.stash-upgrade-detail h3 { margin:.75rem 0 .4rem;font-size:.85rem; }
+.stash-upgrade-materials { list-style:none;margin:0;padding:0;max-height:14rem;overflow:auto; }
+.stash-upgrade-materials li { display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.42rem .5rem;border-top:1px solid #43546a; }
+.stash-upgrade-materials label { display:flex;align-items:center;gap:.45rem;cursor:pointer; }
+.stash-upgrade-materials input { width:auto;margin:0;accent-color:#83e2e6; }
+.stash-upgrade-materials strong { flex:none;font-size:.78rem;color:#c5d2de; }
+.stash-upgrade-materials .material-missing { color:#e6b1a0; }
+.stash-upgrade-detail [data-upgrade-status] { color:#e6cb9f; }
+.stash-upgrade-detail [data-upgrade-status]:empty,.stash-upgrade-detail [hidden] { display:none; }
+.stash-toolbar .stash-tools { width:100%; }
+.stash-toolbar .stash-tools input[type="search"] {
+  flex:1;width:auto;min-width:0;background:#131d2a;border:1px solid #41556b;color:#e5ecf1;
+}
+.stash-toolbar .stash-tools input[type="search"]::placeholder { color:#a3b5c4; }
+.stash-toolbar button.mini { background:#253549;border-color:#506479;font-size:.74rem; }
+.stash-toolbar .stash-filter .pill { background:#182635;border-color:#495b70;color:#c5d2de; }
+.stash-toolbar .stash-filter .pill:hover { background:#2a3b51;color:#f3f7f9; }
+.stash-toolbar .stash-filter .pill.on { background:#254655;border-color:var(--stash-accent);color:var(--stash-accent); }
+.stash-toolbar .stash-filter .pill em { color:inherit; }
+.stash-matches { color:var(--terminal-muted);font-size:.76rem; }
+.stash-arrange-controls { display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;color:#e5ecf1;font-size:.79rem; }
+.stash-arrange-controls>span { flex:1; }
+.stash-arrange-controls button { font-size:inherit;background:#2c405a;border-color:#65778e; }
+.stash-arrange-controls .stash-apply { background:#d7e3ee;color:#162334;border-color:#a7bbcb;font-weight:700; }
+.stash-scroller { flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:.65rem; }
+.stash-window-layer { position:fixed;inset:0;z-index:8;pointer-events:none; }
+.equipment-raid .stash-window-layer { --stash-accent:#8ca99b; }
+.stash-window {
+  --stash-window-cell:var(--inventory-cell);
+  position:absolute;left:0;top:0;display:flex;flex-direction:column;pointer-events:auto;
+  width:min(calc(var(--container-columns) * var(--stash-window-cell) + 1.3rem + 18px),calc(100vw - 16px));
+  max-height:74dvh;border:1px solid #506479;background:#182435;box-shadow:0 12px 30px #080d15b3;
+}
+.stash-window.is-foremost { border-color:var(--stash-accent); }
+.stash-window>header {
+  flex:none;display:flex;align-items:center;gap:.55rem;min-height:2.35rem;padding:.25rem .4rem .25rem .65rem;
+  border-bottom:1px solid #43546a;background:#202c3d;cursor:move;touch-action:none;user-select:none;
+}
+.stash-window.is-foremost>header { background:#254455; }
+.stash-window h3 { min-width:0;margin-right:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.86rem; }
+.stash-window>header>span { flex:none;color:#c5d2de;font:.75rem var(--mono);white-space:nowrap; }
+.stash-window>header>button { flex:none;border:1px solid #506479;color:#e5ecf1;background:#192638;padding:.05rem .4rem;line-height:1.25; }
+.stash-window>header>button:hover { background:#354963; }
+.stash-window-scroller {
+  container-type:inline-size;flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:.65rem;
+}
+.stash-window-scroller>.storage-board { --inventory-cell:min(var(--stash-window-cell),calc(100cqw / var(--container-columns)));margin:0; }
+.gun-window-layer { z-index:24; }
+.gun-window {
+  --stash-accent:#8ca99b;
+  width:min(28rem,calc(100vw - 16px));max-height:min(78dvh,calc(100dvh - 16px));
+  color:#e0e9e2;background:#19221f;border-color:#506257;
+}
+.gun-window>header { justify-content:space-between;min-height:2.55rem;padding-inline:.6rem;background:#25302b;border-color:#48584d; }
+.gun-window.is-foremost>header { background:#293a31; }
+.gun-window>header h3 { margin:0;font-size:.96rem; }
+.gun-window>header small { color:#aebfb4;font-size:.74rem; }
+.gun-window>header>button { background:#1d2923;border-color:#54675b; }
+.gun-window-body { padding:.5rem; }
+.gun-window-preview {
+  position:relative;display:grid;place-items:center;aspect-ratio:2.6;border:1px solid #3e5148;
+  background:radial-gradient(ellipse at 51% 43%,#28332e,#111714 76%);touch-action:none;
+}
+.gun-window-preview img { width:83%;height:100%;min-height:0;position:absolute;object-fit:contain; }
+.gun-window-preview:has(canvas) img { visibility:hidden; }
+.gun-window-preview canvas { position:absolute;inset:0;width:100%;height:100%;cursor:grab; }
+.gun-window-preview canvas:active { cursor:grabbing; }
+.gun-window-meta { display:flex;justify-content:space-between;gap:.5rem;padding:.35rem 0;color:#aebfb4;font-size:.75rem; }
+.gun-window-meta strong { color:#e0e9e2;font-family:var(--mono); }
+.gun-window-slots { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.28rem; }
+.gun-window-slot {
+  --slot-neutral:#719185;
+  position:relative;display:grid;grid-template-rows:auto 2rem auto;gap:.12rem;
+  min-width:0;padding:.27rem;color:#c7d5cd;background:#25302c;border:1px solid #43544c;
+  font-size:.72rem;
+}
+.gun-window-slot[class*=" r"] { border-color:color-mix(in srgb,var(--quality) 58%,#43544c); }
+.gun-window-slot.r1 { --quality:#c7d5cd; }
+.gun-window-slot.r2 { --quality:#94bf88; }
+.gun-window-slot.r3 { --quality:#95b9d3; }
+.gun-window-slot.r4 { --quality:#cfade1; }
+.gun-window-slot.r5 { --quality:#d3b273; }
+.gun-window-slot img { width:100%;height:100%;object-fit:contain; }
+.gun-window-slot i { align-self:center;text-align:center;color:var(--slot-neutral);font:1.4rem var(--mono); }
+.gun-window-slot strong { min-width:0;overflow-wrap:anywhere;color:var(--quality,#aebfb4);font-size:.68rem;font-weight:500; }
+.gun-window-slot[data-attachment-installed]:hover { background:#2c3d34; }
+.gun-window-hint { margin:.35rem 0 0;color:#aebfb4;font-size:.67rem; }
+.gun-window-stats { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem .5rem;margin:.45rem 0 0;padding-top:.4rem;border-top:1px solid #48584d; }
+.gun-window-stats dt { color:#aebfb4;font-size:.72rem; }
+.gun-window-stats dd { margin:0;font:.76rem var(--mono); }
+.gun-window-body>button { width:100%;margin-top:.45rem; }
+.inventory-highlight.attachment-drop.valid { border-color:#9ace80;background:#76b75933; }
+.stash-scroller>.section-head { margin-top:.75rem; }
+.stash-grid { container-type:inline-size; }
+/* 仓库格子封顶 78px：不加限制时格子会跟着右栏宽度涨到 100px 以上，物资显得又大又稀。 */
+.stash-grid>.inventory-scroll { --inventory-cell:min(calc(100cqw / 10),78px);margin:0;overflow:visible; }
+.stash-grid>.inventory-scroll>.inventory-grid { margin-inline:auto; }
+.stash-preview { pointer-events:none; }
+.stash-screen .stash-foot { flex:none;display:flex;align-items:center;justify-content:space-between;gap:.55rem;margin:0;padding:.52rem .67rem;background:#192434;border-color:#3b4b5e;font-size:.72rem; }
+.stash-screen .stash-foot .inventory-hints {
+  min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b0bfcb;
+}
+.stash-screen .stash-foot b { color:#e5ecf1; }
+
+.stash-screen .inventory-grid .cell {
+  border-color:color-mix(in srgb,var(--quality) 65%,#2e4051);background:rgb(147 176 198 / .12);box-shadow:none;
+}
+.stash-screen .inventory-grid .cell:is(:hover,:focus-visible) { background:rgb(147 176 198 / .22); }
+.stash-screen .inventory-grid .cell::after { display:none; }
+.stash-screen .inventory-grid .cell.stash-matched { background:rgb(193 208 221 / .24); }
+.stash-screen .inventory-grid .cell.stash-dimmed { opacity:.32; }
+.stash-screen .cell.item-selected,.stash-screen .inventory-grid .cell.item-selected {
+  outline:1px solid var(--stash-accent);outline-offset:-1px;
+}
+.stash-screen .inventory-highlight.valid:not(.attachment-drop) { border-color:var(--stash-accent); }
+
+@media(max-width:950px) {
+  .stash-screen .inventory-three { grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(27rem,auto) minmax(31rem,65dvh); }
+}
+@media(max-width:660px) {
+  .stash-screen .character-inventory { grid-template-columns:minmax(205px,.88fr) minmax(0,1.12fr); }
+}
+@media(max-width:480px) {
+  .stash-screen .inventory-three { grid-template-rows:minmax(50rem,auto) minmax(31rem,70dvh); }
+  .stash-screen .character-inventory { grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr); }
 }

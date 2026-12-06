@@ -9,10 +9,10 @@ const lightHit=meleeAttacks.light.windup;
 const heavyHit=meleeAttacks.heavy.windup;
 const light=(side:-1|1):Frame[]=>[
   [0,rest],
-  [.042,[side*.094,.022,.035,-.14,-side*.38,side*.23]],
-  [lightHit,[-side*.115,.072,-.20,.13,side*.62,-side*.20]],
-  [.154,[-side*.235,.014,-.105,.07,side*.88,-side*.38]],
-  [.23,[-side*.066,-.028,-.031,.02,side*.29,-side*.10]],
+  [lightHit*.64,[side*.142,.043,.08,-.20,-side*.50,side*.33]],
+  [lightHit,[-side*.106,.093,-.23,.14,side*.68,-side*.28]],
+  [lightHit+.085,[-side*.29,.036,-.16,.10,side*1.04,-side*.53]],
+  [lightHit+.22,[-side*.108,-.027,-.065,.08,side*.40,-side*.18]],
   [lightHit+meleeAttacks.light.recovery,rest],
 ];
 const slashes={[-1]:light(-1),1:light(1)};
@@ -32,6 +32,7 @@ export function setKnifeAttack(arm:Group,wrist:Group,support:Group,attack:Readon
     arm.rotation.set(0,0,0);
     wrist.rotation.set(0,0,0);
     support.position.set(0,0,0);
+    support.rotation.set(0,0,0);
     return;
   }
   const thrust=attack.kind==='heavy';
@@ -48,6 +49,15 @@ export function setKnifeAttack(arm:Group,wrist:Group,support:Group,attack:Readon
   const wristTurn=thrust ? yaw*.43 : 0;
   arm.rotation.set(lerp(3),yaw-wristTurn,lerp(5));
   wrist.rotation.y=wristTurn;
-  const balance=Math.sin(Math.PI*elapsed/(windup+recovery))**2;
-  support.position.set(-balance*(thrust ? .068 : .035),-balance*(thrust ? .045 : .026),balance*(thrust ? .077 : .036));
+  if (thrust) {
+    const balance=Math.sin(Math.PI*elapsed/(windup+recovery))**2;
+    support.position.set(-balance*.068,-balance*.045,balance*.077);
+    support.rotation.set(0,0,0);
+  } else {
+    const pullIn=Math.min(1,elapsed/(windup*.80));
+    const release=Math.max(0,Math.min(1,(elapsed-windup-.08)/(recovery-.08)));
+    const pull=pullIn*pullIn*(3-2*pullIn)*(1-release*release*(3-2*release));
+    support.position.set(-.040*pull,.012*pull,.155*pull);
+    support.rotation.set(.082*pull,.065*pull,.046*pull);
+  }
 }

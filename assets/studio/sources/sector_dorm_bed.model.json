@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "id": "sector_dorm_bed",
+  "name": "07 职工宿舍单人床",
+  "category": "furniture",
+  "materials": {
+    "blanket": {
+      "color": "#66705e"
+    }
+  },
+  "parts": [
+    {
+      "id": "headboard",
+      "type": "box",
+      "size": [
+        0.95,
+        0.82,
+        0.04
+      ],
+      "position": [
+        0,
+        0.41,
+        -0.99
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "footboard",
+      "type": "box",
+      "size": [
+        0.9,
+        0.42,
+        0.04
+      ],
+      "position": [
+        0,
+        0.21,
+        0.99
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "side_rail",
+      "type": "box",
+      "size": [
+        0.05,
+        0.05,
+        1.94
+      ],
+      "position": [
+        0.45,
+        0.38,
+        0
+      ],
+      "material": "steel",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "leg",
+      "type": "box",
+      "size": [
+        0.04,
+        0.37,
+        0.05
+      ],
+      "position": [
+        0.45,
+        0.185,
+        -0.94
+      ],
+      "material": "steel",
+      "mirror": {
+        "axis": "x"
+      },
+      "repeat": {
+        "axis": "z",
+        "count": 2,
+        "spacing": 1.88
+      }
+    },
+    {
+      "id": "mattress",
+      "type": "rounded_box",
+      "size": [
+        0.86,
+        0.14,
+        1.9
+      ],
+      "radius": 0.02,
+      "position": [
+        0,
+        0.475,
+        0
+      ],
+      "material": "fabric"
+    },
+    {
+      "id": "pillow",
+      "type": "rounded_box",
+      "size": [
+        0.52,
+        0.1,
+        0.28
+      ],
+      "radius": 0.03,
+      "position": [
+        0,
+        0.57,
+        -0.7
+      ],
+      "material": "plastic_light"
+    },
+    {
+      "id": "blanket",
+      "type": "box",
+      "size": [
+        0.86,
+        0.05,
+        0.55
+      ],
+      "position": [
+        0,
+        0.57,
+        0.55
+      ],
+      "material": "blanket"
+    },
+    {
+      "id": "blanket_fold",
+      "type": "box",
+      "size": [
+        0.84,
+        0.04,
+        0.08
+      ],
+      "position": [
+        0,
+        0.6,
+        0.28
+      ],
+      "material": "blanket"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "id": "market_cash_register",
+  "name": "丰裕超市收银机",
+  "category": "prop",
+  "materials": {
+    "register_shell": {
+      "color": "#aaa9a0"
+    },
+    "register_keys": {
+      "color": "#4a5350"
+    },
+    "register_screen": {
+      "color": "#263b3b"
+    },
+    "status_amber": {
+      "color": "#8e7b4d"
+    }
+  },
+  "parts": [
+    {
+      "id": "base",
+      "type": "box",
+      "size": [
+        0.56,
+        0.05,
+        0.46
+      ],
+      "position": [
+        0,
+        0.025,
+        0
+      ],
+      "material": "plastic_dark"
+    },
+    {
+      "id": "drawer",
+      "type": "rounded_box",
+      "size": [
+        0.52,
+        0.11,
+        0.37
+      ],
+      "radius": 0.01,
+      "position": [
+        0,
+        0.105,
+        -0.025
+      ],
+      "material": "register_shell"
+    },
+    {
+      "id": "drawer_front",
+      "type": "box",
+      "size": [
+        0.48,
+        0.045,
+        0.012
+      ],
+      "position": [
+        0,
+        0.105,
+        0.169
+      ],
+      "material": "plastic_dark"
+    },
+    {
+      "id": "keybed",
+      "type": "box",
+      "size": [
+        0.46,
+        0.018,
+        0.17
+      ],
+      "position": [
+        0,
+        0.169,
+        0.075
+      ],
+      "material": "plastic_dark"
+    },
+    {
+      "id": "keys_front",
+      "type": "box",
+      "size": [
+        0.042,
+        0.008,
+        0.014
+      ],
+      "position": [
+        -0.16,
+        0.183,
+        0.05
+      ],
+      "material": "register_keys",
+      "repeat": {
+        "axis": "x",
+        "count": 6,
+        "spacing": 0.064
+      }
+    },
+    {
+      "id": "keys_back",
+      "type": "box",
+      "size": [
+        0.042,
+        0.008,
+        0.014
+      ],
+      "position": [
+        -0.16,
+        0.183,
+        0.092
+      ],
+      "material": "register_keys",
+      "repeat": {
+        "axis": "x",
+        "count": 6,
+        "spacing": 0.064
+      }
+    },
+    {
+      "id": "screen_shell",
+      "type": "box",
+      "size": [
+        0.37,
+        0.166,
+        0.018
+      ],
+      "position": [
+        0,
+        0.15828,
+        -0.125
+      ],
+      "rotation": [
+        -18,
+        0,
+        0
+      ],
+      "material": "register_shell"
+    },
+    {
+      "id": "screen",
+      "type": "box",
+      "size": [
+        0.34,
+        0.146,
+        0.022
+      ],
+      "position": [
+        0,
+        0.15828,
+        -0.111
+      ],
+      "rotation": [
+        -18,
+        0,
+        0
+      ],
+      "material": "register_screen"
+    },
+    {
+      "id": "status_led",
+      "type": "box",
+      "size": [
+        0.02,
+        0.01,
+        0.006
+      ],
+      "position": [
+        0.2,
+        0.17,
+        0.169
+      ],
+      "material": "status_amber"
+    }
+  ]
+}

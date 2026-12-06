@@ -1,0 +1,74 @@
+{
+  "metrics": [
+    {
+      "name": "主公路",
+      "calls": 1120,
+      "geometries": 318,
+      "textures": 70,
+      "p50": 83.30000000000018,
+      "p95": 133.39999999999964
+    },
+    {
+      "name": "住宅小巷",
+      "calls": 1104,
+      "geometries": 330,
+      "textures": 73,
+      "p50": 116.69999999999891,
+      "p95": 233.29999999999927
+    },
+    {
+      "name": "多层室内",
+      "calls": 1183,
+      "geometries": 379,
+      "textures": 81,
+      "p50": 166.60000000000218,
+      "p95": 316.6000000000022
+    },
+    {
+      "name": "货运仓库",
+      "calls": 225,
+      "geometries": 343,
+      "textures": 43,
+      "p50": 83.30000000000291,
+      "p95": 149.90000000000146
+    }
+  ],
+  "released": [
+    {
+      "geometries": 325,
+      "textures": 28,
+      "dynamic": 160,
+      "coast": false
+    },
+    {
+      "geometries": 333,
+      "textures": 28,
+      "dynamic": 160,
+      "coast": false
+    },
+    {
+      "geometries": 333,
+      "textures": 28,
+      "dynamic": 160,
+      "coast": false
+    },
+    {
+      "geometries": 333,
+      "textures": 28,
+      "dynamic": 160,
+      "coast": false
+    },
+    {
+      "geometries": 333,
+      "textures": 28,
+      "dynamic": 160,
+      "coast": false
+    },
+    {
+      "geometries": 333,
+      "textures": 28,
+      "dynamic": 160,
+      "coast": false
+    }
+  ]
+}

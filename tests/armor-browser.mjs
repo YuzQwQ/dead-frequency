@@ -1,0 +1,111 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { mkdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { createServer } from 'vite';
+
+if (existsSync('.browser')) process.env.PLAYWRIGHT_BROWSERS_PATH??=resolve('.browser');
+const {chromium}=await import('playwright');
+const server=await createServer({server:{host:'127.0.0.1',port:0,watch:null,hmr:false}});
+await server.listen();
+const browser=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+
+try {
+  const page=await browser.newPage({viewport:{width:1440,height:920}});
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  const url='http://127.0.0.1:'+server.httpServer.address().port;
+  await page.goto(url+'/?qa&combat-debug');
+  const click=name=>page.getByRole('button',{name,exact:true}).click();
+  const profile=()=>page.evaluate(()=>JSON.parse(sessionStorage.getItem('combat-debug:dead-frequency.profile')));
+  const panel=page.locator('.ballistics-debug'),detail=page.locator('dialog[open]');
+  await panel.locator('summary').click();
+  await panel.getByLabel('装备类型').selectOption('armor');
+  await panel.getByLabel('筛选防护等级').selectOption('2');
+  await panel.getByLabel('筛选护甲材质').selectOption('aramid');
+  await panel.getByLabel('装备名称或 ID').fill('armor_light');
+  assert.deepEqual(await panel.locator('[name=armor] option').allTextContents(),['无护甲','轻型芳纶背心']);
+  await click('模拟永久损耗');
+  await panel.getByLabel('耐久',{exact:true}).fill('12');
+  await click('生成护甲到调试仓库');
+  assert.equal(await panel.getByRole('status').innerText(),'已生成 1 件');
+  await panel.locator('summary').click();
+  const before=await profile();
+  const damaged=before.stash.find(item=>item.id==='armor_light_aramid'&&item.integrity===12);
+  assert.equal(damaged.maxDurability,28);
+  await click('仓库与整备');
+  const tile=page.locator(`[data-grid="stash"] .cell[data-key="${damaged.key}"]`);
+  const context=async name=>{
+    await tile.click({button:'right'});
+    await page.locator('.ctx-row').filter({hasText:new RegExp(`^${name}$`)}).click();
+  };
+  await context('查看详情');
+  await detail.getByRole('heading',{name:'轻型芳纶背心'}).waitFor();
+  const details=await detail.locator('dl > div').evaluateAll(rows=>Object.fromEntries(rows.map(row=>[
+    row.querySelector('dt').textContent,row.querySelector('dd').textContent,
+  ])));
+  assert.deepEqual([details.防护等级,details.当前耐久,details.当前最大耐久,details.出厂最大耐久],['Lv.2','12','28','40']);
+  assert.equal(details.回收价值,'2,940 CR');
+  await page.keyboard.press('Escape');
+  await context('维修');
+  await detail.getByRole('heading',{name:'维修 · 轻型芳纶背心'}).waitFor();
+  assert.match(await detail.innerText(),/27\.44 \/ 27\.44/);
+  await detail.getByRole('button',{name:'取消',exact:true}).click();
+  assert.deepEqual(await profile(),before);
+  await context('维修');
+  await click('确认维修');
+  const after=await profile();
+  const repaired=after.stash.find(item=>item.key===damaged.key);
+  assert.equal(repaired.integrity,27.44);
+  assert.equal(repaired.maxDurability,27.44);
+  assert.equal(after.credits,before.credits-2852);
+  await context('穿戴护甲');
+  assert.equal((await profile()).kit.gear.armor.key,damaged.key);
+  await page.reload();
+  await click('仓库与整备');
+  await page.locator('[data-slot="armor"] .gear-durability').getByText('27.44/27.44',{exact:true}).waitFor();
+  assert.equal((await profile()).kit.gear.armor.integrity,27.44);
+
+  await click('商人');
+  await page.locator('[data-action="merchant-open"][data-id="mara"]').click();
+  await page.locator('[data-grid="merchant-stock"] [data-id="armor_civilian"]').click();
+  await click('买入 · 5,000 CR');
+  const purchase=(await profile()).stash.filter(item=>item.id==='armor_civilian').at(-1);
+  assert.deepEqual([purchase.integrity,purchase.maxDurability],[25,25]);
+  await click('仓库与整备');
+  await page.locator('[data-slot="armor"] .cell').click({button:'right'});
+  await page.locator('.ctx-row').filter({hasText:/^卸下$/}).click();
+  const resaleBalance=(await profile()).credits;
+  await click('商人');
+  await page.locator('[data-action="merchant-open"][data-id="mara"]').click();
+  await click('商品出售');
+  await page.locator(`[data-merchant-sale] .cell[data-key="${damaged.key}"]`).click();
+  await click('出售 · +4,883 CR');
+  const sold=await profile();
+  assert.ok(!sold.stash.some(item=>item.key===damaged.key));
+  assert.equal(sold.credits,resaleBalance+4883);
+
+  const preview=await browser.newPage({viewport:{width:1360,height:850}});
+  preview.on('pageerror',error=>errors.push(error.message));
+  await preview.goto(url+'/art/character-preview.html');
+  const stage=preview.locator('#canvas');
+  await stage.locator('canvas').waitFor();
+  const shot=(name)=>stage.screenshot({path:`test-output/armor-${name}.png`});
+  await mkdir('test-output',{recursive:true});
+  await preview.getByRole('button',{name:'重型突击装备',exact:true}).click();
+  await preview.getByRole('button',{name:'正面',exact:true}).click();
+  const front=await shot('assault-front');
+  await preview.getByRole('button',{name:'侧面',exact:true}).click();
+  await preview.getByRole('button',{name:'持枪',exact:true}).click();
+  const armed=await shot('assault-armed');
+  assert.notDeepEqual(armed,front);
+  await preview.getByRole('button',{name:'完整装备',exact:true}).click();
+  await preview.getByRole('button',{name:'斜侧',exact:true}).click();
+  await preview.getByRole('button',{name:'持枪奔跑',exact:true}).click();
+  await shot('composite-running');
+  assert.deepEqual(errors,[]);
+  console.log('Armor browser: debug generation, details, cancel/confirm, persistent repaired state, purchase, resale and worn previews passed.');
+} finally {
+  await browser.close();
+  await server.close();
+}

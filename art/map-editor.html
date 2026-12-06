@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>地图编辑器 · 死寂频段</title>
+</head>
+<body>
+  <header>
+    <div class="identity"><span>DEAD FREQUENCY</span><h1>地图编辑器</h1></div>
+    <label class="project-name">布局名称 <input id="project-name" maxlength="80"></label>
+    <div class="file-actions">
+      <button id="new-layout">新建</button>
+      <button id="undo" title="Ctrl+Z">撤销</button><button id="redo" title="Ctrl+Y">重做</button>
+      <button id="import">导入 JSON</button><button id="export" class="primary">导出布局</button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <main>
+    <aside class="library">
+      <h2>模块库</h2>
+      <input id="search" type="search" placeholder="搜索模块名称" aria-label="搜索模块">
+      <div id="categories" aria-label="模块类别"></div>
+      <div id="library" class="scroll"></div>
+      <div class="library-actions">
+        <button id="place" class="primary">点击地图摆放</button>
+        <button id="add-center">添加到中心</button>
+      </div>
+    </aside>
+    <section class="workspace">
+      <div class="toolbar">
+        <div class="cluster" aria-label="视图">
+          <button data-view="perspective" aria-pressed="true">透视</button>
+          <button data-view="top" aria-pressed="false">俯视</button>
+          <button id="focus" title="聚焦选中模块或整图">聚焦</button>
+        </div>
+        <div class="cluster" aria-label="变换工具">
+          <button data-tool="select" aria-pressed="false">选择</button>
+          <button data-tool="translate" aria-pressed="true">移动</button>
+          <button data-tool="rotate" aria-pressed="false">旋转</button>
+        </div>
+        <label>吸附 <select id="snap"><option value="0">关闭</option><option value=".25">0.25 m</option><option value=".5" selected>0.5 m</option><option value="1">1 m</option><option value="2">2 m</option></select></label>
+      </div>
+      <div id="viewport"></div>
+      <footer><span id="status" role="status"></span><span id="camera-mode" role="status"></span><span>N 自由飞行 · M 玩家步行 · WASD 移动 · Shift 加速 · Ctrl＋左键调整视角 · 滚轮缩放</span></footer>
+    </section>
+    <aside class="details">
+      <div class="context">
+        <h2>地图参照</h2>
+        <label>底图 <select id="reference"></select></label>
+        <label>摆放平面 Y <input id="layer" type="number" value="0" step=".25" min="-5000" max="5000"></label>
+        <label>剖开屋顶 <input id="section" type="checkbox"></label>
+        <button id="sector-template">载入转播站可编辑场景</button>
+        <button id="market-template">载入丰裕超市模块摆件</button>
+        <button id="container-template">载入底图容器</button>
+      </div>
+      <div id="inspector" class="inspector"></div>
+      <div class="scene-heading"><h2>已摆放</h2><span id="count"></span></div>
+      <label for="placed-search">筛选已摆放</label><input id="placed-search" type="search" placeholder="建筑、家具或容器">
+      <div id="objects" class="scroll"></div>
+    </aside>
+  </main>
+  <script type="module" src="/src/tools/map-editor.ts"></script>
+</body>
+</html>

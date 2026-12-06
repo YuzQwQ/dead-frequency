@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "id": "market_security_console",
+  "name": "安保监控操作台",
+  "category": "furniture",
+  "materials": {
+    "service": {
+      "color": "#667b76"
+    },
+    "screen": {
+      "color": "#263e40"
+    }
+  },
+  "parts": [
+    {
+      "id": "top",
+      "type": "box",
+      "size": [
+        1.8,
+        0.075,
+        0.76
+      ],
+      "position": [
+        0,
+        0.875,
+        0
+      ],
+      "material": "service"
+    },
+    {
+      "id": "equipment_plinth",
+      "type": "box",
+      "size": [
+        0.48,
+        0.82,
+        0.58
+      ],
+      "position": [
+        0.59,
+        0.41,
+        -0.035
+      ],
+      "material": "plastic_dark",
+      "mirror": {
+        "axis": "x"
+      }
+    },
+    {
+      "id": "control_panel",
+      "type": "box",
+      "size": [
+        0.95,
+        0.05,
+        0.32
+      ],
+      "position": [
+        -0.2,
+        0.938,
+        0.156
+      ],
+      "material": "steel"
+    },
+    {
+      "id": "button",
+      "type": "box",
+      "size": [
+        0.055,
+        0.028,
+        0.047
+      ],
+      "position": [
+        -0.53,
+        0.975,
+        0.2
+      ],
+      "material": "plastic_light",
+      "repeat": {
+        "axis": "x",
+        "count": 6,
+        "spacing": 0.1
+      }
+    },
+    {
+      "id": "screen_stand",
+      "type": "box",
+      "size": [
+        0.045,
+        0.175,
+        0.06
+      ],
+      "position": [
+        -0.59,
+        1.01,
+        -0.23
+      ],
+      "material": "steel",
+      "repeat": {
+        "axis": "x",
+        "count": 3,
+        "spacing": 0.59
+      }
+    },
+    {
+      "id": "screen_frame",
+      "type": "box",
+      "size": [
+        0.49,
+        0.32,
+        0.072
+      ],
+      "position": [
+        -0.59,
+        1.245,
+        -0.243
+      ],
+      "material": "plastic_dark",
+      "rotation": [
+        7,
+        0,
+        0
+      ],
+      "repeat": {
+        "axis": "x",
+        "count": 3,
+        "spacing": 0.59
+      }
+    },
+    {
+      "id": "screen_face",
+      "type": "box",
+      "size": [
+        0.424,
+        0.249,
+        0.008
+      ],
+      "position": [
+        -0.59,
+        1.24,
+        -0.203
+      ],
+      "material": "screen",
+      "rotation": [
+        7,
+        0,
+        0
+      ],
+      "repeat": {
+        "axis": "x",
+        "count": 3,
+        "spacing": 0.59
+      }
+    }
+  ]
+}

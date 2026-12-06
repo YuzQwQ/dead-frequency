@@ -15,6 +15,7 @@ for (const [name,options] of [['Edge',{channel:'msedge'}],['Chrome',chrome ? {ex
       };
     });
     await page.goto(offline);
+    await page.getByRole('button',{name:'行动简报',exact:true}).click();
     await page.getByRole('button',{name:'开始出击',exact:true}).click();
     const field=()=>page.waitForFunction(()=>Boolean(document.pointerLockElement));
     const bag=page.getByRole('heading',{name:'背包与装备',exact:true});
